@@ -18,22 +18,7 @@ from functools import lru_cache
 import faiss
 import numpy as np
 
-os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
-os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
-
-try:
-	from huggingface_hub.utils import disable_progress_bars
-
-	disable_progress_bars()
-except Exception:
-	pass
-
-try:
-	from transformers.utils import logging as transformers_logging
-
-	transformers_logging.set_verbosity_error()
-except Exception:
-	pass
+from model_backends import get_embedding_backend, get_reranker_backend
 
 
 PUBLIC_INDEX_NAME = "pakistan_law_public"
@@ -43,8 +28,6 @@ FAISS_TOP_K = 25
 BM25_TOP_K = 25
 RERANK_TOP_K = 12
 QUERY_VARIANT_LIMIT = 6
-EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
-RERANKER_MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
 # Relevance scoring weights and thresholds
 MIN_RERANK_SCORE = 0.1
@@ -183,44 +166,6 @@ def _build_query_variants(query: str, expand: bool = True) -> list[str]:
 		variants.extend(expand_query(query))
 
 	return _dedupe_preserve_order(variants)[:QUERY_VARIANT_LIMIT]
-
-
-@lru_cache(maxsize=1)
-def get_embedding_backend():
-	"""Load the transformer embedding model required for query embedding."""
-	try:
-		from sentence_transformers import SentenceTransformer
-	except ImportError as exc:
-		raise RuntimeError(
-			"sentence-transformers is required for retrieval. Install requirements.txt before running search."
-		) from exc
-
-	try:
-		return SentenceTransformer(EMBEDDING_MODEL_NAME, local_files_only=True)
-	except Exception as exc:
-		try:
-			return SentenceTransformer(EMBEDDING_MODEL_NAME)
-		except Exception as fallback_exc:
-			raise RuntimeError(f"Failed to load embedding model {EMBEDDING_MODEL_NAME}: {fallback_exc}") from fallback_exc
-
-
-@lru_cache(maxsize=1)
-def get_reranker_backend():
-	"""Load the transformer cross-encoder required for reranking."""
-	try:
-		from sentence_transformers import CrossEncoder
-	except ImportError as exc:
-		raise RuntimeError(
-			"sentence-transformers is required for reranking. Install requirements.txt before running search."
-		) from exc
-
-	try:
-		return CrossEncoder(RERANKER_MODEL_NAME, local_files_only=True)
-	except Exception as exc:
-		try:
-			return CrossEncoder(RERANKER_MODEL_NAME)
-		except Exception as fallback_exc:
-			raise RuntimeError(f"Failed to load reranker model {RERANKER_MODEL_NAME}: {fallback_exc}") from fallback_exc
 
 
 def _normalize_text(text: str) -> str:

@@ -1,33 +1,19 @@
+# Streamlit app and ingestion scripts, tested with Python 3.13 on Windows.
+PyMuPDF==1.27.2.3             # PDF text extraction (import as 'fitz')
+langchain-text-splitters==1.1.2
 
-# PDF Extraction 
-PyMuPDF              # PDF text extraction (import as 'fitz')
-
-# Text Processing & Chunking 
-langchain             # RecursiveCharacterTextSplitter
-langchain-community   # LangChain community integrations
-langchain-text-splitters
-
-# Embeddings & Semantic Search 
+# Embeddings and search
 sentence-transformers==3.0.1  # all-MiniLM-L6-v2 + cross-encoder
+transformers==4.57.6
 faiss-cpu==1.13.1             # FAISS IndexFlatIP (CPU build)
 numpy==2.3.5                  # Vector arrays used by FAISS
 torch==2.6.0                  # Native backend used by sentence-transformers
+rank-bm25==0.2.2
 
-# Keyword Search 
-rank-bm25             # BM25Okapi keyword index
-
-# LLM (Groq / Llama 3) 
-groq                  # Groq API client
-
-# Web UI 
-streamlit==1.57.0  # 3-tab web application
-
-# Auth & Storage 
-bcrypt                # Password hashing for user store
-# sqlite3 is part of the Python standard library — no install needed
-
-# Environment Variables 
-python-dotenv         # Loads .env file (GROQ_API_KEY, etc.)
-
-# Utilities 
-tqdm                 # Progress bars during ingestion
+# Web UI and supporting services
+streamlit==1.57.0
+starlette==0.52.1             # Streamlit imports the newer gzip middleware API
+groq==1.2.0
+bcrypt==5.0.0
+python-dotenv==1.2.2
+tqdm==4.67.3

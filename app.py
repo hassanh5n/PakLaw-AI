@@ -8,12 +8,15 @@ Dependencies: streamlit, retriever, generator, access_control
 
 from __future__ import annotations
 
+import logging
 import os
 import threading
+from concurrent.futures import Future
 from pathlib import Path
 from datetime import datetime
 
 import streamlit as st
+from dotenv import load_dotenv
 
 from access_control import (
 	DEFAULT_DB_PATH,
@@ -31,56 +34,50 @@ FIRM_CORPUS_LABEL = "firm only"
 COMBINED_CORPUS_LABEL = "combined"
 
 
-_RETRIEVAL_WARMUP_STARTED = False
-_RETRIEVAL_BACKEND_READY = False
-_RETRIEVAL_BACKEND_ERROR: str | None = None
+@st.cache_resource(show_spinner=False)
+def _start_retrieval_warmup() -> Future[None]:
+	"""Share one in-flight or completed warmup across reruns and sessions."""
+	warmup = Future()
+
+	def load_models() -> None:
+		try:
+			from retriever import get_embedding_backend, get_reranker_backend
+
+			get_embedding_backend()
+			get_reranker_backend()
+		except Exception as exc:
+			logging.getLogger(__name__).exception("Search model initialization failed")
+			warmup.set_exception(exc)
+		else:
+			warmup.set_result(None)
+
+	threading.Thread(target=load_models, name="retrieval-warmup", daemon=True).start()
+	return warmup
 
 
 @st.fragment(run_every=1)
-def _render_retrieval_status() -> None:
-	"""Keep the page in sync with background retrieval warmup."""
-
-	if _RETRIEVAL_BACKEND_READY and not st.session_state.get("retrieval_ready_synced"):
-		st.session_state.retrieval_ready_synced = True
+def _poll_retrieval_warmup(warmup: Future[None]) -> None:
+	"""Refresh the entire page once, then stop polling."""
+	if warmup.done():
 		st.rerun()
-
-	if not _RETRIEVAL_BACKEND_READY:
-		st.info(_retrieval_backend_status_message())
+	st.info("Loading search models. The first download may take a few minutes.")
 
 
-def _warm_retrieval_backends() -> None:
-	"""Load the heavy retrieval backends once per Streamlit process."""
-
-	global _RETRIEVAL_BACKEND_READY, _RETRIEVAL_BACKEND_ERROR
-
-	from retriever import get_embedding_backend, get_reranker_backend
-
-	try:
-		get_embedding_backend()
-		get_reranker_backend()
-		_RETRIEVAL_BACKEND_READY = True
-		_RETRIEVAL_BACKEND_ERROR = None
-	except Exception as exc:
-		_RETRIEVAL_BACKEND_READY = False
-		_RETRIEVAL_BACKEND_ERROR = str(exc)
-
-
-def _ensure_retrieval_warmup_started() -> None:
-	global _RETRIEVAL_WARMUP_STARTED
-
-	if _RETRIEVAL_WARMUP_STARTED:
-		return
-
-	_RETRIEVAL_WARMUP_STARTED = True
-	threading.Thread(target=_warm_retrieval_backends, name="retrieval-warmup", daemon=True).start()
-
-
-def _retrieval_backend_status_message() -> str:
-	if _RETRIEVAL_BACKEND_READY:
-		return "Retrieval models are ready."
-	if _RETRIEVAL_BACKEND_ERROR:
-		return f"Retrieval models are warming, but loading has not completed yet: {_RETRIEVAL_BACKEND_ERROR}"
-	return "Retrieval models are warming in the background. Please wait a moment before searching."
+def _render_retrieval_status() -> bool:
+	warmup = _start_retrieval_warmup()
+	if not warmup.done():
+		_poll_retrieval_warmup(warmup)
+		return False
+	if warmup.exception() is not None:
+		st.error(
+			"Search models failed to load. Check the connection to Hugging Face "
+			"or the local model cache. Details are in the server log."
+		)
+		if st.button("Retry loading models", key="retry_models"):
+			_start_retrieval_warmup.clear()
+			st.rerun()
+		return False
+	return True
 
 
 def _initialize_state() -> None:
@@ -404,13 +401,12 @@ def _save_uploaded_pdf(uploaded_file, firm_id: str) -> Path:
 	return dest_path
 
 
-def _handle_public_search() -> None:
+def _handle_public_search(models_ready: bool) -> None:
 	st.subheader("Public Law Search")
 	# Initialize the text input from any pending template set by buttons
 	default_public = st.session_state.pop("pending_public_query", st.session_state.get("public_query", ""))
 	query = st.text_input("Search public law", key="public_query", value=default_public, placeholder="Ask about an article, section, or doctrine")
-	search_disabled = not _RETRIEVAL_BACKEND_READY
-	if st.button("Search Public", key="public_search_button", disabled=search_disabled):
+	if st.button("Search Public", key="public_search_button", disabled=not models_ready):
 		if not query.strip():
 			st.warning("Enter a question to search the public corpus.")
 			return
@@ -504,7 +500,7 @@ def _handle_firm_uploads(user: dict) -> None:
                     st.error(str(exc))
 
 
-def _handle_firm_search(user: dict) -> None:
+def _handle_firm_search(user: dict, models_ready: bool) -> None:
 	role = user["role"]
 	firm_id = user.get("firm_id")
 	st.markdown("### Firm Search")
@@ -514,10 +510,7 @@ def _handle_firm_search(user: dict) -> None:
 
 	default_firm = st.session_state.pop("pending_firm_query", st.session_state.get("firm_query", ""))
 	query = st.text_input("Search firm vault", key="firm_query", value=default_firm, placeholder="Ask about your firm documents")
-	search_disabled = not _RETRIEVAL_BACKEND_READY
-	if search_disabled:
-		st.info(_retrieval_backend_status_message())
-	if st.button("Search Firm Vault", key="firm_search_button", disabled=search_disabled):
+	if st.button("Search Firm Vault", key="firm_search_button", disabled=not models_ready):
 		if not query.strip():
 			st.warning("Enter a question to search the firm vault.")
 			return
@@ -544,7 +537,7 @@ def _handle_firm_search(user: dict) -> None:
 		st.caption(f"{document['name']} | uploaded {document['uploaded']} | {document['size_kb']} KB")
 
 
-def _handle_combined_search(user: dict) -> None:
+def _handle_combined_search(user: dict, models_ready: bool) -> None:
 	st.markdown("### Combined Search")
 	role = user["role"]
 	firm_id = user.get("firm_id")
@@ -558,10 +551,7 @@ def _handle_combined_search(user: dict) -> None:
 
 	default_combined = st.session_state.pop("pending_combined_query", st.session_state.get("combined_query", ""))
 	query = st.text_input("Search across public and firm sources", key="combined_query", value=default_combined, placeholder="Ask a question that may span both corpora")
-	search_disabled = not _RETRIEVAL_BACKEND_READY
-	if search_disabled:
-		st.info(_retrieval_backend_status_message())
-	if st.button("Search Combined", key="combined_search_button", disabled=search_disabled):
+	if st.button("Search Combined", key="combined_search_button", disabled=not models_ready):
 		if not query.strip():
 			st.warning("Enter a question to search across both corpora.")
 			return
@@ -623,9 +613,9 @@ def main() -> None:
 	"""
 
 	st.set_page_config(page_title=APP_TITLE, page_icon="⚖️", layout="wide")
+	load_dotenv()
 	_initialize_state()
-	_ensure_retrieval_warmup_started()
-	_render_retrieval_status()
+	models_ready = _render_retrieval_status()
 	if os.getenv("PAKLAW_SEED_DEMO_USERS", "false").lower() == "true":
 		ensure_default_users(DEFAULT_DB_PATH)
 	_render_sidebar()
@@ -636,21 +626,21 @@ def main() -> None:
 	tab_public, tab_firm, tab_combined = st.tabs(["Public Search", "Firm Vault", "Combined Search"])
 
 	with tab_public:
-		_handle_public_search()
+		_handle_public_search(models_ready)
 
 	with tab_firm:
 		_handle_firm_login_panel()
 		user = _get_user_dict()
 		if user:
 			_handle_firm_uploads(user)
-			_handle_firm_search(user)
+			_handle_firm_search(user, models_ready)
 		else:
 			st.info("Log in to access the firm vault.")
 
 	with tab_combined:
 		user = _get_user_dict()
 		if user:
-			_handle_combined_search(user)
+			_handle_combined_search(user, models_ready)
 		else:
 			st.info("Login is required for combined search.")
 

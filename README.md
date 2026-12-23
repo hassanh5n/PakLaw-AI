@@ -36,6 +36,7 @@ The system is organized into four runtime layers.
 ```
 PakLaw-AI/
 ├── app.py                  # Streamlit development UI (3-tab layout)
+├── model_backends.py       # Shared embedding and reranking models
 ├── retriever.py            # Hybrid retrieval pipeline
 ├── generator.py            # Groq answer generation
 ├── access_control.py       # Auth, roles, index routing
@@ -43,6 +44,7 @@ PakLaw-AI/
 ├── ingest_public.py        # Public corpus ingestion orchestrator
 ├── ingest_private.py       # Firm corpus ingestion orchestrator
 ├── requirements.txt        # Python dependencies
+├── tests/test_startup.py   # Streamlit startup and model loading tests
 │
 ├── ingestion/              # PDF preprocessing pipeline
 │   ├── extractor.py        # PyMuPDF text extraction
@@ -143,17 +145,29 @@ Embedding and reranker models are loaded from local cache when available (`local
 
 ### Prerequisites
 
-- Python 3.10 or later
+- 64-bit Python 3.13 for the Streamlit environment on Windows
 - Node.js 18 or later (frontend only)
 - A Groq API key (query expansion and answer generation)
 
-### Python environment
+### Python environment for Streamlit
 
-```bash
+For a fresh checkout, clone the repository and enter its directory.
+
+```powershell
 git clone https://github.com/hassanh5n/PakLaw-AI.git
 cd PakLaw-AI
-pip install -r requirements.txt
 ```
+
+Run these commands from the repository root in PowerShell. Recreate the environment if you move the project, since Windows launchers store absolute paths.
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe" -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\streamlit.exe --version
+```
+
+If you installed Python 3.13 elsewhere, substitute its path in the first command. Use `.\.venv\Scripts\python.exe` for the Python commands below, or activate the environment with `.\.venv\Scripts\Activate.ps1`.
 
 Create a `.env` file in the project root:
 
@@ -198,14 +212,18 @@ Log in as an admin user in either the Streamlit app or the Next.js frontend and 
 
 ## Running the Streamlit development UI
 
-```bash
-streamlit run app.py
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
 Opens at `http://localhost:8501`. The three-tab layout exposes:
 - **Public Search** — available without login
 - **Firm Vault** — requires login with a firm ID
 - **Combined Search** — searches both corpora for authenticated users with a firm ID
+
+Streamlit loads the models in the background when the first session opens. The search buttons enable automatically once both models are ready. Other sessions in the same process reuse those models, and document ingestion shares the embedding model.
+
+If startup fails, check the server log and the connection to Hugging Face, then select **Retry loading models**. Models that loaded successfully stay in memory. To run the startup regression tests without downloading models or calling Groq, use `.\.venv\Scripts\python.exe -m unittest discover -v`.
 
 To seed the demo users on startup:
 
@@ -216,6 +234,8 @@ PAKLAW_SEED_DEMO_USERS=true streamlit run app.py
 ---
 
 ## Running the production stack
+
+The FastAPI and Next.js sources are on the `production` branch. Install the backend dependencies in a separate virtual environment. Its FastAPI version requires an older Starlette than the Streamlit app uses.
 
 ### Backend (FastAPI)
 
@@ -306,6 +326,25 @@ Opens at `http://localhost:3000`.
 
 ---
 
+## Evaluating retrieval
+
+Run the benchmark from the project root in PowerShell. The default run is retrieval-only and uses the local public index. With both models cached, the following commands run offline.
+
+```powershell
+$env:HF_HUB_OFFLINE = '1'
+$env:TRANSFORMERS_OFFLINE = '1'
+.\.venv\Scripts\python.exe -m unittest discover -v
+.\.venv\Scripts\python.exe evaluation.py --no-generate --top-k 8 --json-out reports/current.json
+```
+
+For a separate production checkout with its Git LFS index files downloaded, add `--project-root PATH_TO_CHECKOUT`. The evaluator uses that checkout's `core/retriever.py` and `indexes/public`. Use `--index-root` to specify the directory containing `public` when the indexes are stored elsewhere. Each output includes hashes of the evaluator, selected retriever and public index files.
+
+The 30 public questions have reviewed text spans in named PDFs. Before searching, the evaluator maps each span to the current index using case-insensitive word sequences with punctuation and whitespace normalized. A missing span stops the run for review. If chunking changes, check the passages before updating the spans. Results count once per distinct labeled passage, with repeated IDs consuming rank positions. The same question set is used for hybrid, FAISS-only and BM25-only search.
+
+The default output is `reports/evaluation.json`. Use separate output paths to preserve previous runs. The optional `--expand` and `--generate` flags use Groq. Generation sends the selected passages to the provider. Disabled metrics appear as JSON nulls. Combined mode measures public evidence in mixed results and requires an authorized firm user. The public labels cannot score firm-only questions.
+
+See the [Step 3 baseline](reports/step3-baseline.md) for the results, metric definitions and limitations.
+
 ## Retrieval pipeline detail
 
 1. **Query variants** — the original query, a normalized form, a stopword-stripped form, and up to three LLM-generated rephrasings (when Groq is available) are searched independently.
@@ -350,18 +389,20 @@ When fewer than three chunks are retrieved, the answer is prefixed with an evide
 
 | Package                  | Version   | Purpose                              |
 |--------------------------|-----------|--------------------------------------|
-| PyMuPDF                  | latest    | PDF text extraction                  |
-| langchain-text-splitters | latest    | RecursiveCharacterTextSplitter       |
+| PyMuPDF                  | 1.27.2.3  | PDF text extraction                  |
+| langchain-text-splitters | 1.1.2     | RecursiveCharacterTextSplitter       |
 | sentence-transformers    | 3.0.1     | Embedding model and cross-encoder    |
+| transformers             | 4.57.6    | Transformer model loading            |
 | faiss-cpu                | 1.13.1    | Dense vector index                   |
 | numpy                    | 2.3.5     | Vector arrays                        |
 | torch                    | 2.6.0     | Backend for sentence-transformers    |
-| rank-bm25                | latest    | BM25Okapi keyword index              |
-| groq                     | latest    | Groq API client                      |
+| rank-bm25                | 0.2.2     | BM25Okapi keyword index              |
+| groq                     | 1.2.0     | Groq API client                      |
 | streamlit                | 1.57.0    | Development UI                       |
-| bcrypt                   | latest    | Password hashing                     |
-| python-dotenv            | latest    | .env loading                         |
-| tqdm                     | latest    | Ingestion progress bars              |
+| starlette                | 0.52.1    | Streamlit web server middleware      |
+| bcrypt                   | 5.0.0     | Password hashing                     |
+| python-dotenv            | 1.2.2     | .env loading                         |
+| tqdm                     | 4.67.3    | Ingestion progress bars              |
 
 ### Backend (backend/requirements.txt)
 
@@ -387,7 +428,7 @@ When fewer than three chunks are retrieved, the answer is prefixed with an evide
 ## Known constraints
 
 - Scanned PDFs without embedded text cannot be ingested. The pipeline detects and skips them.
-- The first retrieval request after startup is slower because embedding and reranker models are loaded lazily (or eagerly if `PAKLAW_EAGER_MODEL_LOAD=true`).
+- The first search loads the index files from disk. The FastAPI backend also loads the models on first use if `PAKLAW_EAGER_MODEL_LOAD=false`.
 - The `_load_corpus_assets` function caches index files in memory using `lru_cache`. If a firm index is rebuilt while the server is running, restart the backend to pick up the new files.
 - The Streamlit UI and the FastAPI backend are independent surfaces; they do not share a session or JWT. Run one or the other, not both against the same user store concurrently during development.
 - `PAKLAW_JWT_SECRET` defaults to a plaintext development value. Replace it with a randomly generated secret before handling any non-demo credentials.

@@ -8,29 +8,11 @@ Dependencies: sentence-transformers, faiss-cpu, numpy, pickle
 
 import os
 import pickle
-from functools import lru_cache
 
 import faiss
 import numpy as np
 
-
-EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
-
-
-@lru_cache(maxsize=1)
-def get_embedding_backend():
-    """Load the transformer embedding model required for FAISS indexing."""
-    try:
-        from sentence_transformers import SentenceTransformer
-    except ImportError as exc:
-        raise RuntimeError(
-            "sentence-transformers is required for indexing. Install requirements.txt before running ingestion."
-        ) from exc
-
-    try:
-        return SentenceTransformer(EMBEDDING_MODEL_NAME)
-    except Exception as exc:
-        raise RuntimeError(f"Failed to load embedding model {EMBEDDING_MODEL_NAME}: {exc}") from exc
+from model_backends import get_embedding_backend
 
 
 def _normalize_embeddings(embeddings: np.ndarray) -> np.ndarray:
