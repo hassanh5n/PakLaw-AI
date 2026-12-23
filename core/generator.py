@@ -26,9 +26,27 @@ SYSTEM_PROMPT = (
 )
 
 
-def _format_chunk(chunk: dict, index: int) -> str:
+def passage_text(chunk: dict) -> str:
+	"""Omit the search prefix when quoting the extracted passage."""
 	text = str(chunk.get("text", "")).strip()
+	if chunk.get("context"):
+		text = text.removeprefix(chunk["context"] + "\n")
+	return text
+
+
+def source_reference(chunk: dict) -> str:
 	source_doc = chunk.get("source_doc", "unknown document")
+	if chunk.get("law_title"):
+		source_doc = f"{chunk['law_title']} ({source_doc})"
+	start, end = chunk.get("page_start"), chunk.get("page_end")
+	if start:
+		source_doc += f", PDF pages {start}–{end}" if end and end != start else f", PDF page {start}"
+	return source_doc
+
+
+def _format_chunk(chunk: dict, index: int) -> str:
+	text = passage_text(chunk)
+	source_doc = source_reference(chunk)
 	section_hint = chunk.get("section_hint") or "N/A"
 	law_domain = chunk.get("law_domain", "unknown")
 	access_level = chunk.get("access_level", "unknown")

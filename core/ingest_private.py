@@ -8,12 +8,14 @@ Dependencies: ingestion/*, build_bm25
 
 import os
 
-from ingestion.extractor import extract_text_from_pdf, is_text_extractable
-from ingestion.cleaner import clean_text
-from ingestion.chunker import chunk_text
-from ingestion.tagger import tag_chunks
-from ingestion.index_builder import build_faiss_index
-from build_bm25 import build_bm25_index
+if __package__:
+    from .ingestion.pipeline import pdf_chunks
+    from .ingestion.index_builder import build_faiss_index
+    from .build_bm25 import build_bm25_index
+else:  # Script execution and the backend's CORE_DIR import path.
+    from ingestion.pipeline import pdf_chunks
+    from ingestion.index_builder import build_faiss_index
+    from build_bm25 import build_bm25_index
 
 
 def ingest_firm_pdf(
@@ -29,23 +31,9 @@ def ingest_firm_pdf(
 
     filename = os.path.basename(pdf_path)
 
-    if not is_text_extractable(pdf_path):
-        raise ValueError(f"{filename} appears to be a scanned PDF — text extraction failed.")
-
-    # --- Extract → Clean → Chunk → Tag ---
-    pages = extract_text_from_pdf(pdf_path)
-    full_text = "\n\n".join(clean_text(text) for _, text in pages)
-    chunks = chunk_text(full_text)
-
-    if not chunks:
-        raise ValueError(f"{filename} produced 0 chunks after processing.")
-
-    new_chunks = tag_chunks(
-        chunk_texts=chunks,
-        source_doc=filename,
-        firm_id=firm_id,
-        access_level=access_level,
-    )
+    new_chunks = pdf_chunks(pdf_path, firm_id, access_level)
+    if not new_chunks:
+        raise ValueError(f"{filename} has no usable text layer.")
 
     # Load existing firm chunks if the index already exists, then append.
     # This preserves previously ingested documents when adding a new one.
@@ -92,24 +80,10 @@ def ingest_firm_pdfs_batch(
     for pdf_path in pdf_paths:
         filename = os.path.basename(pdf_path)
 
-        if not is_text_extractable(pdf_path):
-            print(f"[SKIP] {filename} — scanned PDF, skipping")
+        new_chunks = pdf_chunks(pdf_path, firm_id, access_level)
+        if not new_chunks:
+            print(f"[SKIP] {filename} has no usable text layer")
             continue
-
-        pages = extract_text_from_pdf(pdf_path)
-        full_text = "\n\n".join(clean_text(text) for _, text in pages)
-        chunks = chunk_text(full_text)
-
-        if not chunks:
-            print(f"[WARN] {filename} — 0 chunks produced")
-            continue
-
-        new_chunks = tag_chunks(
-            chunk_texts=chunks,
-            source_doc=filename,
-            firm_id=firm_id,
-            access_level=access_level,
-        )
         all_chunks.extend(new_chunks)
         print(f"[OK] {filename} → {len(new_chunks)} chunks")
 

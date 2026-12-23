@@ -37,6 +37,9 @@ class SearchRequest(BaseModel):
 class SourceChunk(BaseModel):
     chunk_id: str | None = None
     source_doc: str | None = None
+    law_title: str | None = None
+    page_start: int | None = None
+    page_end: int | None = None
     section_hint: str | None = None
     law_domain: str | None = None
     access_level: str | None = None
@@ -49,6 +52,14 @@ class SourceChunk(BaseModel):
     bm25_score: float | None = None
     low_confidence: bool = False
     note: str | None = None
+
+    @classmethod
+    def from_retrieved(cls, chunk: dict) -> SourceChunk:
+        """Return the quoted passage without its search-only heading."""
+        source = cls(**chunk)
+        if chunk.get("context"):
+            source.text = source.text.removeprefix(chunk["context"] + "\n")
+        return source
 
 
 class SearchResponse(BaseModel):

@@ -5,10 +5,7 @@ python-multipart==0.0.20
 python-dotenv
 anyio
 bcrypt
-PyMuPDF
-langchain
-langchain-community
-langchain-text-splitters
+PyMuPDF==1.27.2.3
 sentence-transformers==3.0.1
 faiss-cpu==1.9.0
 numpy==1.26.4

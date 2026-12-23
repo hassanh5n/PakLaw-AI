@@ -21,7 +21,7 @@ from access_control import (
 	authenticate_user,
 	ensure_default_users,
 )
-from generator import generate_answer, MIN_RETRIEVED_CHUNKS_FOR_CONFIDENT_ANSWER
+from generator import generate_answer, MIN_RETRIEVED_CHUNKS_FOR_CONFIDENT_ANSWER, passage_text, source_reference
 from retriever import retrieve_chunks
 
 
@@ -146,7 +146,7 @@ def _format_result_cards(results: list[dict], key_prefix: str) -> None:
 		bm25_score = result.get("bm25_score")
 
 		# Compact header with source and quick metadata
-		header = f"{index}. {result.get('source_doc', 'Unknown source')}"
+		header = f"{index}. {source_reference(result)}"
 		subtitle = (
 			f"Corpus: {result.get('corpus', 'unknown')} | Access: {result.get('access_level', 'unknown')} | "
 			f"Domain: {result.get('law_domain', 'unknown')} | Section: {result.get('section_hint') or 'N/A'}"
@@ -176,7 +176,7 @@ def _format_result_cards(results: list[dict], key_prefix: str) -> None:
 				st.markdown(badge_html, unsafe_allow_html=True)
 
 			# Show truncated chunk text, with optional full view
-			full_text = str(result.get("text", ""))
+			full_text = passage_text(result)
 			preview = full_text if len(full_text) <= 400 else full_text[:400].rstrip() + "..."
 			st.write(preview)
 			if len(full_text) > 400:
@@ -294,7 +294,8 @@ def _render_answer_block(answer: str, chunks: list[dict] | None = None) -> None:
 				seen.add(src)
 				section = c.get("section_hint") or ""
 				firm = c.get("firm_id") or "public"
-				citations.append(f"{src} - {section} ({firm})" if section else f"{src} ({firm})")
+				reference = source_reference(c)
+				citations.append(f"{reference} - {section} ({firm})" if section else f"{reference} ({firm})")
 
 			if citations:
 				st.markdown("**Cited sources:**")

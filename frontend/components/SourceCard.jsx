@@ -24,6 +24,8 @@ export default function SourceCard({ source, index }) {
   const score =
     source.relevance_score ?? source.rerank_score ?? source.combined_score ?? source.faiss_score;
   const strength = getMatchStrength(source);
+  const { page_start: start, page_end: end } = source;
+  const pages = start && (end && end !== start ? `PDF pp. ${start}–${end}` : `PDF p. ${start}`);
 
   return (
     <article
@@ -39,11 +41,10 @@ export default function SourceCard({ source, index }) {
         </span>
         <span className="source-title-group">
           <span className="source-title">
-            {source.source_doc || "Unknown source"}
+            {source.law_title || source.source_doc || "Unknown source"}
           </span>
           <span className="source-meta">
-            {source.section_hint || "No section hint"} ·{" "}
-            {source.corpus || "public"}
+            {[source.section_hint, pages, source.corpus || "public"].filter(Boolean).join(" · ")}
           </span>
         </span>
         <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -61,6 +62,7 @@ export default function SourceCard({ source, index }) {
 
       {open && (
         <div className="source-body">
+          {source.law_title && <small>{source.source_doc}</small>}
           <div className="source-badges">
             <span>{source.law_domain || "general"}</span>
             <span>{source.access_level || "public"}</span>

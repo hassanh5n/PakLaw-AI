@@ -1,11 +1,6 @@
 
 # PDF Extraction 
-PyMuPDF              # PDF text extraction (import as 'fitz')
-
-# Text Processing & Chunking 
-langchain             # RecursiveCharacterTextSplitter
-langchain-community   # LangChain community integrations
-langchain-text-splitters
+PyMuPDF==1.27.2.3
 
 # Embeddings & Semantic Search 
 sentence-transformers==3.0.1  # all-MiniLM-L6-v2 + cross-encoder

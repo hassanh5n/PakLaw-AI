@@ -60,7 +60,7 @@ async def _run_search(
         query=payload.query,
         answer=answer,
         confidence=_confidence_for(chunks),
-        sources=[SourceChunk(**chunk) for chunk in chunks],
+        sources=[SourceChunk.from_retrieved(chunk) for chunk in chunks],
     )
 
 

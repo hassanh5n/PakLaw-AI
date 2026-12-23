@@ -1,34 +1,24 @@
-"""
-Module: cleaner
-Purpose: Cleans raw extracted text by removing headers, footers, page numbers, and OCR noise.
-Inputs: Raw text string from extractor.
-Outputs: Cleaned text string.
-Dependencies: re (standard library)
-"""
+"""Normalize whitespace without erasing numbers, citations or legal names."""
 
 import re
 
 
 def clean_text(raw_text: str) -> str:
-    """Normalize extracted PDF text by removing common legal-PDF noise patterns."""
-    text = raw_text
+    text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u200b\ufeff]", "", raw_text)
+    text = text.replace("\u00ad", "-")
+    lines = [" ".join(line.split()) for line in text.splitlines() if line.strip()]
+    return "\n".join(line for line in lines if not re.fullmatch(
+        r"Page \d+(?: of \d+)?|[-–] \d+ [-–]|_{5,}", line, re.I
+    ))
 
-    # Remove standalone page numbers (e.g. "- 12 -", "Page 12", "12\n")
-    text = re.sub(r'(?i)\bpage\s+\d+\b', '', text)
-    text = re.sub(r'\b-\s*\d+\s*-\b', '', text)
-    text = re.sub(r'(?m)^\s*\d+\s*$', '', text)  # Line that is only a number
 
-    # Remove common header/footer patterns found in Pakistani legal PDFs
-    text = re.sub(r'(?i)(national assembly of pakistan|senate of pakistan)', '', text)
-    text = re.sub(r'(?i)(islamabad\s*,?\s*the\s+\d+)', '', text)
-    text = re.sub(r'(?i)(gazette of pakistan)', '', text)
-
-    # Collapse excessive whitespace while preserving paragraph breaks
-    text = re.sub(r'\n{3,}', '\n\n', text)   # 3+ newlines → 2 newlines
-    text = re.sub(r'[ \t]{2,}', ' ', text)   # Multiple spaces/tabs → one space
-    text = re.sub(r' \n', '\n', text)         # Trailing spaces before newline
-
-    # Remove null bytes and non-printable characters (common OCR artifacts)
-    text = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', '', text)
-
-    return text.strip()
+def clean_page(text: str, source: str) -> str:
+    text = clean_text(text)
+    # These editions print a running title followed by the printed folio.
+    if source == "constitution_of_pakistan.pdf":
+        text = re.sub(r"^CONSTITUTION OF PAKISTAN\n\d+\n", "", text)
+    elif source == "income_tax_ordinance_2001.pdf":
+        text = re.sub(r"^(?:Chapter |[A-Z]+ Schedule)[^\n]*_{4,}\n\d+\n", "", text, flags=re.I)
+    elif source == "pakistan_company_act_2017.pdf":
+        text = re.sub(r"^\d+\n", "", text)
+    return text

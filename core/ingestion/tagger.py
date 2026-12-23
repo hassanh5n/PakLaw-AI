@@ -1,75 +1,52 @@
-"""
-Module: tagger
-Purpose: Attaches metadata to each chunk (source_doc, law_domain, section_hint, etc.).
-Inputs: List of chunk texts, source PDF filename, firm context.
-Outputs: List of chunk dicts with metadata fields.
-Dependencies: hashlib (standard library)
-"""
+"""Attach provenance, access scope and a reproducible ID to each passage."""
 
 import hashlib
+import json
 import re
 
-# Mapping from filename keywords to law_domain values
+PUBLIC_TITLES = {
+    "code_of_criminal_procedure_1898.pdf": "Code of Criminal Procedure 1898 (CrPC)",
+    "constitution_of_pakistan.pdf": "Constitution of Pakistan",
+    "income_tax_ordinance_2001.pdf": "Income Tax Ordinance 2001",
+    "labour_laws.pdf": "Labour Laws",
+    "muslim-family-laws-ordinance-1961.pdf": "Muslim Family Laws Ordinance 1961",
+    "pakistan_company_act_2017.pdf": "Companies Act 2017",
+    "pakistan_contract_act_1872.pdf": "Contract Act 1872",
+    "pakistan_penal_code.pdf": "Pakistan Penal Code (PPC)",
+}
 _DOMAIN_MAP = {
-    "constitution":  "constitutional",
-    "penal":         "criminal",
-    "ppc":           "criminal",
-    "criminal_proc": "criminal",
-    "crpc":          "criminal",
-    "family":        "family",
-    "contract":      "civil",
-    "labour":        "labour",
-    "tax":           "taxation",
-    "income_tax":    "taxation",
-    "companies":     "corporate",
-    "corporate":     "corporate",
+    "constitution": "constitutional", "penal": "criminal", "ppc": "criminal",
+    "criminal_proc": "criminal", "crpc": "criminal", "family": "family",
+    "contract": "civil", "labour": "labour", "tax": "taxation",
+    "companies": "corporate", "company": "corporate", "corporate": "corporate",
 }
 
 
-def _detect_domain(filename: str) -> str:
-    """Infer a coarse law domain from the source filename."""
-    lower = filename.lower()
-    for keyword, domain in _DOMAIN_MAP.items():
-        if keyword in lower:
-            return domain
-    return "general"
-
-
-def _detect_section_hint(chunk_text: str) -> str | None:
-    """Extract a leading article/section hint from the chunk text when present."""
-    # Match patterns like "Article 25", "Section 302", "Art. 4", "Sec. 17"
-    pattern = r'(?i)^(article|section|art\.|sec\.)\s*(\d+[A-Z]?)'
-    match = re.search(pattern, chunk_text.strip())
-    if match:
-        return f"{match.group(1).capitalize()} {match.group(2)}"
-    return None
-
-
-def _make_chunk_id(source_doc: str, position: int) -> str:
-    """Create a short stable identifier for a chunk within a source document."""
-    raw = f"{source_doc}::{position}"
-    return hashlib.sha256(raw.encode()).hexdigest()[:8]
-
-
-def tag_chunks(
-    chunk_texts: list[str],
-    source_doc: str,
-    firm_id: str | None = None,
-    access_level: str = "public",
-) -> list[dict]:
-    """Attach source, access, and chunk metadata to each chunk string."""
-    domain = _detect_domain(source_doc)
+def tag_chunks(chunk_texts, source_doc, firm_id=None, access_level="public", law_title=None):
+    """Accept page-aware passages as well as legacy plain strings."""
+    filename = source_doc.lower()
+    domain = next((d for key, d in _DOMAIN_MAP.items() if key in filename), "general")
+    title = law_title
+    if firm_id is None and access_level == "public":
+        title = title or PUBLIC_TITLES.get(filename)
     tagged = []
-
-    for i, text in enumerate(chunk_texts):
+    for i, item in enumerate(chunk_texts):
+        if isinstance(item, str):
+            match = re.match(r"(article|section|art\.|sec\.)\s*\d+[-A-Z]*\b", item.strip(), re.I)
+            item = {"text": item, "section_hint": match[0] if match else None}
+        identity = json.dumps([source_doc, firm_id, access_level, title, i, item], sort_keys=True)
+        # The same text used by FAISS, BM25 and the reranker carries its
+        # source context. Keep the prefix separate for quoting the PDF.
+        context = " | ".join(filter(None, [title, item["section_hint"]]))
         tagged.append({
-            "text":         text,
-            "source_doc":   source_doc,
-            "law_domain":   domain,
-            "section_hint": _detect_section_hint(text),
-            "firm_id":      firm_id,
+            **item,
+            "text": f"{context}\n{item['text']}" if context else item["text"],
+            "context": context,
+            "source_doc": source_doc,
+            "law_title": title,
+            "law_domain": domain,
+            "firm_id": firm_id,
             "access_level": access_level,
-            "chunk_id":     _make_chunk_id(source_doc, i),
+            "chunk_id": hashlib.sha256(identity.encode()).hexdigest()[:24],
         })
-
     return tagged
