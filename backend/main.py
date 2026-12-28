@@ -14,7 +14,7 @@ from access_control import ensure_default_users
 async def lifespan(app: FastAPI):
     ensure_default_users(db_path=str(USERS_DB_PATH))
     if EAGER_MODEL_LOAD:
-        from retriever import get_embedding_backend, get_reranker_backend
+        from core.retriever import get_embedding_backend, get_reranker_backend
 
         await to_thread.run_sync(get_embedding_backend)
         await to_thread.run_sync(get_reranker_backend)

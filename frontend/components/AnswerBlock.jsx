@@ -106,7 +106,10 @@ export default function AnswerBlock({ result }) {
   }
 
   const answerContent =
-    result.answer || "Sources retrieved. Answer generation was disabled.";
+    result.answer ||
+    (result.sources.length
+      ? "Sources retrieved. Answer generation was disabled."
+      : "No relevant evidence found in the selected documents.");
 
   return (
     <section className="answer-block">
@@ -117,7 +120,7 @@ export default function AnswerBlock({ result }) {
       <div className="answer-text">{formatAnswer(answerContent)}</div>
 
       <div className="sources-list">
-        <div className="section-label">Sources</div>
+        {result.sources.length > 0 && <div className="section-label">Sources</div>}
         {result.sources.map((source, index) => (
           <SourceCard
             key={source.chunk_id || `${source.source_doc}-${index}`}

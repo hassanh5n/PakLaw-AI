@@ -29,7 +29,7 @@ def build_bm25_index(chunks_pkl_path: str, output_dir: str, index_name: str) -> 
     with open(bm25_path, "wb") as f:
         pickle.dump(bm25, f)
 
-    print(f"Saved BM25 index → {bm25_path}  ({len(chunks)} documents)")
+    print(f"Saved BM25 index -> {bm25_path}  ({len(chunks)} documents)")
 
 
 if __name__ == "__main__":

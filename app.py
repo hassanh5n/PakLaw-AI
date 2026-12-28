@@ -21,8 +21,8 @@ from access_control import (
 	authenticate_user,
 	ensure_default_users,
 )
-from generator import generate_answer, MIN_RETRIEVED_CHUNKS_FOR_CONFIDENT_ANSWER, passage_text, source_reference
-from retriever import retrieve_chunks
+from generator import generate_answer, passage_text, source_reference
+from retriever import confidence_for, retrieve_chunks
 
 
 APP_TITLE = "PakLaw AI"
@@ -160,7 +160,10 @@ def _format_result_cards(results: list[dict], key_prefix: str) -> None:
 			with right_col:
 				# Compute evidence strength for this source using computed relevance_score when available
 				score = float(result.get("relevance_score") or result.get("rerank_score") or result.get("combined_score") or 0.0)
-				if result.get("low_confidence"):
+				if result.get("retrieval_method") == "continuation":
+					badge_label = "Context"
+					badge_color = "#64748b"
+				elif result.get("low_confidence"):
 					badge_label = "Low confidence"
 					badge_color = "#c0392b"
 				elif score >= 0.75:
@@ -255,33 +258,8 @@ def _render_answer_block(answer: str, chunks: list[dict] | None = None) -> None:
 	if answer:
 		st.write(answer)
 
-		# Also show confidence beside the answer and warn if any returned chunk is low-confidence
-		chunks = chunks or []
-
-		# Compute confidence similarly to retrieval summary
-		if chunks:
-			top_score = max((r.get("rerank_score") or r.get("combined_score") or 0.0) for r in chunks)
-			evidence_saturation = min(len(chunks) / max(MIN_RETRIEVED_CHUNKS_FOR_CONFIDENT_ANSWER, 1), 1.0)
-			raw_confidence = (0.7 * max(min(top_score, 1.0), 0.0)) + (0.3 * evidence_saturation)
-			confidence_pct = int(round(raw_confidence * 100))
-			# Show a colored badge next to the answer with confidence
-			if raw_confidence >= 0.75:
-				badge_color = "#2ecc71"  # green
-			elif raw_confidence >= 0.45:
-				badge_color = "#f39c12"  # orange
-			else:
-				badge_color = "#e74c3c"  # red
-
-			col_left, col_right = st.columns([6, 1])
-			with col_left:
-				st.write("")
-			with col_right:
-				badge_html = f"<div style='background:{badge_color};color:white;padding:6px;border-radius:6px;text-align:center;font-weight:bold'>{confidence_pct}%</div>"
-				st.markdown(badge_html, unsafe_allow_html=True)
-
-			# Visible warning if any chunk was flagged low-confidence
-			if any(c.get("low_confidence") for c in chunks):
-				st.warning("Some retrieved sources are low-confidence - verify citations before relying on this answer.")
+		if chunks and confidence_for(chunks) == "low":
+			st.warning("Weak retrieval evidence. Verify the sources before relying on this result.")
 
 		# Show compact professional citations (top unique documents)
 		if chunks:
@@ -311,33 +289,7 @@ def _render_retrieval_summary(results: list[dict]) -> None:
 		st.caption("No retrieved evidence.")
 		return
 
-	count = len(results)
-	# Determine top score using rerank_score when available
-	top_score = max((r.get("rerank_score") or r.get("combined_score") or 0.0) for r in results)
-
-	# Blend retrieval score and evidence count into a single confidence percentage.
-	# Weight: 70% retrieval top score, 30% evidence saturation (relative to ideal chunk count).
-	evidence_saturation = min(count / max(MIN_RETRIEVED_CHUNKS_FOR_CONFIDENT_ANSWER, 1), 1.0)
-	raw_confidence = (0.7 * max(min(top_score, 1.0), 0.0)) + (0.3 * evidence_saturation)
-	confidence_pct = int(round(raw_confidence * 100))
-
-	# Friendly label
-	if raw_confidence >= 0.75:
-		strength = "High evidence"
-		color = "green"
-	elif raw_confidence >= 0.45:
-		strength = "Moderate evidence"
-		color = "orange"
-	else:
-		strength = "Low evidence"
-		color = "red"
-
-	left, right = st.columns([3, 1])
-	with left:
-		st.markdown(f"**Retrieved:** {count} chunk(s) - **{strength}**")
-	with right:
-		st.metric("Confidence", f"{confidence_pct}%")
-		st.progress(confidence_pct)
+	st.markdown(f"**Retrieved:** {len(results)} passage(s) — **{confidence_for(results).title()} retrieval confidence**")
 
 
 def _generate_answer_safe(query: str, chunks: list[dict]) -> str:

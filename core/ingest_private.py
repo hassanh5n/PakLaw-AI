@@ -54,7 +54,7 @@ def ingest_firm_pdf(
     # Rebuild BM25 index from the updated chunks.pkl
     build_bm25_index(chunks_pkl_path, output_dir, index_name)
 
-    print(f"Firm index updated → {output_dir}/")
+    print(f"Firm index updated -> {output_dir}/")
 
 
 def ingest_firm_pdfs_batch(
@@ -85,7 +85,7 @@ def ingest_firm_pdfs_batch(
             print(f"[SKIP] {filename} has no usable text layer")
             continue
         all_chunks.extend(new_chunks)
-        print(f"[OK] {filename} → {len(new_chunks)} chunks")
+        print(f"[OK] {filename} -> {len(new_chunks)} chunks")
 
     if not all_chunks:
         raise ValueError("No chunks produced from any of the uploaded PDFs.")
@@ -95,4 +95,4 @@ def ingest_firm_pdfs_batch(
     # Single index rebuild for all documents combined
     build_faiss_index(all_chunks, output_dir, index_name)
     build_bm25_index(chunks_pkl_path, output_dir, index_name)
-    print(f"Firm index rebuilt → {output_dir}/")
+    print(f"Firm index rebuilt -> {output_dir}/")

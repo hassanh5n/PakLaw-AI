@@ -14,19 +14,6 @@ from access_control import UserRecord
 router = APIRouter(prefix="/search", tags=["search"])
 
 
-def _confidence_for(chunks: list[dict]) -> str:
-    if not chunks:
-        return "low"
-    if any(chunk.get("low_confidence") for chunk in chunks):
-        return "low"
-    best_score = max(float(chunk.get("relevance_score") or 0.0) for chunk in chunks)
-    if best_score >= 0.68:
-        return "high"
-    if best_score >= 0.35:
-        return "medium"
-    return "low"
-
-
 async def _run_search(
     *,
     mode: str,
@@ -35,8 +22,8 @@ async def _run_search(
     firm_id: str | None,
     corpora: list[str],
 ) -> SearchResponse:
-    from generator import generate_answer
-    from retriever import retrieve_chunks
+    from core.generator import generate_answer
+    from core.retriever import confidence_for, retrieve_chunks
 
     retriever_call = partial(
         retrieve_chunks,
@@ -59,7 +46,7 @@ async def _run_search(
         mode=mode,
         query=payload.query,
         answer=answer,
-        confidence=_confidence_for(chunks),
+        confidence=confidence_for(chunks),
         sources=[SourceChunk.from_retrieved(chunk) for chunk in chunks],
     )
 

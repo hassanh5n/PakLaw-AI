@@ -20,7 +20,7 @@ SYSTEM_PROMPT = (
 	"You are a legal research assistant for Pakistani law.\n"
 	"You must answer using the retrieved context as your primary evidence.\n"
 	"Always cite the specific article, section, document name, or chunk number that supports your answer.\n"
-	"If the retrieved context is incomplete, say so briefly and answer from the best available evidence instead of refusing.\n"
+	"If the sources do not support an answer, say so. Give only claims supported by the sources.\n"
 	"Never fabricate citations.\n"
 	"Keep answers clear enough for a non-lawyer to understand."
 )
@@ -77,7 +77,7 @@ def build_user_prompt(query: str, chunks: list[dict], max_chunks: int = 10) -> s
 	return (
 		f"{evidence_note}"
 		f"Question: {query.strip()}\n\n"
-		"Use the retrieved context as primary evidence. If the context is incomplete, still provide the most likely legal answer and cite the evidence you used.\n\n"
+		"Use the retrieved context as primary evidence. State what the sources leave unresolved. Do not guess.\n\n"
 		f"Context:\n{context_text}\n\n"
 		"Write a concise legal answer and cite the supporting source doc, section hint, "
 		"or bracketed context item number for every material claim. If evidence is thin, say that plainly."
@@ -103,62 +103,31 @@ def generate_answer(
 		A legal answer string with citations.
 	"""
 
-	no_context = False
 	if not chunks:
-		# Instead of failing, allow the LLM to produce a cautious, non-assertive answer
-		# that clearly states no authoritative sources were found in the indexed corpus.
-		no_context = True
+		return "I couldn't find relevant evidence in the selected documents. Try a law title, provision number or more specific question."
+	if chunks[0].get("low_confidence"):
+		return "The closest matches are too weak to support an answer. Review the sources below or narrow your question."
 
-	# Prefer explicit API key, otherwise use env
 	load_dotenv()
 	resolved_api_key = api_key or os.getenv("GROQ_API_KEY")
 	if not resolved_api_key:
-		# If no API key is configured, allow a graceful fallback message instead of hard error.
-		resolved_api_key = None
+		raise RuntimeError("GROQ_API_KEY is not configured. Set it in the environment or pass api_key.")
 
-	try:
-		from groq import Groq
-	except Exception as exc:
-		raise RuntimeError(f"Failed to import Groq client: {exc}") from exc
+	from groq import Groq
 
 	resolved_model = model or DEFAULT_GROQ_MODEL
-	client = None
-	response = None
-	if resolved_api_key:
-		client = Groq(api_key=resolved_api_key)
-		try:
-			# If no context was retrieved, instruct the model to produce a cautious, best-effort
-			# answer and explicitly state uncertainty and next steps.
-			user_prompt = build_user_prompt(query, chunks)
-			if no_context:
-				user_prompt = (
-					"No relevant documents were found in the indexed corpus. "
-					"Do not invent citations. Provide a cautious, high-level legal explanation of the likely issues, "
-					"state the uncertainty, and suggest concrete next steps (e.g., consult a lawyer, search specific statutes).\n\n"
-					+ user_prompt
-				)
-
-			response = client.chat.completions.create(
-				model=resolved_model,
-				temperature=0.15 if no_context else 0.1,
-				messages=[
-					{"role": "system", "content": SYSTEM_PROMPT},
-					{"role": "user", "content": user_prompt},
-				],
-			)
-		except Exception as exc:
-			raise RuntimeError(f"Failed to generate answer with Groq model {resolved_model}: {exc}") from exc
-
-	# If no API key / client is available, fall back to a safe non-assertive message.
-	if response is None:
-		if no_context:
-			return (
-				"I could not find any directly relevant documents in the indexed corpus to answer your question. "
-				"I can offer general information based on common legal principles, but this is not a substitute for professional legal advice. "
-				"If you need an authoritative answer, consider searching specific statutes or consulting a qualified lawyer."
-			)
-		else:
-			raise RuntimeError("GROQ_API_KEY is not configured. Set it in the environment or pass api_key.")
+	client = Groq(api_key=resolved_api_key)
+	try:
+		response = client.chat.completions.create(
+			model=resolved_model,
+			temperature=0.1,
+			messages=[
+				{"role": "system", "content": SYSTEM_PROMPT},
+				{"role": "user", "content": build_user_prompt(query, chunks)},
+			],
+		)
+	except Exception as exc:
+		raise RuntimeError(f"Failed to generate answer with Groq model {resolved_model}: {exc}") from exc
 
 	answer = (response.choices[0].message.content or "").strip()
 	if not answer:

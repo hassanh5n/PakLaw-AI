@@ -30,6 +30,8 @@ FRONTEND_ORIGINS = [
     if origin.strip()
 ]
 
+if str(ROOT_DIR) not in sys.path:
+    sys.path.append(str(ROOT_DIR))
 if str(CORE_DIR) not in sys.path:
     sys.path.insert(0, str(CORE_DIR))
 

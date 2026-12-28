@@ -4,6 +4,7 @@ import { ChevronDown, ChevronUp, FileText } from "lucide-react";
 import { useState } from "react";
 
 function getMatchStrength(source) {
+  if (source.note && source.relevance_score == null) return null;
   if (source.low_confidence) return "weak";
   const score =
     source.relevance_score ?? source.rerank_score ?? source.combined_score ?? source.faiss_score;
@@ -70,6 +71,7 @@ export default function SourceCard({ source, index }) {
               <span className="muted-badge">low match</span>
             )}
           </div>
+          {source.note && <small>{source.note}</small>}
           <p>{source.text}</p>
         </div>
       )}

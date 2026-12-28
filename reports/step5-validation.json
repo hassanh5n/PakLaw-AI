@@ -1,0 +1,417 @@
+{
+  "dev": [
+    {
+      "query": "How must a Muslim marriage be registered?",
+      "expected": [
+        "muslim-family",
+        "Section 5"
+      ],
+      "step4": {
+        "returned": 8,
+        "pass": true,
+        "best_logit": 7.842
+      },
+      "step5": {
+        "returned": 8,
+        "pass": true,
+        "best_logit": 7.842,
+        "weak": false
+      }
+    },
+    {
+      "query": "What is fraud under the Contract Act?",
+      "expected": [
+        "pakistan_contract",
+        "Section 17"
+      ],
+      "step4": {
+        "returned": 8,
+        "pass": true,
+        "best_logit": 8.939
+      },
+      "step5": {
+        "returned": 8,
+        "pass": true,
+        "best_logit": 8.939,
+        "weak": false
+      }
+    },
+    {
+      "query": "Where does the Constitution protect freedom of movement?",
+      "expected": [
+        "constitution",
+        "Article 15"
+      ],
+      "step4": {
+        "returned": 8,
+        "pass": true,
+        "best_logit": 5.777
+      },
+      "step5": {
+        "returned": 5,
+        "pass": true,
+        "best_logit": 5.777,
+        "weak": false
+      }
+    },
+    {
+      "query": "What is the penalty for criminal breach of trust in the PPC?",
+      "expected": [
+        "pakistan_penal",
+        "Section 406"
+      ],
+      "step4": {
+        "returned": 8,
+        "pass": true,
+        "best_logit": 8.513
+      },
+      "step5": {
+        "returned": 8,
+        "pass": true,
+        "best_logit": 8.513,
+        "weak": false
+      }
+    },
+    {
+      "query": "What does section 7 of the Muslim Family Laws Ordinance say about talaq?",
+      "expected": [
+        "muslim-family",
+        "Section 7"
+      ],
+      "step4": {
+        "returned": 8,
+        "pass": true,
+        "best_logit": 8.451
+      },
+      "step5": {
+        "returned": 4,
+        "pass": true,
+        "best_logit": 8.451,
+        "weak": false
+      }
+    },
+    {
+      "query": "How can I repair a leaking tap?",
+      "expected": null,
+      "step4": {
+        "returned": 7,
+        "pass": false,
+        "best_logit": -11.099
+      },
+      "step5": {
+        "returned": 0,
+        "pass": true,
+        "best_logit": -11.129,
+        "weak": false
+      }
+    },
+    {
+      "query": "Give me a vegan pasta recipe",
+      "expected": null,
+      "step4": {
+        "returned": 8,
+        "pass": false,
+        "best_logit": -11.021
+      },
+      "step5": {
+        "returned": 0,
+        "pass": true,
+        "best_logit": -11.053,
+        "weak": false
+      }
+    },
+    {
+      "query": "Which team won the latest cricket world cup?",
+      "expected": null,
+      "step4": {
+        "returned": 8,
+        "pass": false,
+        "best_logit": -9.596
+      },
+      "step5": {
+        "returned": 0,
+        "pass": true,
+        "best_logit": -9.596,
+        "weak": false
+      }
+    },
+    {
+      "query": "What is the current exchange rate for USD to PKR?",
+      "expected": null,
+      "step4": {
+        "returned": 4,
+        "pass": false,
+        "best_logit": -7.224
+      },
+      "step5": {
+        "returned": 0,
+        "pass": true,
+        "best_logit": -7.224,
+        "weak": false
+      }
+    },
+    {
+      "query": "How do I renew my California driver's license?",
+      "expected": null,
+      "step4": {
+        "returned": 4,
+        "pass": false,
+        "best_logit": -8.153
+      },
+      "step5": {
+        "returned": 0,
+        "pass": true,
+        "best_logit": -10.384,
+        "weak": false
+      }
+    },
+    {
+      "query": "What are the GDPR data portability deadlines in France?",
+      "expected": null,
+      "step4": {
+        "returned": 8,
+        "pass": false,
+        "best_logit": -10.944
+      },
+      "step5": {
+        "returned": 0,
+        "pass": true,
+        "best_logit": -11.311,
+        "weak": false
+      }
+    }
+  ],
+  "holdout": [
+    {
+      "query": "What is misrepresentation under the Contract Act?",
+      "expected": [
+        "pakistan_contract",
+        "Section 18"
+      ],
+      "step4": {
+        "returned": 8,
+        "pass": true,
+        "best_logit": 9.427
+      },
+      "step5": {
+        "returned": 8,
+        "pass": true,
+        "best_logit": 9.427,
+        "weak": false
+      }
+    },
+    {
+      "query": "What compensation is available for breach of contract?",
+      "expected": [
+        "pakistan_contract",
+        "Section 73"
+      ],
+      "step4": {
+        "returned": 6,
+        "pass": true,
+        "best_logit": 6.415
+      },
+      "step5": {
+        "returned": 8,
+        "pass": true,
+        "best_logit": 6.415,
+        "weak": false
+      }
+    },
+    {
+      "query": "Which constitutional article protects peaceful assembly?",
+      "expected": [
+        "constitution",
+        "Article 16"
+      ],
+      "step4": {
+        "returned": 1,
+        "pass": true,
+        "best_logit": 6.852
+      },
+      "step5": {
+        "returned": 7,
+        "pass": true,
+        "best_logit": 6.852,
+        "weak": false
+      }
+    },
+    {
+      "query": "Explain Article 14 of the Constitution of Pakistan.",
+      "expected": [
+        "constitution",
+        "Article 14"
+      ],
+      "step4": {
+        "returned": 5,
+        "pass": true,
+        "best_logit": 8.394
+      },
+      "step5": {
+        "returned": 1,
+        "pass": true,
+        "best_logit": 8.394,
+        "weak": false
+      }
+    },
+    {
+      "query": "What does the Muslim Family Laws Ordinance say about polygamy?",
+      "expected": [
+        "muslim-family",
+        "Section 6"
+      ],
+      "step4": {
+        "returned": 5,
+        "pass": true,
+        "best_logit": 7.954
+      },
+      "step5": {
+        "returned": 8,
+        "pass": true,
+        "best_logit": 7.954,
+        "weak": false
+      }
+    },
+    {
+      "query": "When is dower payable if the marriage contract is silent?",
+      "expected": [
+        "muslim-family",
+        "Section 10"
+      ],
+      "step4": {
+        "returned": 5,
+        "pass": true,
+        "best_logit": 2.548
+      },
+      "step5": {
+        "returned": 2,
+        "pass": true,
+        "best_logit": 2.548,
+        "weak": false
+      }
+    },
+    {
+      "query": "What does the PPC say about cheating under section 420?",
+      "expected": [
+        "pakistan_penal",
+        "Section 420"
+      ],
+      "step4": {
+        "returned": 8,
+        "pass": true,
+        "best_logit": 7.887
+      },
+      "step5": {
+        "returned": 1,
+        "pass": true,
+        "best_logit": 7.887,
+        "weak": false
+      }
+    },
+    {
+      "query": "How can I train for a half marathon?",
+      "expected": null,
+      "step4": {
+        "returned": 8,
+        "pass": false,
+        "best_logit": -10.816
+      },
+      "step5": {
+        "returned": 0,
+        "pass": true,
+        "best_logit": -11.031,
+        "weak": false
+      }
+    },
+    {
+      "query": "Write a JavaScript function to reverse an array.",
+      "expected": null,
+      "step4": {
+        "returned": 4,
+        "pass": false,
+        "best_logit": -10.002
+      },
+      "step5": {
+        "returned": 0,
+        "pass": true,
+        "best_logit": -10.002,
+        "weak": false
+      }
+    },
+    {
+      "query": "Who won the last general election in Canada?",
+      "expected": null,
+      "step4": {
+        "returned": 8,
+        "pass": false,
+        "best_logit": -9.552
+      },
+      "step5": {
+        "returned": 0,
+        "pass": true,
+        "best_logit": -9.552,
+        "weak": false
+      }
+    },
+    {
+      "query": "How much is a train ticket from Lahore to Karachi today?",
+      "expected": null,
+      "step4": {
+        "returned": 8,
+        "pass": false,
+        "best_logit": -4.885
+      },
+      "step5": {
+        "returned": 0,
+        "pass": true,
+        "best_logit": -4.885,
+        "weak": false
+      }
+    },
+    {
+      "query": "What are the penalties for speeding under German traffic law?",
+      "expected": null,
+      "step4": {
+        "returned": 8,
+        "pass": false,
+        "best_logit": -4.26
+      },
+      "step5": {
+        "returned": 0,
+        "pass": true,
+        "best_logit": -4.733,
+        "weak": false
+      }
+    },
+    {
+      "query": "What is the income tax rate in Japan this year?",
+      "expected": null,
+      "step4": {
+        "returned": 8,
+        "pass": false,
+        "best_logit": 0.137
+      },
+      "step5": {
+        "returned": 4,
+        "pass": false,
+        "best_logit": -1.985,
+        "weak": true
+      }
+    },
+    {
+      "query": "What does Section 9999 of the Pakistan Penal Code require?",
+      "expected": null,
+      "step4": {
+        "returned": 8,
+        "pass": false,
+        "best_logit": 4.99
+      },
+      "step5": {
+        "returned": 0,
+        "pass": true,
+        "best_logit": null,
+        "weak": false
+      }
+    }
+  ]
+}
