@@ -1,18 +1,27 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+
+if not __package__:  # uvicorn main:app from the backend directory
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from anyio import to_thread
 from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from core.firm_paths import VaultUnavailable
 from fastapi.middleware.cors import CORSMiddleware
 
-from config import EAGER_MODEL_LOAD, FRONTEND_ORIGINS, INDEX_ROOT, USERS_DB_PATH
-from routers import auth, ingest, search
+from backend.config import EAGER_MODEL_LOAD, FRONTEND_ORIGINS, INDEX_ROOT, USERS_DB_PATH
+from backend.routers import auth, ingest, search
 
-from access_control import ensure_default_users
+from core.access_control import initialize_user_store
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    ensure_default_users(db_path=str(USERS_DB_PATH))
+    initialize_user_store(db_path=str(USERS_DB_PATH))
     if EAGER_MODEL_LOAD:
         from core.retriever import get_embedding_backend, get_reranker_backend
 
@@ -34,6 +43,18 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request, exc):
+    # FastAPI's default body includes raw passwords, invitations and queries.
+    error = exc.errors()[0]
+    return JSONResponse(status_code=422, content={"detail": f"{error['loc'][-1]}: {error['msg']}"})
+
+
+@app.exception_handler(VaultUnavailable)
+async def unavailable(request, exc):
+    return JSONResponse(status_code=503, content={"detail": "Firm storage is currently unavailable."})
+
 
 app.include_router(auth.router)
 app.include_router(search.router)

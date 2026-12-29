@@ -105,6 +105,8 @@ def generate_answer(
 
 	if not chunks:
 		return "I couldn't find relevant evidence in the selected documents. Try a law title, provision number or more specific question."
+	if any(row.get("firm_id") or row.get("corpus") == "firm" for row in chunks):
+		return "Private search returns local source passages only."
 	if chunks[0].get("low_confidence"):
 		return "The closest matches are too weak to support an answer. Review the sources below or narrow your question."
 

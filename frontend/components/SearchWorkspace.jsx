@@ -39,7 +39,7 @@ export default function SearchWorkspace({ user, intent = "public" }) {
       const data = await runSearch(resolvedMode, {
         query,
         top_k: 8,
-        expand: true,
+        expand: resolvedMode === "public",
         include_answer: true,
       });
       setResult(data);
@@ -78,7 +78,8 @@ export default function SearchWorkspace({ user, intent = "public" }) {
             <button
               className={activeMode === tab.id ? "tab active" : "tab"}
               key={tab.id}
-              onClick={() => setMode(tab.id)}
+              disabled={busy}
+              onClick={() => { if (mode !== tab.id) { setMode(tab.id); setQuery(""); setResult(null); } }}
               type="button"
             >
               <Icon size={17} />
@@ -88,6 +89,11 @@ export default function SearchWorkspace({ user, intent = "public" }) {
         })}
       </div>
 
+      {intent === "firm" && (
+        <small>{mode === "public"
+          ? "Public search can send your question to Groq. Keep confidential details out."
+          : "Private mode searches locally and shows source passages only."}</small>
+      )}
       <form className="composer" onSubmit={submit}>
         <textarea
           aria-label="Legal question"

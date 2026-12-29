@@ -5,11 +5,11 @@ from functools import partial
 from anyio import to_thread
 from fastapi import APIRouter, Depends
 
-from auth import get_current_user, require_roles
-from config import INDEX_ROOT
-from models.schemas import SearchRequest, SearchResponse, SourceChunk
+from backend.auth import get_current_user, require_roles
+from backend.config import INDEX_ROOT
+from backend.models.schemas import SearchRequest, SearchResponse, SourceChunk
 
-from access_control import UserRecord
+from core.access_control import UserRecord
 
 router = APIRouter(prefix="/search", tags=["search"])
 
@@ -31,14 +31,17 @@ async def _run_search(
         role=role,
         firm_id=firm_id,
         index_root=str(INDEX_ROOT),
-        expand=payload.expand,
+        expand=payload.expand and mode == "public",
         top_k=payload.top_k,
         corpora=corpora,
     )
     chunks = await to_thread.run_sync(retriever_call)
 
     answer = None
-    if payload.include_answer:
+    if payload.include_answer and mode != "public":
+        answer = ("Private search returns local source passages only." if chunks
+                  else "No relevant evidence found in the selected documents.")
+    elif payload.include_answer:
         answer_call = partial(generate_answer, payload.query, chunks)
         answer = await to_thread.run_sync(answer_call)
 

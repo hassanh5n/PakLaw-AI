@@ -5,7 +5,11 @@ WORKDIR /app
 COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
+COPY backend/ ./backend/
+COPY core/ ./core/
+COPY tools/manage_users.py ./tools/
+COPY indexes/public/ ./indexes/public/
+COPY data/public/ ./data/public/
 
 ENV PYTHONPATH=/app/backend:/app/core:/app
 

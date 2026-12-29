@@ -2,15 +2,15 @@
 
 import { UploadCloud, X, FileText } from "lucide-react";
 import { useState } from "react";
-import { uploadFirmPdf } from "../lib/api";
+import { inviteMember, uploadFirmPdf } from "../lib/api";
 
 export default function UploadPanel({ user }) {
   const [files, setFiles] = useState([]);
-  const [firmId, setFirmId] = useState(user?.firm_id || "firm_alpha");
+  const [accessLevel, setAccessLevel] = useState("firm");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
 
-  if (!user || user.role === "public") {
+  if (user?.role !== "admin" || !user.firm_id) {
     return null;
   }
 
@@ -38,8 +38,7 @@ export default function UploadPanel({ user }) {
       try {
         const result = await uploadFirmPdf({
           file,
-          firmId,
-          accessLevel: "firm",
+          accessLevel,
         });
         results.push(`✓ ${file.name}: ${result.message}`);
       } catch (err) {
@@ -52,6 +51,8 @@ export default function UploadPanel({ user }) {
   }
 
   return (
+    <>
+    <InvitePanel />
     <form className="upload-panel liquid-glass" onSubmit={submit}>
       <div className="section-label">Firm Vault Upload</div>
       <label className="drop-zone">
@@ -89,11 +90,12 @@ export default function UploadPanel({ user }) {
         </div>
       )}
 
-      <input
-        value={firmId}
-        onChange={(event) => setFirmId(event.target.value)}
-        placeholder="Firm ID"
-      />
+      <label>
+        <input type="checkbox" checked={accessLevel === "admin"} disabled={busy}
+          onChange={e => setAccessLevel(e.target.checked ? "admin" : "firm")} />
+        Admins only
+      </label>
+      <small>Up to 25 MiB per PDF. Reusing a filename replaces that document.</small>
       <button
         className="primary-button"
         disabled={files.length === 0 || busy}
@@ -108,6 +110,39 @@ export default function UploadPanel({ user }) {
           {status}
         </pre>
       )}
+    </form>
+    </>
+  );
+}
+
+function InvitePanel() {
+  const [name, setName] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function submit(event) {
+    event.preventDefault();
+    setBusy(true);
+    setMessage("");
+    try {
+      const data = await inviteMember(name.trim());
+      setMessage("Share privately with " + name.trim() + ". Valid once for 24 hours. " + data.invite_code);
+    } catch (err) {
+      setMessage(err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form className="upload-panel liquid-glass" onSubmit={submit}>
+      <label>
+        <span>Invite a firm member</span>
+        <input required minLength={3} maxLength={80} value={name} placeholder="New username"
+          disabled={busy} onChange={e => { setName(e.target.value); setMessage(""); }} />
+      </label>
+      <button disabled={busy} className="primary-button">Create invitation</button>
+      {message && <small role="status" style={{ overflowWrap: "anywhere" }}>{message}</small>}
     </form>
   );
 }

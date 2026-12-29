@@ -14,12 +14,16 @@ from pathlib import Path
 from datetime import datetime
 
 import streamlit as st
+from dotenv import load_dotenv
 
-from access_control import (
+load_dotenv(Path(__file__).resolve().parent / ".env")
+
+from core.firm_paths import firm_directory, pdf_name, VaultUnavailable
+from core.access_control import (
 	DEFAULT_DB_PATH,
 	UserRecord,
 	authenticate_user,
-	ensure_default_users,
+	start_session, session_user, end_session,
 )
 from generator import generate_answer, passage_text, source_reference
 from retriever import confidence_for, retrieve_chunks
@@ -120,10 +124,16 @@ def _login_user(username: str, password: str) -> bool:
 	if authenticated is None:
 		return False
 	st.session_state.user = authenticated
+	st.session_state.session_token = start_session(authenticated, 60, DEFAULT_DB_PATH)
 	return True
 
 
 def _logout_user() -> None:
+	token = st.session_state.pop("session_token", None)
+	if token:
+		end_session(token, DEFAULT_DB_PATH)
+	for key in ("firm_query", "combined_query", "firm_pdf_uploader", "pending_firm_query", "pending_combined_query"):
+		st.session_state.pop(key, None)
 	st.session_state.user = None
 	st.session_state.last_answer = ""
 	st.session_state.last_public_answer = ""
@@ -224,17 +234,14 @@ def _format_result_cards(results: list[dict], key_prefix: str) -> None:
 						pdf_path = None
 						if source_doc:
 							try:
-								source_name = _safe_pdf_name(str(source_doc))
+								source_name = pdf_name(str(source_doc))
 							except ValueError:
 								source_name = ""
 
 							if source_name:
-								public_path = Path("data") / "public" / source_name
-								if public_path.exists():
-									pdf_path = public_path
-								elif firm_id:
-									firm_path = Path("data") / "firms" / firm_id / source_name
-									if firm_path.exists():
+								if firm_id:
+									firm_path = firm_directory(os.getenv("PAKLAW_DATA_ROOT", "data"), firm_id) / source_name
+									if firm_path.is_file() and not firm_path.is_symlink():
 										pdf_path = firm_path
 
 						if pdf_path is not None and pdf_path.exists():
@@ -314,8 +321,8 @@ def _generate_answer_safe(query: str, chunks: list[dict]) -> str:
 def _safe_retrieve(retrieve_fn, query: str, empty_message: str, **kwargs) -> list[dict]:
 	try:
 		return retrieve_fn(query, **kwargs)
-	except FileNotFoundError as exc:
-		st.warning(f"{empty_message}: {exc}")
+	except (FileNotFoundError, VaultUnavailable):
+		st.warning(empty_message)
 		return []
 	except ValueError as exc:
 		st.warning(str(exc))
@@ -323,7 +330,7 @@ def _safe_retrieve(retrieve_fn, query: str, empty_message: str, **kwargs) -> lis
 
 
 def _list_firm_documents(firm_id: str, data_root: str = "data") -> list[dict]:
-	firms_dir = Path(data_root) / "firms" / firm_id
+	firms_dir = firm_directory(data_root, firm_id)
 	if not firms_dir.exists():
 		return []
 
@@ -338,23 +345,6 @@ def _list_firm_documents(firm_id: str, data_root: str = "data") -> list[dict]:
 			}
 		)
 	return documents
-
-
-def _safe_pdf_name(filename: str) -> str:
-	safe_name = Path(str(filename).replace("\\", "/")).name.strip()
-	if not safe_name or safe_name in {".", ".."} or not safe_name.lower().endswith(".pdf"):
-		raise ValueError("Invalid PDF filename.")
-	return safe_name
-
-
-def _save_uploaded_pdf(uploaded_file, firm_id: str) -> Path:
-	dest_dir = Path("data") / "firms" / firm_id
-	dest_dir.mkdir(parents=True, exist_ok=True)
-	safe_name = _safe_pdf_name(uploaded_file.name)
-	dest_path = dest_dir / safe_name
-	with open(dest_path, "wb") as handle:
-		handle.write(uploaded_file.getbuffer())
-	return dest_path
 
 
 def _handle_public_search() -> None:
@@ -431,30 +421,19 @@ def _handle_firm_uploads(user: dict) -> None:
             st.warning("Select at least one PDF before ingesting.")
             return
 
-        saved_paths = []
-        errors = []
-
-        # Save all files first
-        for uploaded_file in uploaded_files:
+        from core.ingest_private import store_uploads
+        with st.spinner("Indexing documents..."):
             try:
-                pdf_path = _save_uploaded_pdf(uploaded_file, firm_id)
-                saved_paths.append(str(pdf_path))
-            except ValueError as exc:
-                errors.append(f"{uploaded_file.name}: {exc}")
-
-        if errors:
-            for error in errors:
-                st.error(error)
-
-        if saved_paths:
-            with st.spinner(f"Ingesting {len(saved_paths)} document(s)..."):
-                from ingest_private import ingest_firm_pdfs_batch  # updated function
-                try:
-                    ingest_firm_pdfs_batch(saved_paths, firm_id=firm_id, access_level="firm")
-                    st.success(f"Ingested {len(saved_paths)} document(s) into firm index.")
-                    st.rerun()
-                except ValueError as exc:
-                    st.error(str(exc))
+                store_uploads([(f.name, f.getbuffer()) for f in uploaded_files], firm_id, "firm",
+                              os.getenv("PAKLAW_DATA_ROOT", "data"), os.getenv("PAKLAW_INDEX_ROOT", "indexes"))
+            except (ValueError, OSError, RuntimeError):
+                st.error("Upload failed. Check the PDF text, filename and storage availability.")
+                return
+            st.success("Documents indexed.")
+            st.session_state.last_firm_results = []
+            st.session_state.last_combined_results = []
+            st.session_state.last_firm_answer = ""
+            st.session_state.last_combined_answer = ""
 
 
 def _handle_firm_search(user: dict) -> None:
@@ -479,6 +458,7 @@ def _handle_firm_search(user: dict) -> None:
 				retrieve_chunks,
 				query,
 				"Firm indexes are missing for this firm. Ingest at least one PDF first",
+				index_root=os.getenv("PAKLAW_INDEX_ROOT", "indexes"),
 				firm_id=firm_id,
 				role=role,
 				corpora=["firm"],
@@ -492,8 +472,10 @@ def _handle_firm_search(user: dict) -> None:
 	st.markdown("### Retrieved Firm Sources")
 	_render_retrieval_summary(st.session_state.last_firm_results)
 	_format_result_cards(st.session_state.last_firm_results, "firm")
+	if role != "admin":
+		return
 	st.markdown("### Firm Library")
-	for document in _list_firm_documents(firm_id):
+	for document in _list_firm_documents(firm_id, os.getenv("PAKLAW_DATA_ROOT", "data")):
 		st.caption(f"{document['name']} | uploaded {document['uploaded']} | {document['size_kb']} KB")
 
 
@@ -524,10 +506,11 @@ def _handle_combined_search(user: dict) -> None:
 				query,
 				"Combined search could not load the required indexes",
 				role=role,
+				index_root=os.getenv("PAKLAW_INDEX_ROOT", "indexes"),
 				firm_id=firm_id,
 			)
 			st.session_state.last_combined_results = results
-			st.session_state.last_combined_answer = _generate_answer_safe(query, results)
+			st.session_state.last_combined_answer = "Combined search returns local source passages only."
 			st.session_state.last_answer = st.session_state.last_combined_answer
 			st.session_state.last_active_corpus = COMBINED_CORPUS_LABEL
 
@@ -579,8 +562,8 @@ def main() -> None:
 	_initialize_state()
 	_ensure_retrieval_warmup_started()
 	_render_retrieval_status()
-	if os.getenv("PAKLAW_SEED_DEMO_USERS", "false").lower() == "true":
-		ensure_default_users(DEFAULT_DB_PATH)
+	if st.session_state.user and session_user(st.session_state.get("session_token", ""), DEFAULT_DB_PATH) != st.session_state.user:
+		_logout_user()
 	_render_sidebar()
 
 	st.title(APP_TITLE)

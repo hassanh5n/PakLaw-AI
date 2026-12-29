@@ -6,9 +6,9 @@ import { login, logout, signup } from "../lib/api";
 
 export default function LoginPanel({ user, onUser }) {
   const [mode, setMode] = useState("login");
-  const [username, setUsername] = useState("admin_demo");
-  const [password, setPassword] = useState("admin123");
-  const [firmId, setFirmId] = useState("firm_alpha");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [inviteCode, setInviteCode] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -19,7 +19,7 @@ export default function LoginPanel({ user, onUser }) {
     try {
       const data =
         mode === "signup"
-          ? await signup(username, password, firmId)
+          ? await signup(username, password, inviteCode.trim())
           : await login(username, password);
       onUser(data.user);
     } catch (err) {
@@ -30,8 +30,13 @@ export default function LoginPanel({ user, onUser }) {
   }
 
   async function signOut() {
-    await logout();
-    onUser(null);
+    try {
+      await logout();
+    } catch {
+      window.alert("Signed out locally. Server logout failed. Close this browser session.");
+    } finally {
+      onUser(null);
+    }
   }
 
   if (user) {
@@ -80,24 +85,27 @@ export default function LoginPanel({ user, onUser }) {
       <label>
         <span>Username</span>
         <input
-          value={username}
+          required autoComplete="username" value={username}
           onChange={(event) => setUsername(event.target.value)}
         />
       </label>
       <label>
-        <span>Password</span>
+        <span>{mode === "signup" ? "Password (12+ characters)" : "Password"}</span>
         <input
           type="password"
+          required
+          minLength={mode === "signup" ? 12 : 1}
+          autoComplete={mode === "signup" ? "new-password" : "current-password"}
           value={password}
           onChange={(event) => setPassword(event.target.value)}
         />
       </label>
       {mode === "signup" && (
         <label>
-          <span>Firm ID</span>
+          <span>Invitation code from your firm admin</span>
           <input
-            value={firmId}
-            onChange={(event) => setFirmId(event.target.value)}
+            required type="password" autoComplete="one-time-code" value={inviteCode}
+            onChange={(event) => setInviteCode(event.target.value)}
           />
         </label>
       )}
@@ -108,7 +116,7 @@ export default function LoginPanel({ user, onUser }) {
         {busy
           ? "Working..."
           : mode === "signup"
-            ? "Create firm access"
+            ? "Accept invitation"
             : "Enter firm vault"}
       </button>
     </form>

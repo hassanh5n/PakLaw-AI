@@ -15,10 +15,14 @@ class LoginRequest(BaseModel):
     password: str = Field(min_length=1, max_length=200)
 
 
-class SignupRequest(BaseModel):
+class InviteRequest(BaseModel):
+    model_config = {"extra": "forbid"}
     username: str = Field(min_length=3, max_length=80)
-    password: str = Field(min_length=6, max_length=200)
-    firm_id: str = Field(min_length=2, max_length=80)
+
+
+class SignupRequest(InviteRequest):
+    password: str = Field(min_length=12, max_length=72)
+    invite_code: str = Field(min_length=32, max_length=100)
 
 
 class LoginResponse(BaseModel):

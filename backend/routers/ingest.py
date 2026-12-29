@@ -1,63 +1,37 @@
-from __future__ import annotations
-
-import os
-import re
-from contextlib import contextmanager
-
 from anyio import to_thread
-from fastapi import APIRouter, Depends, File, Form, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 
-from auth import require_roles
-from config import DATA_ROOT, ROOT_DIR
-from models.schemas import IngestResponse
-
-from access_control import UserRecord
+from backend.auth import require_roles
+from backend.config import DATA_ROOT, INDEX_ROOT
+from backend.models.schemas import IngestResponse
+from core.access_control import UserRecord
+from core.ingest_private import MAX_PDF_BYTES, store_uploads
+from core.firm_paths import pdf_name
 
 router = APIRouter(prefix="/ingest", tags=["ingest"])
-
-
-@contextmanager
-def _working_directory(path):
-    original = os.getcwd()
-    os.chdir(path)
-    try:
-        yield
-    finally:
-        os.chdir(original)
-
-
-def _safe_filename(filename: str) -> str:
-    cleaned = re.sub(r"[^A-Za-z0-9_.-]+", "_", filename).strip("._")
-    return cleaned or "uploaded.pdf"
-
-
-def _ingest(saved_path: str, firm_id: str, access_level: str) -> None:
-    from ingest_private import ingest_firm_pdf
-
-    with _working_directory(ROOT_DIR):
-        ingest_firm_pdf(saved_path, firm_id=firm_id, access_level=access_level)
 
 
 @router.post("/firm", response_model=IngestResponse)
 async def ingest_firm(
     file: UploadFile = File(...),
-    firm_id: str = Form(..., min_length=1, max_length=80),
+    firm_id: str | None = Form(None),
     access_level: str = Form("firm"),
     user: UserRecord = Depends(require_roles("admin")),
 ) -> IngestResponse:
-    target_firm = firm_id.strip() or user.firm_id or "firm_alpha"
-    filename = _safe_filename(file.filename or "uploaded.pdf")
-    firm_dir = DATA_ROOT / "firms" / target_firm
-    firm_dir.mkdir(parents=True, exist_ok=True)
-    saved_path = firm_dir / filename
-
-    contents = await file.read()
-    saved_path.write_bytes(contents)
-    await to_thread.run_sync(_ingest, str(saved_path), target_firm, access_level)
-
-    return IngestResponse(
-        ok=True,
-        firm_id=target_firm,
-        filename=filename,
-        message="PDF ingested and firm index rebuilt.",
-    )
+    if not user.firm_id or (firm_id is not None and firm_id != user.firm_id):
+        raise HTTPException(403, "Uploads are limited to your firm.")
+    if access_level not in {"firm", "admin"}:
+        raise HTTPException(422, "Invalid document access level.")
+    contents = await file.read(MAX_PDF_BYTES + 1)
+    if len(contents) > MAX_PDF_BYTES:
+        raise HTTPException(413, "PDF exceeds 25 MiB.")
+    try:
+        filename = pdf_name(file.filename)
+        await to_thread.run_sync(store_uploads, [(filename, contents)], user.firm_id,
+                                 access_level, DATA_ROOT, INDEX_ROOT)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except (RuntimeError, OSError) as exc:
+        raise HTTPException(503, "Upload failed. Check firm storage and model availability.") from exc
+    return IngestResponse(ok=True, firm_id=user.firm_id, filename=filename,
+                          message="PDF indexed and available for search.")

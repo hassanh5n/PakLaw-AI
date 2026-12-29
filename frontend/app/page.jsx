@@ -27,19 +27,28 @@ export default function Home() {
   const [view, setView] = useState("landing");
 
   useEffect(() => {
-    // Restores user session using either the cookie or the localStorage Bearer token
+    localStorage.removeItem("paklaw_token");
+    const clear = () => handleUser(null);
+    window.addEventListener("paklaw-logout", clear);
+    let active = true;
     getMe()
       .then((currentUser) => {
+        if (!active) return;
         setUser(currentUser);
         if (currentUser?.role && currentUser.role !== "public") {
           setView("firm");
         }
       })
-      .catch(() => setUser(null));
+      .catch(() => {});
+    return () => {
+      active = false;
+      window.removeEventListener("paklaw-logout", clear);
+    };
   }, []);
 
   function handleUser(nextUser) {
     setUser(nextUser);
+    if (!nextUser) setView(previous => previous === "firm" ? "firm-auth" : previous);
     if (nextUser?.role && nextUser.role !== "public") {
       setView("firm");
     }
@@ -95,7 +104,7 @@ export default function Home() {
           <section className="auth-stage liquid-glass-strong">
             <div className="auth-copy">
               <span>Private corpus access</span>
-              <h2>Login or create a firm workspace.</h2>
+              <h2>Sign in or accept an invitation.</h2>
               <p>
                 After authentication, your firm can search its private PDFs,
                 public law, or both together from one focused research room.
@@ -105,7 +114,7 @@ export default function Home() {
           </section>
         </PortalShell>
       )}
-      {view === "firm" && (
+      {view === "firm" && user && (
         <PortalShell
           title="Firm Research Room"
           onBack={() => setView("landing")}
@@ -132,7 +141,7 @@ export default function Home() {
               </div>
               <UploadPanel user={user} />
             </aside>
-            <SearchWorkspace user={user} intent="firm" />
+            <SearchWorkspace key={user.username} user={user} intent="firm" />
           </section>
         </PortalShell>
       )}
@@ -189,9 +198,9 @@ export default function Home() {
 
               <h2>Legal Document Security</h2>
               <p>
-                Documents uploaded to the Firm Vault are parsed locally and
-                stored securely on isolated servers. We do not use your private
-                firm vault documents to train any public AI models.
+                Firm and combined searches use local retrieval. Public search
+                can send your query and public excerpts to Groq for AI answers.
+                Keep confidential details in firm or combined search.
               </p>
 
               <h2>General Usage Logs</h2>

@@ -19,6 +19,7 @@ from functools import lru_cache
 import faiss
 import numpy as np
 
+from core.firm_paths import VaultUnavailable, firm_directory, locked_vault
 from core.provisions import ProvisionLookup, body, citations
 
 os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
@@ -247,7 +248,7 @@ def _corpus_base_dir(index_root: str, corpus: str, firm_id: str | None = None) -
     if corpus == "firm":
         if not firm_id:
             raise ValueError("firm_id is required for firm corpus retrieval")
-        return os.path.join(index_root, "firms", firm_id)
+        return str(firm_directory(index_root, firm_id))
     raise ValueError(f"Unsupported corpus: {corpus}")
 
 
@@ -266,9 +267,29 @@ def _load_pickle(file_path: str):
         return pickle.load(handle)
 
 
-@lru_cache(maxsize=16)
+class EmptyVault(FileNotFoundError):
+    pass
+
+
 def _load_corpus_assets(index_root: str, corpus: str, firm_id: str | None = None):
-    base_dir = _corpus_base_dir(index_root, corpus, firm_id)
+    if corpus == "public":
+        return _read_assets(_corpus_base_dir(index_root, corpus), corpus, None, "")
+    if corpus != "firm":
+        raise ValueError("Unsupported corpus")
+    with locked_vault(index_root, firm_id) as folder:
+        marker = folder / ".revision"
+        if not marker.exists() and not any(folder.glob("firm_*")):
+            raise EmptyVault("No PDFs have been indexed for this firm.")
+        revision = marker.read_text("ascii") if marker.exists() else "legacy"
+        try:
+            return _read_assets(str(folder), corpus, firm_id, revision)
+        except (OSError, RuntimeError, pickle.UnpicklingError, EOFError) as exc:
+            raise VaultUnavailable("Unable to load firm index.") from exc
+
+
+@lru_cache(maxsize=16)
+def _read_assets(base_dir, corpus, firm_id, revision):
+    # Revision is part of the cache key, including in other worker processes.
     index_name = _index_name(corpus, firm_id)
 
     faiss_path = os.path.join(base_dir, f"{index_name}.faiss")
@@ -286,6 +307,8 @@ def _load_corpus_assets(index_root: str, corpus: str, firm_id: str | None = None
     chunks = _load_pickle(chunks_path)
     bm25 = _load_pickle(bm25_path)
 
+    if not index.ntotal == len(chunks) == bm25.corpus_size:
+        raise VaultUnavailable("Index counts disagree.")
     return index, chunks, bm25
 
 
@@ -584,16 +607,19 @@ def retrieve_chunks(
     if top_k <= 0 or not _normalize_query_text(cleaned_query):
         return []
 
-    query_variants = _build_query_variants(cleaned_query, expand=expand)
+    accessible_corpora = _resolve_corpora(role, firm_id, corpora)
+    query_variants = _build_query_variants(cleaned_query, expand=expand and "firm" not in accessible_corpora)
     if not query_variants:
         query_variants = [cleaned_query]
 
-    accessible_corpora = _resolve_corpora(role, firm_id, corpora)
     all_candidates: list[dict] = []
 
     for corpus in accessible_corpora:
         corpus_firm_id = firm_id if corpus == "firm" else None
-        all_candidates.extend(_search_corpus(query_variants, corpus, index_root, corpus_firm_id))
+        try:
+            all_candidates.extend(_search_corpus(query_variants, corpus, index_root, corpus_firm_id))
+        except EmptyVault:
+            continue
 
     allowed = _apply_access_filter(all_candidates, role, firm_id)
     shortlist = _dedupe_by_chunk_id(allowed)[:RERANK_BUDGET]
@@ -631,16 +657,19 @@ def retrieve_bm25_only(
     if not cleaned_query:
         return []
 
-    query_variants = _build_query_variants(cleaned_query, expand=expand)
+    accessible_corpora = _resolve_corpora(role, firm_id, corpora)
+    query_variants = _build_query_variants(cleaned_query, expand=expand and "firm" not in accessible_corpora)
     if not query_variants:
         query_variants = [cleaned_query]
 
-    accessible_corpora = _resolve_corpora(role, firm_id, corpora)
     all_candidates: list[dict] = []
 
     for corpus in accessible_corpora:
         corpus_firm_id = firm_id if corpus == "firm" else None
-        all_candidates.extend(_search_corpus_bm25_only(query_variants, corpus, index_root, corpus_firm_id))
+        try:
+            all_candidates.extend(_search_corpus_bm25_only(query_variants, corpus, index_root, corpus_firm_id))
+        except EmptyVault:
+            continue
 
     merged_candidates = _dedupe_by_chunk_id(all_candidates)
     filtered_candidates = _apply_access_filter(merged_candidates, role, firm_id)

@@ -1,98 +1,151 @@
-"""
-Module: ingest_private
-Purpose: Orchestrates the ingestion pipeline for a single firm's PDF upload.
-Inputs: PDF file path, firm_id, access_level.
-Outputs: Firm FAISS index + chunks.pkl + bm25.pkl saved to /indexes/firms/{firm_id}/.
-Dependencies: ingestion/*, build_bm25
-"""
-
+"""Build a complete firm revision privately, then publish under a per-firm lock."""
+from contextlib import ExitStack
 import os
+from pathlib import Path
+import pickle
+import shutil
+from tempfile import TemporaryDirectory
+from threading import Lock
+from uuid import uuid4
 
-if __package__:
-    from .ingestion.pipeline import pdf_chunks
-    from .ingestion.index_builder import build_faiss_index
-    from .build_bm25 import build_bm25_index
-else:  # Script execution and the backend's CORE_DIR import path.
-    from ingestion.pipeline import pdf_chunks
-    from ingestion.index_builder import build_faiss_index
-    from build_bm25 import build_bm25_index
+import faiss
+import fitz
 
+from core.build_bm25 import build_bm25_index
+from core.firm_paths import VaultUnavailable, firm_directory, locked_vault, pdf_name
+from core.ingestion.index_builder import build_faiss_index
+from core.ingestion.pipeline import document_chunks
 
-def ingest_firm_pdf(
-    pdf_path: str,
-    firm_id: str,
-    access_level: str = "firm",
-) -> None:
-    import pickle
-
-    output_dir = os.path.join("indexes", "firms", firm_id)
-    index_name = f"firm_{firm_id}"
-    chunks_pkl_path = os.path.join(output_dir, f"{index_name}_chunks.pkl")
-
-    filename = os.path.basename(pdf_path)
-
-    new_chunks = pdf_chunks(pdf_path, firm_id, access_level)
-    if not new_chunks:
-        raise ValueError(f"{filename} has no usable text layer.")
-
-    # Load existing firm chunks if the index already exists, then append.
-    # This preserves previously ingested documents when adding a new one.
-    if os.path.exists(chunks_pkl_path):
-        with open(chunks_pkl_path, "rb") as f:
-            existing_chunks = pickle.load(f)
-        all_chunks = existing_chunks + new_chunks
-        print(f"Appending to existing firm index ({len(existing_chunks)} existing chunks)")
-    else:
-        all_chunks = new_chunks
-
-    print(f"New chunks from {filename}: {len(new_chunks)}")
-    print(f"Total firm chunks after merge: {len(all_chunks)}")
-
-    # Rebuild FAISS index with all chunks (existing + new)
-    build_faiss_index(all_chunks, output_dir, index_name)
-
-    # Rebuild BM25 index from the updated chunks.pkl
-    build_bm25_index(chunks_pkl_path, output_dir, index_name)
-
-    print(f"Firm index updated -> {output_dir}/")
+MAX_PDF_BYTES = 25 * 1024 * 1024
+MAX_PAGES = 1000
+_pdf_lock = Lock()
 
 
-def ingest_firm_pdfs_batch(
-    pdf_paths: list[str],
-    firm_id: str,
-    access_level: str = "firm",
-) -> None:
-    import pickle
+class InvalidPDF(ValueError):
+    pass
 
-    output_dir = os.path.join("indexes", "firms", firm_id)
-    index_name = f"firm_{firm_id}"
-    chunks_pkl_path = os.path.join(output_dir, f"{index_name}_chunks.pkl")
 
-    # Load existing chunks if index already exists
-    if os.path.exists(chunks_pkl_path):
-        with open(chunks_pkl_path, "rb") as f:
-            all_chunks = pickle.load(f)
-        print(f"Loaded {len(all_chunks)} existing chunks")
-    else:
-        all_chunks = []
+def _extract(path, firm_id, access):
+    if not 0 < path.stat().st_size <= MAX_PDF_BYTES:
+        raise InvalidPDF("Select a nonempty PDF up to 25 MiB.")
+    with path.open("rb") as stream:
+        if not stream.read(5) == b"%PDF-":
+            raise InvalidPDF("Only PDF uploads are supported.")
+    try:
+        # MuPDF document operations must not run concurrently in one process.
+        with _pdf_lock, fitz.open(path) as doc:
+            if not doc.is_pdf or doc.needs_pass or not 1 <= len(doc) <= MAX_PAGES:
+                raise InvalidPDF("Provide an unencrypted PDF with 1 to 1,000 pages.")
+            pages = [(i, page.get_text()) for i, page in enumerate(doc, 1)]
+    except InvalidPDF:
+        raise
+    except (RuntimeError, ValueError, fitz.FileDataError) as exc:
+        raise InvalidPDF("Unable to read this PDF.") from exc
+    chunks = document_chunks(pages, path.name, firm_id, access)
+    if not chunks:
+        raise InvalidPDF("No usable text found. Scanned pages require OCR.")
+    return chunks
 
-    # Process each PDF and accumulate chunks — index built only once after
-    for pdf_path in pdf_paths:
-        filename = os.path.basename(pdf_path)
 
-        new_chunks = pdf_chunks(pdf_path, firm_id, access_level)
-        if not new_chunks:
-            print(f"[SKIP] {filename} has no usable text layer")
-            continue
-        all_chunks.extend(new_chunks)
-        print(f"[OK] {filename} -> {len(new_chunks)} chunks")
+def _validate_files(directory, stem, firm_id):
+    with (directory / f"{stem}_chunks.pkl").open("rb") as stream:
+        rows = pickle.load(stream)
+    with (directory / f"{stem}_bm25.pkl").open("rb") as stream:
+        bm25 = pickle.load(stream)
+    index = faiss.read_index(str(directory / f"{stem}.faiss"))
+    if not rows or not index.ntotal == len(rows) == bm25.corpus_size:
+        raise VaultUnavailable("Inconsistent private index.")
+    if any(r.get("firm_id") != firm_id or r.get("access_level") not in {"firm", "admin", "user"}
+           for r in rows):
+        raise VaultUnavailable("Invalid private document scope.")
+    return rows
 
-    if not all_chunks:
-        raise ValueError("No chunks produced from any of the uploaded PDFs.")
 
-    print(f"Total chunks after batch: {len(all_chunks)}")
+def _publish(folder, revision, moves):
+    # A persistent marker prevents serving a mixed revision after a process crash.
+    marker = folder / ".publishing"
+    marker.write_text(revision, encoding="ascii")
+    changed = []
+    try:
+        for source, target, backup in moves:
+            os.replace(source, target)
+            changed.append((target, backup))
+    except BaseException:
+        for target, backup in reversed(changed):
+            if backup.exists():
+                shutil.copy2(backup, target)
+            else:
+                target.unlink(missing_ok=True)
+        marker.unlink()
+        raise
+    marker.unlink()
 
-    # Single index rebuild for all documents combined
-    build_faiss_index(all_chunks, output_dir, index_name)
-    build_bm25_index(chunks_pkl_path, output_dir, index_name)
-    print(f"Firm index rebuilt -> {output_dir}/")
+
+def ingest_firm_pdfs_batch(pdf_paths, firm_id, access_level="firm", *, index_root="indexes", data_root=None):
+    if access_level not in {"firm", "admin"} or not pdf_paths:
+        raise ValueError("Select private documents and a valid access level.")
+    paths = [Path(p) for p in pdf_paths]
+    names = {pdf_name(p.name).casefold() for p in paths}
+    if len(names) != len(paths):
+        raise ValueError("Duplicate PDF name in upload batch.")
+
+    with locked_vault(index_root, firm_id) as folder, ExitStack() as stack:
+        stem = f"firm_{firm_id}"
+        files = [stem + suffix for suffix in (".faiss", "_chunks.pkl", "_bm25.pkl")]
+        existing = []
+        if any((folder / name).exists() for name in files):
+            if not all((folder / name).is_file() for name in files):
+                raise VaultUnavailable("Incomplete firm index.")
+            existing = _validate_files(folder, stem, firm_id)
+        # Replacing a source must never silently downgrade its access.
+        for row in existing:
+            if row["source_doc"].casefold() in names and (
+                row["access_level"] != access_level or row["source_doc"] not in {p.name for p in paths}
+            ):
+                raise ValueError("The existing filename or access level conflicts with this upload.")
+        rows = [row for row in existing if row["source_doc"].casefold() not in names]
+        for path in paths:
+            rows.extend(_extract(path, firm_id, access_level))
+
+        revision = uuid4().hex
+        stage = Path(stack.enter_context(TemporaryDirectory(dir=folder, prefix="stage-")))
+        moves = []
+        if data_root is not None:
+            data = firm_directory(data_root, firm_id)
+            data.mkdir(parents=True, exist_ok=True)
+            incoming = Path(stack.enter_context(TemporaryDirectory(dir=data, prefix="stage-")))
+            for path in paths:
+                shutil.copyfile(path, incoming / path.name)
+                moves.append((incoming / path.name, data / path.name, data / ".backups" / revision / path.name))
+        for name in [*files, ".revision"]:
+            moves.append((stage / name, folder / name, folder / ".backups" / revision / name))
+
+        for _, target, backup in moves:
+            if target.is_symlink():
+                raise VaultUnavailable("Unexpected link in firm storage.")
+            if target.exists():
+                backup.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(target, backup)
+
+        build_faiss_index(rows, str(stage), stem)
+        build_bm25_index(str(stage / files[1]), str(stage), stem)
+        _validate_files(stage, stem, firm_id)
+        (stage / ".revision").write_text(revision, encoding="ascii")
+        _publish(folder, revision, moves)
+
+
+def ingest_firm_pdf(pdf_path, firm_id, access_level="firm", **kwargs):
+    ingest_firm_pdfs_batch([pdf_path], firm_id, access_level, **kwargs)
+
+
+def store_uploads(uploads, firm_id, access_level, data_root, index_root):
+    """Keep incoming bytes away from published source files until validation succeeds."""
+    with TemporaryDirectory() as tmp:
+        paths = []
+        for name, content in uploads:
+            path = Path(tmp) / pdf_name(name)
+            if len(content) > MAX_PDF_BYTES:
+                raise InvalidPDF("PDF exceeds 25 MiB.")
+            path.write_bytes(content)
+            paths.append(path)
+        ingest_firm_pdfs_batch(paths, firm_id, access_level, data_root=data_root, index_root=index_root)
