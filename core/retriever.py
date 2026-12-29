@@ -8,37 +8,30 @@ Dependencies: faiss-cpu, rank-bm25, sentence-transformers
 
 from __future__ import annotations
 
+from collections import OrderedDict
+from functools import lru_cache
 import json
 import math
 import os
 import pickle
 import re
+from threading import RLock
 from typing import Iterable
-from functools import lru_cache
 
 import faiss
 import numpy as np
+from rank_bm25 import BM25Okapi
 
+from core.compact_bm25 import CompactBM25
 from core.firm_paths import VaultUnavailable, firm_directory, locked_vault
+from core.inference import (
+    EMBEDDING_MODEL_NAME, RERANKER_MODEL_NAME, get_embedding_backend,
+    get_reranker_backend, inference_lock,
+)
 from core.provisions import ProvisionLookup, body, citations
 
 os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
 os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
-
-try:
-    from huggingface_hub.utils import disable_progress_bars
-
-    disable_progress_bars()
-except Exception:
-    pass
-
-try:
-    from transformers.utils import logging as transformers_logging
-
-    transformers_logging.set_verbosity_error()
-except Exception:
-    pass
-
 
 PUBLIC_INDEX_NAME = "pakistan_law_public"
 FIRM_INDEX_PREFIX = "firm_"
@@ -47,8 +40,10 @@ FAISS_TOP_K = 25
 BM25_TOP_K = 25
 RERANK_TOP_K = 12
 QUERY_VARIANT_LIMIT = 6
-EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
-RERANKER_MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+RERANK_BATCH_SIZE = 4
+FIRM_CACHE_SIZE = 2
+_firm_assets = OrderedDict()
+_asset_lock = RLock()
 
 # These are raw ms-marco logits. Recheck the validation set when changing models.
 RERANK_BUDGET = 12
@@ -181,44 +176,6 @@ def _build_query_variants(query: str, expand: bool = True) -> list[str]:
     return _dedupe_preserve_order(variants)[:QUERY_VARIANT_LIMIT]
 
 
-@lru_cache(maxsize=1)
-def get_embedding_backend():
-    """Load the transformer embedding model required for query embedding."""
-    try:
-        from sentence_transformers import SentenceTransformer
-    except ImportError as exc:
-        raise RuntimeError(
-            "sentence-transformers is required for retrieval. Install requirements.txt before running search."
-        ) from exc
-
-    try:
-        return SentenceTransformer(EMBEDDING_MODEL_NAME, local_files_only=True)
-    except Exception as exc:
-        try:
-            return SentenceTransformer(EMBEDDING_MODEL_NAME)
-        except Exception as fallback_exc:
-            raise RuntimeError(f"Failed to load embedding model {EMBEDDING_MODEL_NAME}: {fallback_exc}") from fallback_exc
-
-
-@lru_cache(maxsize=1)
-def get_reranker_backend():
-    """Load the transformer cross-encoder required for reranking."""
-    try:
-        from sentence_transformers import CrossEncoder
-    except ImportError as exc:
-        raise RuntimeError(
-            "sentence-transformers is required for reranking. Install requirements.txt before running search."
-        ) from exc
-
-    try:
-        return CrossEncoder(RERANKER_MODEL_NAME, local_files_only=True)
-    except Exception as exc:
-        try:
-            return CrossEncoder(RERANKER_MODEL_NAME)
-        except Exception as fallback_exc:
-            raise RuntimeError(f"Failed to load reranker model {RERANKER_MODEL_NAME}: {fallback_exc}") from fallback_exc
-
-
 def _normalize_text(text: str) -> str:
     return " ".join(text.lower().split())
 
@@ -271,9 +228,15 @@ class EmptyVault(FileNotFoundError):
     pass
 
 
+@lru_cache(maxsize=1)
+def _public_assets(folder):
+    return _read_assets(folder, "public", None)
+
+
 def _load_corpus_assets(index_root: str, corpus: str, firm_id: str | None = None):
     if corpus == "public":
-        return _read_assets(_corpus_base_dir(index_root, corpus), corpus, None, "")
+        with _asset_lock:
+            return _public_assets(os.path.abspath(_corpus_base_dir(index_root, corpus)))
     if corpus != "firm":
         raise ValueError("Unsupported corpus")
     with locked_vault(index_root, firm_id) as folder:
@@ -282,14 +245,22 @@ def _load_corpus_assets(index_root: str, corpus: str, firm_id: str | None = None
             raise EmptyVault("No PDFs have been indexed for this firm.")
         revision = marker.read_text("ascii") if marker.exists() else "legacy"
         try:
-            return _read_assets(str(folder), corpus, firm_id, revision)
+            # Check the publication marker and revision under the vault lock
+            # even on hits. Drop the prior revision before reading its successor.
+            with _asset_lock:
+                cached = _firm_assets.pop(folder, None)
+                if cached is None or cached[0] != revision:
+                    del cached
+                    if len(_firm_assets) >= FIRM_CACHE_SIZE:
+                        _firm_assets.popitem(last=False)
+                    cached = (revision, _read_assets(str(folder), corpus, firm_id))
+                _firm_assets[folder] = cached
+                return cached[1]
         except (OSError, RuntimeError, pickle.UnpicklingError, EOFError) as exc:
             raise VaultUnavailable("Unable to load firm index.") from exc
 
 
-@lru_cache(maxsize=16)
-def _read_assets(base_dir, corpus, firm_id, revision):
-    # Revision is part of the cache key, including in other worker processes.
+def _read_assets(base_dir, corpus, firm_id):
     index_name = _index_name(corpus, firm_id)
 
     faiss_path = os.path.join(base_dir, f"{index_name}.faiss")
@@ -303,9 +274,12 @@ def _read_assets(base_dir, corpus, firm_id, revision):
     if not os.path.exists(bm25_path):
         raise FileNotFoundError(f"Missing BM25 index: {bm25_path}")
 
+    # Release the full pickle before loading the other two assets.
+    bm25 = _load_pickle(bm25_path)
+    if type(bm25) is BM25Okapi:
+        bm25 = CompactBM25(bm25)
     index = faiss.read_index(faiss_path)
     chunks = _load_pickle(chunks_path)
-    bm25 = _load_pickle(bm25_path)
 
     if not index.ntotal == len(chunks) == bm25.corpus_size:
         raise VaultUnavailable("Index counts disagree.")
@@ -313,11 +287,12 @@ def _read_assets(base_dir, corpus, firm_id, revision):
 
 
 def _embed_query(query: str) -> np.ndarray:
-    model = get_embedding_backend()
-    try:
-        embedding = model.encode([query], normalize_embeddings=True)
-    except TypeError:
-        embedding = model.encode([query])
+    with inference_lock:
+        model = get_embedding_backend()
+        try:
+            embedding = model.encode([query], normalize_embeddings=True)
+        except TypeError:
+            embedding = model.encode([query])
     return np.asarray(embedding, dtype="float32")
 
 
@@ -390,7 +365,9 @@ def _fuse(hits):
         for rank, row in enumerate(rows, 1):
             if channel == "bm25" and row["bm25_score"] <= 0:
                 continue
-            candidate = merged.setdefault(row["chunk_id"], dict(row))
+            if row["chunk_id"] not in merged:
+                merged[row["chunk_id"]] = dict(row)
+            candidate = merged[row["chunk_id"]]
             if rank < candidate.get(channel + "_rank", float("inf")):
                 candidate[channel + "_rank"] = rank
                 candidate[channel + "_score"] = row[channel + "_score"]
@@ -412,7 +389,9 @@ def _search_corpus(query_variants, corpus, index_root, firm_id=None):
         hits.append(("faiss", _faiss_hits(query, index, chunks, corpus, firm_id)))
         hits.append(("bm25", _bm25_hits(query, bm25, chunks, corpus, firm_id)))
     if corpus == "public":
-        provisions = _public_provisions(index_root).search(query_variants[0], chunks)
+        with _asset_lock:
+            lookup = _public_provisions(index_root)
+        provisions = lookup.search(query_variants[0], chunks)
         hits.append(("provision", [
             dict(chunks[i], corpus=corpus, index_firm_id=None, provision_score=score, _position=i)
             for i, score in provisions.items()
@@ -420,7 +399,7 @@ def _search_corpus(query_variants, corpus, index_root, firm_id=None):
     rows = _fuse(hits)
     requested = citations(query_variants[0])
     if corpus == "public" and requested:
-        titles = _public_provisions(index_root).matching_titles(query_variants[0])
+        titles = lookup.matching_titles(query_variants[0])
         rows = [r for r in rows if requested & citations(r.get("section_hint") or "")
                 and (not titles or r.get("law_title") in titles)]
     return rows
@@ -476,7 +455,8 @@ def _rerank_candidates(query, candidates, top_k=RERANK_TOP_K):
     if not candidates:
         return []
     pairs = [(query, c["text"]) for c in candidates]
-    scores = get_reranker_backend().predict(pairs)
+    with inference_lock:
+        scores = get_reranker_backend().predict(pairs, batch_size=RERANK_BATCH_SIZE)
     rows = [dict(c, rerank_score=float(score)) for c, score in zip(candidates, scores)]
     return sorted(rows, key=lambda c: -c["rerank_score"])[:top_k]
 

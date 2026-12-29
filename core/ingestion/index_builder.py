@@ -8,29 +8,17 @@ Dependencies: sentence-transformers, faiss-cpu, numpy, pickle
 
 import os
 import pickle
-from functools import lru_cache
 
 import faiss
 import numpy as np
 
+if __package__ == "ingestion":  # python core/ingest_public.py
+    from inference import EMBEDDING_MODEL_NAME, get_embedding_backend, inference_lock
+else:
+    from core.inference import EMBEDDING_MODEL_NAME, get_embedding_backend, inference_lock
 
-EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
-
-
-@lru_cache(maxsize=1)
-def get_embedding_backend():
-    """Load the transformer embedding model required for FAISS indexing."""
-    try:
-        from sentence_transformers import SentenceTransformer
-    except ImportError as exc:
-        raise RuntimeError(
-            "sentence-transformers is required for indexing. Install requirements.txt before running ingestion."
-        ) from exc
-
-    try:
-        return SentenceTransformer(EMBEDDING_MODEL_NAME)
-    except Exception as exc:
-        raise RuntimeError(f"Failed to load embedding model {EMBEDDING_MODEL_NAME}: {exc}") from exc
+EMBEDDING_BATCH_SIZE = 8
+EMBEDDING_WINDOW = 64
 
 
 def _normalize_embeddings(embeddings: np.ndarray) -> np.ndarray:
@@ -38,6 +26,31 @@ def _normalize_embeddings(embeddings: np.ndarray) -> np.ndarray:
     lengths = np.linalg.norm(embeddings, axis=1, keepdims=True)
     lengths[lengths == 0.0] = 1.0
     return embeddings / lengths
+
+
+def _embed_window(model, chunks):
+    # Group similar lengths to reduce padding without holding the inference
+    # lock for a whole window. Scatter back into original FAISS row order.
+    order = sorted(range(len(chunks)), key=lambda i: len(chunks[i]["text"]), reverse=True)
+    vectors = None
+    for start in range(0, len(order), EMBEDDING_BATCH_SIZE):
+        positions = order[start:start + EMBEDDING_BATCH_SIZE]
+        texts = [chunks[i]["text"] for i in positions]
+        with inference_lock:
+            try:
+                encoded = model.encode(texts, batch_size=EMBEDDING_BATCH_SIZE,
+                                       show_progress_bar=False, normalize_embeddings=True)
+            except TypeError:
+                encoded = model.encode(texts)
+        batch = np.asarray(encoded, dtype="float32")
+        if batch.ndim != 2 or len(batch) != len(positions):
+            raise ValueError("Incomplete embedding batch.")
+        if vectors is None:
+            vectors = np.empty((len(chunks), batch.shape[1]), dtype="float32")
+        if batch.shape[1] != vectors.shape[1]:
+            raise ValueError("Inconsistent embedding dimensions.")
+        vectors[positions] = _normalize_embeddings(batch)
+    return vectors
 
 
 def build_faiss_index(
@@ -48,22 +61,17 @@ def build_faiss_index(
     """Embed chunks, build a FAISS inner-product index, and persist chunk metadata."""
     os.makedirs(output_dir, exist_ok=True)
 
-    texts = [chunk["text"] for chunk in chunks]
-
-    print(f"Embedding {len(texts)} chunks...")
+    if not chunks:
+        raise ValueError("Cannot index an empty corpus.")
     model = get_embedding_backend()
-
-    try:
-        embeddings = model.encode(texts, batch_size=64, show_progress_bar=True, normalize_embeddings=True)
-    except TypeError:
-        embeddings = model.encode(texts)
-
-    embeddings = np.asarray(embeddings, dtype="float32")
-    embeddings = _normalize_embeddings(embeddings)
-
-    # IndexFlatIP performs exact inner-product search.
-    index = faiss.IndexFlatIP(embeddings.shape[1])
-    index.add(embeddings)
+    index = None
+    for start in range(0, len(chunks), EMBEDDING_WINDOW):
+        embeddings = _embed_window(model, chunks[start:start + EMBEDDING_WINDOW])
+        if index is None:
+            index = faiss.IndexFlatIP(embeddings.shape[1])
+        if embeddings.shape[1] != index.d:
+            raise ValueError("Inconsistent embedding dimensions.")
+        index.add(embeddings)
 
     faiss_path = os.path.join(output_dir, f"{index_name}.faiss")
     faiss.write_index(index, faiss_path)

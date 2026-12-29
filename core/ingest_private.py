@@ -104,6 +104,7 @@ def ingest_firm_pdfs_batch(pdf_paths, firm_id, access_level="firm", *, index_roo
             ):
                 raise ValueError("The existing filename or access level conflicts with this upload.")
         rows = [row for row in existing if row["source_doc"].casefold() not in names]
+        del existing
         for path in paths:
             rows.extend(_extract(path, firm_id, access_level))
 
@@ -128,6 +129,7 @@ def ingest_firm_pdfs_batch(pdf_paths, firm_id, access_level="firm", *, index_roo
                 shutil.copy2(target, backup)
 
         build_faiss_index(rows, str(stage), stem)
+        del rows
         build_bm25_index(str(stage / files[1]), str(stage), stem)
         _validate_files(stage, stem, firm_id)
         (stage / ".revision").write_text(revision, encoding="ascii")

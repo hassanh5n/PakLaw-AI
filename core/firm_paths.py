@@ -13,11 +13,14 @@ def firm_name(value):
 
 
 def firm_directory(root, firm_id):
-    base = Path(root).resolve()
-    folder = base / "firms" / firm_name(firm_id)
-    if folder.resolve() != folder:
-        raise ValueError("Invalid firm storage location.")
-    return folder
+    name = firm_name(firm_id)
+    # On Windows a racing mkdir can change the extended-path prefix
+    # during resolve(). Recompute both paths once, never waive equality.
+    for _ in range(2):
+        folder = Path(root).resolve() / "firms" / name
+        if folder.resolve() == folder:
+            return folder
+    raise ValueError("Invalid firm storage location.")
 
 
 def pdf_name(name):

@@ -20,7 +20,7 @@ def build_bm25_index(chunks_pkl_path: str, output_dir: str, index_name: str) -> 
 
     # Tokenize each chunk: lowercase and split on whitespace.
     # BM25 matches exact tokens, so consistent tokenization matters.
-    tokenized = [chunk["text"].lower().split() for chunk in chunks]
+    tokenized = (chunk["text"].lower().split() for chunk in chunks)
 
     bm25 = BM25Okapi(tokenized)
 

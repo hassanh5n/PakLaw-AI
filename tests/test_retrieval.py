@@ -102,7 +102,7 @@ class RetrievalTests(unittest.TestCase):
             ("admin", ["firm"], ["own", "admin"]),
         ]:
             model = Mock()
-            model.predict.side_effect = lambda pairs: [5] * len(pairs)
+            model.predict.side_effect = lambda pairs, batch_size: [5] * len(pairs)
             with self.subTest(role=role, corpora=corpora), patch.object(
                 r, "_search_corpus", side_effect=search
             ), patch.object(r, "get_reranker_backend", return_value=model), patch.object(
@@ -110,12 +110,13 @@ class RetrievalTests(unittest.TestCase):
             ):
                 results = r.retrieve_chunks("query", role=role, firm_id="one", corpora=corpora, expand=False)
                 self.assertEqual([row["chunk_id"] for row in results], expected)
-                model.predict.assert_called_once_with([("query", t["text"]) for t in results])
+                model.predict.assert_called_once_with(
+                    [("query", t["text"]) for t in results], batch_size=r.RERANK_BATCH_SIZE)
 
     def test_budget_applies_before_prediction_and_no_fallback(self):
         rows = [passage(str(i)) for i in range(100)]
         model = Mock()
-        model.predict.side_effect = lambda pairs: [-11.0] * len(pairs)
+        model.predict.side_effect = lambda pairs, batch_size: [-11.0] * len(pairs)
         with patch.object(r, "_search_corpus", return_value=rows), patch.object(
             r, "get_reranker_backend", return_value=model
         ):
