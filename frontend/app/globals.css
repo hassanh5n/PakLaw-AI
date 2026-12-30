@@ -1115,6 +1115,25 @@ dd {
   margin-bottom: 0;
 }
 
+.answer-claim {
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+
+.answer-claim p {
+  margin-bottom: 3px;
+}
+
+.answer-claim summary {
+  color: var(--gold);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.answer-text small {
+  color: var(--text-secondary);
+}
+
 .answer-text strong,
 .answer-text b {
   color: #fff;

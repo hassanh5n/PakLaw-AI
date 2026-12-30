@@ -156,7 +156,7 @@ def _format_result_cards(results: list[dict], key_prefix: str) -> None:
 		bm25_score = result.get("bm25_score")
 
 		# Compact header with source and quick metadata
-		header = f"{index}. {source_reference(result)}"
+		header = f"[{index}] {source_reference(result)}"
 		subtitle = (
 			f"Corpus: {result.get('corpus', 'unknown')} | Access: {result.get('access_level', 'unknown')} | "
 			f"Domain: {result.get('law_domain', 'unknown')} | Section: {result.get('section_hint') or 'N/A'}"
@@ -263,29 +263,11 @@ def _format_result_cards(results: list[dict], key_prefix: str) -> None:
 def _render_answer_block(answer: str, chunks: list[dict] | None = None) -> None:
 	st.markdown("### Answer")
 	if answer:
-		st.write(answer)
+		st.text(answer)
 
 		if chunks and confidence_for(chunks) == "low":
 			st.warning("Weak retrieval evidence. Verify the sources before relying on this result.")
 
-		# Show compact professional citations (top unique documents)
-		if chunks:
-			seen = set()
-			citations = []
-			for c in chunks:
-				src = c.get("source_doc")
-				if not src or src in seen:
-					continue
-				seen.add(src)
-				section = c.get("section_hint") or ""
-				firm = c.get("firm_id") or "public"
-				reference = source_reference(c)
-				citations.append(f"{reference} - {section} ({firm})" if section else f"{reference} ({firm})")
-
-			if citations:
-				st.markdown("**Cited sources:**")
-				for cite in citations[:8]:
-					st.write(f"- {cite}")
 	else:
 		st.info("No answer was generated.")
 
@@ -313,8 +295,8 @@ def _generate_answer_safe(query: str, chunks: list[dict]) -> str:
 
 	try:
 		return generate_answer(query, chunks)
-	except RuntimeError as exc:
-		st.error(str(exc))
+	except RuntimeError:
+		st.error("Answer generation is unavailable. Review the retrieved sources.")
 		return ""
 
 
@@ -464,7 +446,10 @@ def _handle_firm_search(user: dict) -> None:
 				corpora=["firm"],
 			)
 			st.session_state.last_firm_results = results
-			st.session_state.last_firm_answer = _generate_answer_safe(query, results)
+			st.session_state.last_firm_answer = (
+				"Private search returns local source passages only." if results
+				else "No relevant evidence found in the selected documents."
+			)
 			st.session_state.last_answer = st.session_state.last_firm_answer
 			st.session_state.last_active_corpus = FIRM_CORPUS_LABEL
 

@@ -6,6 +6,6 @@ const styles = {
 
 export default function ConfidenceBadge({ value = "low" }) {
   return (
-    <span className={styles[value] || styles.low}>{value} confidence</span>
+    <span className={styles[value] || styles.low}>{value} retrieval confidence</span>
   );
 }

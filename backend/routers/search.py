@@ -22,7 +22,7 @@ async def _run_search(
     firm_id: str | None,
     corpora: list[str],
 ) -> SearchResponse:
-    from core.generator import generate_answer
+    from core.generator import generate_result
     from core.retriever import confidence_for, retrieve_chunks
 
     retriever_call = partial(
@@ -38,17 +38,25 @@ async def _run_search(
     chunks = await to_thread.run_sync(retriever_call)
 
     answer = None
+    status = "disabled"
+    citations = []
+    qualifications = []
     if payload.include_answer and mode != "public":
+        status = "local_only"
         answer = ("Private search returns local source passages only." if chunks
                   else "No relevant evidence found in the selected documents.")
     elif payload.include_answer:
-        answer_call = partial(generate_answer, payload.query, chunks)
-        answer = await to_thread.run_sync(answer_call)
+        result = await to_thread.run_sync(generate_result, payload.query, chunks)
+        answer, status, citations = result.answer, result.status, list(result.citations)
+        qualifications = list(result.qualification_sources)
 
     return SearchResponse(
         mode=mode,
         query=payload.query,
         answer=answer,
+        answer_status=status,
+        citations=citations,
+        qualification_sources=qualifications,
         confidence=confidence_for(chunks),
         sources=[SourceChunk.from_retrieved(chunk) for chunk in chunks],
     )

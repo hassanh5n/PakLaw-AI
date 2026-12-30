@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -66,10 +68,20 @@ class SourceChunk(BaseModel):
         return source
 
 
+class AnswerCitation(BaseModel):
+    source: int = Field(ge=1, description="One-based position in the unmodified sources array")
+    text: str
+    quote: str
+
+
 class SearchResponse(BaseModel):
     mode: str
     query: str
     answer: str | None = None
+    answer_status: Literal["disabled", "local_only", "no_evidence", "weak_evidence",
+                           "unsupported", "unverified", "unavailable", "partial", "supported"] = "disabled"
+    citations: list[AnswerCitation] = Field(default_factory=list)
+    qualification_sources: list[int] = Field(default_factory=list)
     confidence: str
     sources: list[SourceChunk]
 

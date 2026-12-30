@@ -27,19 +27,18 @@ export default function SearchWorkspace({ user, intent = "public" }) {
     }
     return tabs;
   }, [intent, user]);
+  const activeMode = availableTabs.some((tab) => tab.id === mode) ? mode : availableTabs[0].id;
 
   async function submit(event) {
     event.preventDefault();
-    const resolvedMode = availableTabs.some((tab) => tab.id === mode)
-      ? mode
-      : availableTabs[0]?.id || "public";
     setBusy(true);
     setError("");
+    setResult(null);
     try {
-      const data = await runSearch(resolvedMode, {
+      const data = await runSearch(activeMode, {
         query,
         top_k: 8,
-        expand: resolvedMode === "public",
+        expand: activeMode === "public",
         include_answer: true,
       });
       setResult(data);
@@ -71,9 +70,6 @@ export default function SearchWorkspace({ user, intent = "public" }) {
       <div className="tab-bar">
         {availableTabs.map((tab) => {
           const Icon = tab.icon;
-          const activeMode = availableTabs.some((item) => item.id === mode)
-            ? mode
-            : availableTabs[0].id;
           return (
             <button
               className={activeMode === tab.id ? "tab active" : "tab"}
@@ -89,11 +85,9 @@ export default function SearchWorkspace({ user, intent = "public" }) {
         })}
       </div>
 
-      {intent === "firm" && (
-        <small>{mode === "public"
-          ? "Public search can send your question to Groq. Keep confidential details out."
-          : "Private mode searches locally and shows source passages only."}</small>
-      )}
+      <small>{activeMode === "public"
+        ? "Public search can send your question to Groq. Keep confidential details out."
+        : "Private mode searches locally and shows source passages only."}</small>
       <form className="composer" onSubmit={submit}>
         <textarea
           aria-label="Legal question"
@@ -112,7 +106,9 @@ export default function SearchWorkspace({ user, intent = "public" }) {
       </form>
 
       {error && <p className="form-error">{error}</p>}
-      {busy ? <SkeletonResults /> : <AnswerBlock result={result} />}
+      {busy ? <SkeletonResults /> : (
+        <AnswerBlock result={result?.query === query && result.mode === activeMode ? result : null} />
+      )}
     </motion.main>
   );
 }

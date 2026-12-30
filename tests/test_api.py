@@ -97,8 +97,51 @@ class ApiTests(TestCase):
         for mode in ("firm", "combined"):
             with patch("core.retriever.expand_query", side_effect=AssertionError("external expansion")), \
                  patch("core.retriever._search_corpus", return_value=[]), \
-                 patch("core.generator.generate_answer", side_effect=AssertionError("external generation")):
+                 patch("core.generator.generate_result", side_effect=AssertionError("external generation")):
                 response = self.client.post("/search/" + mode, headers=self.owner,
                                             json={"query": "confidential meeting"})
                 self.assertEqual(response.status_code, 200)
                 self.assertEqual(response.json()["sources"], [])
+                self.assertEqual(response.json()["answer_status"], "local_only")
+                self.assertEqual(response.json()["citations"], [])
+
+    def test_combined_with_only_public_hits_still_keeps_query_local(self):
+        from tests.test_generation import passage
+        with patch("core.retriever.retrieve_chunks", return_value=[passage(rerank_score=6)]) as retrieve, \
+             patch("core.generator.generate_result", side_effect=AssertionError("external generation")):
+            result = self.client.post("/search/combined", headers=self.owner,
+                                      json={"query": "private notes", "expand": True}).json()
+        self.assertFalse(retrieve.call_args.kwargs["expand"])
+        self.assertEqual(result["answer_status"], "local_only")
+        self.assertEqual(len(result["sources"]), 1)
+
+    def test_public_citations_align_with_sources_and_errors_preserve_retrieval(self):
+        from tests.test_generation import draft, passage, response
+        rows = [passage(chunk_id="first", rerank_score=7, faiss_rank=2, bm25_rank=1),
+                passage(chunk_id="second", rerank_score=4)]
+        with patch("core.retriever.retrieve_chunks", return_value=rows), \
+             patch("core.generator.load_dotenv"), patch.dict(os.environ, GROQ_API_KEY="test"), \
+             patch("core.generator._client") as provider:
+            def search(enabled=True):
+                result = self.client.post("/search/public", json={
+                    "query": "What notice is required?", "expand": False, "include_answer": enabled})
+                self.assertEqual(result.status_code, 200)
+                self.assertEqual(result.json()["confidence"], "high")
+                return result.json()
+
+            disabled = search(False)
+            provider.assert_not_called()
+            self.assertEqual(disabled["answer_status"], "disabled")
+            self.assertIsNone(disabled["answer"])
+            provider.return_value.chat.completions.create.side_effect = [
+                response(draft(2)), response({"verdict": "supported"}), RuntimeError("hidden detail")]
+            answer = search()
+            self.assertEqual(answer["answer_status"], "supported")
+            citation = answer["citations"][0]
+            self.assertEqual(citation["source"], 2)
+            self.assertEqual(citation["quote"], answer["sources"][1]["text"])
+            failure = search()
+            self.assertEqual(failure["answer_status"], "unavailable")
+            self.assertEqual(failure["sources"], disabled["sources"])
+            self.assertNotIn("hidden detail", failure["answer"])
+            self.assertEqual(failure["citations"], [])

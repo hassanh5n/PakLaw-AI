@@ -95,6 +95,41 @@ function formatInline(text) {
   });
 }
 
+function CitedAnswer({ result }) {
+  return (
+    <>
+      {result.answer_status === "partial" && (
+        <p>
+          <strong>Partial answer.</strong> Other conditions may apply.
+          {!!result.qualification_sources?.length && (
+            <> Check retrieved {result.qualification_sources.length === 1 ? "passage" : "passages"} {result.qualification_sources.join(", ")} for details.</>
+          )}
+        </p>
+      )}
+      {result.citations.map(({ source, text, quote }, i) => {
+        const row = result.sources[source - 1];
+        const pages = row.page_start && (
+          row.page_end && row.page_end !== row.page_start
+            ? `PDF pp. ${row.page_start}–${row.page_end}`
+            : `PDF p. ${row.page_start}`
+        );
+        return (
+          <div className="answer-claim" key={`${row.chunk_id}-${i}`}>
+            <p>{text}</p>
+            <details>
+              <summary>
+                [{source}] {[row.law_title || row.source_doc, row.section_hint, pages].filter(Boolean).join(" · ")}
+              </summary>
+              <blockquote>{quote}</blockquote>
+            </details>
+          </div>
+        );
+      })}
+      <small>Based on the indexed texts. Check the full provision and any later amendments.</small>
+    </>
+  );
+}
+
 export default function AnswerBlock({ result }) {
   if (!result) {
     return (
@@ -117,10 +152,12 @@ export default function AnswerBlock({ result }) {
         <span>{result.mode}</span>
         <ConfidenceBadge value={result.confidence} />
       </div>
-      <div className="answer-text">{formatAnswer(answerContent)}</div>
+      <div className="answer-text">
+        {result.citations?.length ? <CitedAnswer result={result} /> : formatAnswer(answerContent)}
+      </div>
 
       <div className="sources-list">
-        {result.sources.length > 0 && <div className="section-label">Sources</div>}
+        {result.sources.length > 0 && <div className="section-label">Retrieved sources</div>}
         {result.sources.map((source, index) => (
           <SourceCard
             key={source.chunk_id || `${source.source_doc}-${index}`}

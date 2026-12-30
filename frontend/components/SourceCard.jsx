@@ -42,7 +42,7 @@ export default function SourceCard({ source, index }) {
         </span>
         <span className="source-title-group">
           <span className="source-title">
-            {source.law_title || source.source_doc || "Unknown source"}
+            [{index + 1}] {source.law_title || source.source_doc || "Unknown source"}
           </span>
           <span className="source-meta">
             {[source.section_hint, pages, source.corpus || "public"].filter(Boolean).join(" · ")}
