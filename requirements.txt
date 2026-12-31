@@ -1,6 +1,5 @@
 # Streamlit app and ingestion scripts, tested with Python 3.13 on Windows.
 PyMuPDF==1.27.2.3             # PDF text extraction (import as 'fitz')
-langchain-text-splitters==1.1.2
 
 # Embeddings and search
 sentence-transformers==3.0.1  # all-MiniLM-L6-v2 + cross-encoder

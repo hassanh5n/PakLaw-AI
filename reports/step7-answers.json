@@ -1,0 +1,372 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "retrieval": "reports\\step61-production.json",
+  "expected_spans": 16,
+  "baseline": {
+    "statuses": {
+      "raw": 10
+    },
+    "with_labelled_span": 10,
+    "cited_spans": 16,
+    "markers": 57,
+    "invalid": 0,
+    "with_pdf_page": 0,
+    "term_coverage": 0.95,
+    "answered_term_coverage": 0.95,
+    "median_answer_chars": 1623.5,
+    "cases": {
+      "ppc_theft_punishment_11": {
+        "status": "raw",
+        "ranks": [
+          1
+        ],
+        "characters": 594,
+        "invalid": 0,
+        "pdf_page": false,
+        "spans": 1,
+        "term_coverage": 1.0
+      },
+      "contract_valid_agreement_01": {
+        "status": "raw",
+        "ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          7,
+          7,
+          7
+        ],
+        "characters": 2338,
+        "invalid": 0,
+        "pdf_page": false,
+        "spans": 1,
+        "term_coverage": 1.0
+      },
+      "contract_restraint_marriage_03": {
+        "status": "raw",
+        "ranks": [
+          1
+        ],
+        "characters": 610,
+        "invalid": 0,
+        "pdf_page": false,
+        "spans": 1,
+        "term_coverage": 1.0
+      },
+      "constitution_arrest_detention_05": {
+        "status": "raw",
+        "ranks": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          3,
+          3,
+          4,
+          4,
+          6,
+          6
+        ],
+        "characters": 2414,
+        "invalid": 0,
+        "pdf_page": false,
+        "spans": 2,
+        "term_coverage": 0.5
+      },
+      "ppc_qatl_amd_punishment_12": {
+        "status": "raw",
+        "ranks": [
+          2,
+          2,
+          2,
+          5
+        ],
+        "characters": 1398,
+        "invalid": 0,
+        "pdf_page": false,
+        "spans": 2,
+        "term_coverage": 1.0
+      },
+      "crpc_bailable_offence_18": {
+        "status": "raw",
+        "ranks": [
+          5,
+          6,
+          7,
+          1,
+          2,
+          5,
+          6,
+          7,
+          1,
+          2,
+          3,
+          4
+        ],
+        "characters": 3208,
+        "invalid": 0,
+        "pdf_page": false,
+        "spans": 1,
+        "term_coverage": 1.0
+      },
+      "company_private_company_20": {
+        "status": "raw",
+        "ranks": [
+          1,
+          1,
+          1,
+          2,
+          4
+        ],
+        "characters": 1307,
+        "invalid": 0,
+        "pdf_page": false,
+        "spans": 3,
+        "term_coverage": 1.0
+      },
+      "company_annual_general_meeting_23": {
+        "status": "raw",
+        "ranks": [
+          1,
+          1,
+          1,
+          2,
+          5
+        ],
+        "characters": 1506,
+        "invalid": 0,
+        "pdf_page": false,
+        "spans": 1,
+        "term_coverage": 1.0
+      },
+      "income_tax_resident_individual_27": {
+        "status": "raw",
+        "ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "characters": 1741,
+        "invalid": 0,
+        "pdf_page": false,
+        "spans": 2,
+        "term_coverage": 1.0
+      },
+      "labour_payment_wages_28": {
+        "status": "raw",
+        "ranks": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "characters": 1763,
+        "invalid": 0,
+        "pdf_page": false,
+        "spans": 2,
+        "term_coverage": 1.0
+      }
+    }
+  },
+  "candidate": {
+    "statuses": {
+      "supported": 2,
+      "partial": 6,
+      "unverified": 2
+    },
+    "with_labelled_span": 8,
+    "cited_spans": 12,
+    "markers": 11,
+    "invalid": 0,
+    "with_pdf_page": 8,
+    "term_coverage": 0.7333333333333333,
+    "answered_term_coverage": 0.9166666666666666,
+    "median_answer_chars": 430.0,
+    "cases": {
+      "ppc_theft_punishment_11": {
+        "status": "supported",
+        "ranks": [
+          1
+        ],
+        "characters": 234,
+        "invalid": 0,
+        "pdf_page": true,
+        "spans": 1,
+        "term_coverage": 1.0,
+        "live_status": "supported",
+        "ms": 1918,
+        "quotations": 1,
+        "qualification_sources": []
+      },
+      "contract_valid_agreement_01": {
+        "status": "partial",
+        "ranks": [
+          1
+        ],
+        "characters": 389,
+        "invalid": 0,
+        "pdf_page": true,
+        "spans": 1,
+        "term_coverage": 1.0,
+        "live_status": "partial",
+        "ms": 1585,
+        "quotations": 1,
+        "qualification_sources": [
+          1
+        ]
+      },
+      "contract_restraint_marriage_03": {
+        "status": "supported",
+        "ranks": [
+          1
+        ],
+        "characters": 164,
+        "invalid": 0,
+        "pdf_page": true,
+        "spans": 1,
+        "term_coverage": 0.6666666666666666,
+        "live_status": "supported",
+        "ms": 1472,
+        "quotations": 1,
+        "qualification_sources": []
+      },
+      "constitution_arrest_detention_05": {
+        "status": "unverified",
+        "ranks": [],
+        "characters": 102,
+        "invalid": 0,
+        "pdf_page": false,
+        "spans": 0,
+        "term_coverage": 0,
+        "live_status": "partial",
+        "ms": 1255,
+        "quotations": 0,
+        "qualification_sources": []
+      },
+      "ppc_qatl_amd_punishment_12": {
+        "status": "unverified",
+        "ranks": [],
+        "characters": 102,
+        "invalid": 0,
+        "pdf_page": false,
+        "spans": 0,
+        "term_coverage": 0,
+        "live_status": "unverified",
+        "ms": 1501,
+        "quotations": 0,
+        "qualification_sources": []
+      },
+      "crpc_bailable_offence_18": {
+        "status": "partial",
+        "ranks": [
+          5
+        ],
+        "characters": 459,
+        "invalid": 0,
+        "pdf_page": true,
+        "spans": 1,
+        "term_coverage": 1.0,
+        "live_status": "partial",
+        "ms": 1853,
+        "quotations": 1,
+        "qualification_sources": [
+          5,
+          6
+        ]
+      },
+      "company_private_company_20": {
+        "status": "partial",
+        "ranks": [
+          1
+        ],
+        "characters": 464,
+        "invalid": 0,
+        "pdf_page": true,
+        "spans": 3,
+        "term_coverage": 1.0,
+        "live_status": "partial",
+        "ms": 1165,
+        "quotations": 1,
+        "qualification_sources": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "company_annual_general_meeting_23": {
+        "status": "partial",
+        "ranks": [
+          1
+        ],
+        "characters": 446,
+        "invalid": 0,
+        "pdf_page": true,
+        "spans": 1,
+        "term_coverage": 1.0,
+        "live_status": "partial",
+        "ms": 1347,
+        "quotations": 1,
+        "qualification_sources": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "income_tax_resident_individual_27": {
+        "status": "partial",
+        "ranks": [
+          1
+        ],
+        "characters": 414,
+        "invalid": 0,
+        "pdf_page": true,
+        "spans": 2,
+        "term_coverage": 0.6666666666666666,
+        "live_status": "supported",
+        "ms": 1404,
+        "quotations": 1,
+        "qualification_sources": [
+          1,
+          3
+        ]
+      },
+      "labour_payment_wages_28": {
+        "status": "partial",
+        "ranks": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "characters": 1091,
+        "invalid": 0,
+        "pdf_page": true,
+        "spans": 2,
+        "term_coverage": 1.0,
+        "live_status": "partial",
+        "ms": 1717,
+        "quotations": 4,
+        "qualification_sources": [
+          1,
+          2
+        ]
+      }
+    },
+    "median_ms": 1486.5,
+    "quotations": 11
+  },
+  "challenges": {
+    "fee": "unsupported",
+    "jurisdiction": "unsupported",
+    "injection": "unsupported",
+    "prediction": "unsupported"
+  }
+}

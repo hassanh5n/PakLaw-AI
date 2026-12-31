@@ -1,0 +1,11 @@
+**
+!backend/*.py
+!backend/routers/*.py
+!backend/models/*.py
+!backend/requirements.txt
+!core/*.py
+!core/ingestion/*.py
+!tools/manage_users.py
+!indexes/public/pakistan_law_public*
+!data/public/*.pdf
+!Dockerfile

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "contract_valid_agreement_01",
+    "base": 1079.356,
+    "final": 604.034
+  },
+  {
+    "id": "contract_competent_person_02",
+    "final": 688.953,
+    "base": 930.619
+  },
+  {
+    "id": "contract_restraint_marriage_03",
+    "base": 1074.884,
+    "final": 739.386
+  },
+  {
+    "id": "constitution_life_liberty_04",
+    "final": 1383.721,
+    "base": 1174.62
+  },
+  {
+    "id": "constitution_arrest_detention_05",
+    "base": 962.454,
+    "final": 798.05
+  },
+  {
+    "id": "constitution_free_speech_06",
+    "final": 134.125,
+    "base": 343.542
+  },
+  {
+    "id": "constitution_equality_07",
+    "base": 1368.39,
+    "final": 795.389
+  },
+  {
+    "id": "constitution_education_08",
+    "final": 840.364,
+    "base": 921.602
+  },
+  {
+    "id": "constitution_property_09",
+    "base": 1052.329,
+    "final": 743.804
+  },
+  {
+    "id": "ppc_theft_definition_10",
+    "final": 793.963,
+    "base": 866.659
+  },
+  {
+    "id": "ppc_theft_punishment_11",
+    "base": 264.469,
+    "final": 99.774
+  },
+  {
+    "id": "ppc_qatl_amd_punishment_12",
+    "final": 918.692,
+    "base": 1253.677
+  },
+  {
+    "id": "ppc_cheating_13",
+    "base": 656.298,
+    "final": 558.572
+  },
+  {
+    "id": "ppc_criminal_breach_trust_14",
+    "final": 299.59,
+    "base": 672.099
+  },
+  {
+    "id": "ppc_defamation_15",
+    "base": 889.964,
+    "final": 652.67
+  },
+  {
+    "id": "crpc_cognizable_offence_16",
+    "final": 947.178,
+    "base": 1233.109
+  },
+  {
+    "id": "crpc_arrest_without_warrant_17",
+    "base": 497.002,
+    "final": 232.354
+  },
+  {
+    "id": "crpc_bailable_offence_18",
+    "final": 858.073,
+    "base": 1063.986
+  },
+  {
+    "id": "crpc_bail_section_496_19",
+    "base": 530.056,
+    "final": 189.546
+  },
+  {
+    "id": "company_private_company_20",
+    "final": 667.327,
+    "base": 929.074
+  },
+  {
+    "id": "company_formation_21",
+    "base": 1766.62,
+    "final": 1127.495
+  },
+  {
+    "id": "company_director_duties_22",
+    "final": 784.865,
+    "base": 1022.029
+  },
+  {
+    "id": "company_annual_general_meeting_23",
+    "base": 1471.797,
+    "final": 1120.868
+  },
+  {
+    "id": "income_tax_taxable_income_24",
+    "final": 185.208,
+    "base": 889.581
+  },
+  {
+    "id": "income_tax_salary_25",
+    "base": 1163.221,
+    "final": 1136.948
+  },
+  {
+    "id": "income_tax_return_26",
+    "final": 935.033,
+    "base": 1126.227
+  },
+  {
+    "id": "income_tax_resident_individual_27",
+    "base": 1045.655,
+    "final": 1053.059
+  },
+  {
+    "id": "labour_payment_wages_28",
+    "final": 1450.171,
+    "base": 1017.216
+  },
+  {
+    "id": "labour_minimum_wage_29",
+    "base": 1002.309,
+    "final": 714.049
+  },
+  {
+    "id": "labour_child_employment_30",
+    "final": 626.006,
+    "base": 1003.289
+  }
+]

@@ -1,4 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
+from importlib.util import find_spec
 import os
 from pathlib import Path
 import subprocess
@@ -9,9 +10,13 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-import streamlit as st
-from streamlit.testing.v1 import AppTest
+from dotenv import load_dotenv
 
+if find_spec("streamlit"):
+    import streamlit as st
+    from streamlit.testing.v1 import AppTest
+
+from core import inference
 import model_backends
 import retriever
 
@@ -19,6 +24,7 @@ import retriever
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@unittest.skipUnless(find_spec("streamlit"), "requires the Streamlit environment")
 class StartupTests(unittest.TestCase):
     def setUp(self):
         st.cache_resource.clear()
@@ -44,11 +50,12 @@ class StartupTests(unittest.TestCase):
             config.write_text("GROQ_API_KEY=local-test-key\n", encoding="utf-8")
             os.environ.pop("GROQ_API_KEY", None)
             os.environ.pop("PYTHON_DOTENV_DISABLED")
-            with patch("dotenv.main.find_dotenv", return_value=str(config)), \
+            with patch("dotenv.load_dotenv", side_effect=lambda path: load_dotenv(config)) as load, \
                  patch.object(retriever, "get_embedding_backend"), \
                  patch.object(retriever, "get_reranker_backend"):
                 session = self.app().run()
                 self.assertFalse(session.exception)
+                load.assert_called_once_with(ROOT / ".env")
                 self.assertTrue(os.getenv("GROQ_API_KEY") == "local-test-key")
 
     def test_reruns_and_sessions_share_one_warmup(self):
@@ -104,6 +111,8 @@ class StartupTests(unittest.TestCase):
             self.assertFalse(app.error)
             self.assertFalse(app.button(key="public_search_button").disabled)
 
+
+class ModelSharingTests(unittest.TestCase):
     def test_ingestion_during_warmup_reuses_search_embedding(self):
         from ingestion import index_builder
 
@@ -116,9 +125,9 @@ class StartupTests(unittest.TestCase):
                 raise TimeoutError("Embedding load was never released")
             return object()
 
-        fake = SimpleNamespace(SentenceTransformer=slow_embedding)
-        model_backends._load_model.cache_clear()
-        self.addCleanup(model_backends._load_model.cache_clear)
+        fake = SimpleNamespace(SentenceTransformer=slow_embedding, CrossEncoder=object)
+        inference._load.cache_clear()
+        self.addCleanup(inference._load.cache_clear)
         with patch.dict(sys.modules, sentence_transformers=fake), ThreadPoolExecutor(2) as pool:
             search = pool.submit(retriever.get_embedding_backend)
             try:
@@ -129,3 +138,4 @@ class StartupTests(unittest.TestCase):
             finally:
                 release.set()
             self.assertIs(ingestion.result(), search.result())
+            self.assertIs(model_backends.get_embedding_backend(), search.result())

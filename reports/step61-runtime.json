@@ -1,0 +1,4285 @@
+{
+  "baseline_audit": [
+    {
+      "query": "What makes an agreement a valid contract under the Contract Act 1872?",
+      "pairs": 12,
+      "ids": [
+        "a383d2afd79e92a38969ef14",
+        "8ac38078613d450799e73ec8",
+        "674e3eb1e192884502b81905",
+        "9a7df66ede73ad845790b77b",
+        "a6adebc289489c711d4b2bc9",
+        "5fb9f45e167fe0781fcd1616",
+        "e8e1d07304ba519b491031e3",
+        "6b3ebbed5299fe2d45d2d67f"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "spans": 1
+    },
+    {
+      "query": "Who is competent to contract under Pakistani contract law?",
+      "pairs": 12,
+      "ids": [
+        "24981d7f23342c06bfbc5119",
+        "a383d2afd79e92a38969ef14",
+        "60011b13a1927ea747a12dbb",
+        "d160947dd5ad0025013e7ccb",
+        "8771885168798b3364596ce1"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "spans": 1
+    },
+    {
+      "query": "Is an agreement restraining marriage valid under the Contract Act?",
+      "pairs": 12,
+      "ids": [
+        "5e30475977c38337ae6401b0",
+        "856c22807ad301643bd48c6c",
+        "dca783afba4d67e9310e7edd",
+        "a6adebc289489c711d4b2bc9",
+        "8cb92b4771ec65b458ca5748",
+        "c81b21817c0c05ad802f2437",
+        "9a7df66ede73ad845790b77b",
+        "6a9754bbfe0421420c8e7a0d"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "spans": 1
+    },
+    {
+      "query": "Which constitutional right protects life and liberty in Pakistan?",
+      "pairs": 12,
+      "ids": [
+        "e9068e414d3af1c3b09ec0c2",
+        "5e09df3c4fec5fe1739d2125",
+        "8b218881b47f556d251081bf",
+        "09109f3a5884a12aa5a8ba17",
+        "e322eef507717bee35350e78",
+        "f3253adc06086d3299d78c5d",
+        "29a5ab18dc52fa8a0429fe8b",
+        "7cd5f4042a8f94d0f1a70116"
+      ],
+      "confidence": "medium",
+      "weak": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "spans": 1
+    },
+    {
+      "query": "What safeguards are available after arrest under the Constitution of Pakistan?",
+      "pairs": 12,
+      "ids": [
+        "eecbb414f404d5ed5c991f2d",
+        "4210d2a991bd498804ffe54f",
+        "f90ffdb683c41980e2468f27",
+        "9fff27544738ff977fd64d78",
+        "569010cc2f46c3753137eab3",
+        "c3a36e4df64e4215977f7397"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null,
+        null,
+        null,
+        false,
+        true
+      ],
+      "spans": 2
+    },
+    {
+      "query": "What does Article 19 say about freedom of speech and press in Pakistan?",
+      "pairs": 1,
+      "ids": [
+        "fc70dbf1876e090e090d608c"
+      ],
+      "confidence": "high",
+      "weak": [
+        false
+      ],
+      "spans": 2
+    },
+    {
+      "query": "What does the Constitution say about equality of citizens before law?",
+      "pairs": 12,
+      "ids": [
+        "f9df751d021866bedac05e64",
+        "8b218881b47f556d251081bf",
+        "c596839c305d764572d952ea",
+        "5e09df3c4fec5fe1739d2125",
+        "095e01c538db179db439d417"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "spans": 1
+    },
+    {
+      "query": "What is the constitutional right to education for children in Pakistan?",
+      "pairs": 12,
+      "ids": [
+        "b2d31e8ffc68e9087651c46c",
+        "58cd954cbb7ac808ab4afe06",
+        "23ee185ce6e62095af29cfd4",
+        "10cc7018ebef4f2af386fbfc",
+        "47c3a72b7164f996ae8eeb87",
+        "ba6ea90cfc93a7c97eb4afa1",
+        "8463beb2e51ba480af99afcd",
+        "09109f3a5884a12aa5a8ba17"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "spans": 1
+    },
+    {
+      "query": "When can property be compulsorily acquired under the Constitution of Pakistan?",
+      "pairs": 12,
+      "ids": [
+        "cb29524430d2a0aacd3d418c",
+        "554907a0f197db65ccfd8890",
+        "e25b1de5c97776056354897a",
+        "ae6faed495bb1103c0565a68",
+        "f95fd4a9784e49d6a5d23160",
+        "a6528dab920819e188aa37c2",
+        "ff975ad2bd359f18ee1c5130",
+        "66127505fe0879dc24715bf8"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null,
+        null,
+        null,
+        false,
+        false,
+        false,
+        false
+      ],
+      "spans": 1
+    },
+    {
+      "query": "How is theft defined under the Pakistan Penal Code?",
+      "pairs": 12,
+      "ids": [
+        "9526cd5be315ad4d3a33b545",
+        "6c4cbfde68d9e6fc7d99a31f",
+        "f003072a44e6a42259f22585",
+        "669eead2d65598ef866bcf42",
+        "53d637860c78035571b7a890",
+        "f7a465e77fb3f46a6e166885",
+        "16f9afb856b2e4f67736406f",
+        "caf026824a53fffb64fb3163"
+      ],
+      "confidence": "medium",
+      "weak": [
+        false,
+        null,
+        null,
+        null,
+        false,
+        false,
+        false,
+        false
+      ],
+      "spans": 1
+    },
+    {
+      "query": "What is the punishment for theft under PPC section 379?",
+      "pairs": 1,
+      "ids": [
+        "53d637860c78035571b7a890"
+      ],
+      "confidence": "high",
+      "weak": [
+        false
+      ],
+      "spans": 1
+    },
+    {
+      "query": "What is the punishment for qatl-i-amd under the Pakistan Penal Code?",
+      "pairs": 12,
+      "ids": [
+        "e5c306d4aa7c22f4fea24470",
+        "7652517d11c4dbd55137bb76",
+        "e29ed1fde060c425c7916a08",
+        "e224091793c61521dd23726f",
+        "8dad2dd030b31c021b66e4a9",
+        "29d29785f5ae861c8cc92e50",
+        "b91802c76134e2ff282d83bf",
+        "4ff01dbfd5c36bc7577da4aa"
+      ],
+      "confidence": "medium",
+      "weak": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "spans": 2
+    },
+    {
+      "query": "What is cheating under section 415 of the Pakistan Penal Code?",
+      "pairs": 6,
+      "ids": [
+        "291c448c21d02c91e52f6157",
+        "a8ad0704c46604815800ee1b",
+        "029b114458124ee059d637ab",
+        "b052c81d3ce2a0df80e2b141",
+        "87631a4705adb7baaa487ca2",
+        "611febe8a8cf8ee36ac861b1"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null,
+        null,
+        null,
+        false,
+        false
+      ],
+      "spans": 2
+    },
+    {
+      "query": "What amounts to criminal breach of trust under PPC section 405?",
+      "pairs": 5,
+      "ids": [
+        "dc25cde3abe7e3e192e5c1ca",
+        "4627c2389600c0ce8810ae7d",
+        "2c692c4df1e2ccec30988e06",
+        "82270da6ae95f56aabf8d5e7",
+        "654712f6420f2b7a1138df25"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null,
+        null,
+        null,
+        false
+      ],
+      "spans": 2
+    },
+    {
+      "query": "How does PPC section 499 define defamation?",
+      "pairs": 12,
+      "ids": [
+        "8bb9f4b439ff122e37756b64",
+        "9319f82674583243a05c34bd",
+        "d0feea5bc99fd4d092aedd76",
+        "4b819de196753689f55e5d71",
+        "92da51d3136486d4569eb47f",
+        "6b6d0ec0da4b6d84312cf5dc",
+        "b8636daef566382d74fb62ca",
+        "dcd919e7283b403c141bb7b0"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null,
+        null,
+        null,
+        false,
+        false,
+        false,
+        false
+      ],
+      "spans": 1
+    },
+    {
+      "query": "What is a cognizable offence under the Code of Criminal Procedure?",
+      "pairs": 12,
+      "ids": [
+        "1f7c27b1dc6bb1b8e4ad23b7",
+        "1326d9e1d00295b1ff7cc635",
+        "4c19e094bfc6ddb0d94293ad",
+        "3f8c53fbfb743e701c461812",
+        "d611817ebb3721397c89ee40",
+        "bc244da2310169a92ed42e06",
+        "4a6e3a808c147b1bc6337b68",
+        "1850fa1d75bbb4471f0a3db8"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null,
+        null,
+        null,
+        false,
+        false,
+        false,
+        false
+      ],
+      "spans": 1
+    },
+    {
+      "query": "When may police arrest a person without warrant under CrPC section 54?",
+      "pairs": 2,
+      "ids": [
+        "02e4565634c6fdc53afd23f7",
+        "1a814d69fe0e0c3fd5d6bc89",
+        "f0cacfa0796fa0edf1e3f960",
+        "149b311183949e372e808059"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null,
+        null,
+        null
+      ],
+      "spans": 7
+    },
+    {
+      "query": "What is the difference between bailable and non-bailable offence under CrPC?",
+      "pairs": 12,
+      "ids": [
+        "eec718868ae2ca4a64c9b693",
+        "38e8a5b0cccd3ff295f8d17c",
+        "2b5e772a23df623d6d39e4dd",
+        "4263fd0ccaa629e903400626",
+        "cad9a9bdd0a13a1561f92195",
+        "1f7c27b1dc6bb1b8e4ad23b7",
+        "6a0f8b152f32dfde9d502525",
+        "89e144e3dc34c530c1d3099b"
+      ],
+      "confidence": "medium",
+      "weak": [
+        false,
+        null,
+        null,
+        null,
+        false,
+        false,
+        false,
+        false
+      ],
+      "spans": 1
+    },
+    {
+      "query": "When should bail be granted under section 496 of CrPC?",
+      "pairs": 2,
+      "ids": [
+        "6a0f8b152f32dfde9d502525",
+        "2d8db52025155c94bd2c1158"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null
+      ],
+      "spans": 2
+    },
+    {
+      "query": "What is a private company under the Companies Act 2017?",
+      "pairs": 12,
+      "ids": [
+        "5b53317a8e1790592601b8ec",
+        "73eb3f0a208fbdcebaee8ddd",
+        "b15dc4ba464bc06acc730d72",
+        "f5e05f3a0206e3977745d342",
+        "e352595fac61cd83b7aba981",
+        "d1fc49f84052b26d293bbf55",
+        "32ff708a638d09bde4949d19",
+        "0e287009ee80b6b7b610c631"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null,
+        null,
+        null,
+        false,
+        false,
+        false,
+        false
+      ],
+      "spans": 3
+    },
+    {
+      "query": "How can a public, private, or single member company be formed in Pakistan?",
+      "pairs": 12,
+      "ids": [
+        "78299b8a627c8b61222309d7",
+        "d1fc49f84052b26d293bbf55",
+        "e98ad6a6f7eb710c73730e42",
+        "1c390fe5670979cbab0a1528",
+        "435cf9cffb05884b921bb9b1",
+        "db0f9a32b65cc1044f242fb3",
+        "36cbe89c6e6ebfe9feaaa6e9"
+      ],
+      "confidence": "medium",
+      "weak": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "spans": 2
+    },
+    {
+      "query": "What are the duties of directors under the Companies Act 2017?",
+      "pairs": 12,
+      "ids": [
+        "85bab2b060c8a492b5a28eb6",
+        "1cfdce350f457ffbb501ff97",
+        "ce88871e87dc406125491431",
+        "836ed506fe62c97e58513a33",
+        "dece29a68528269a54234c4b",
+        "f4ab4ecc009db4c54e956024",
+        "9542f26fce9a8608107ca77f",
+        "1c824d30e62bd41d1d917fcf"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null,
+        null,
+        null,
+        false,
+        false,
+        false,
+        false
+      ],
+      "spans": 5
+    },
+    {
+      "query": "When must a company hold its annual general meeting under the Companies Act?",
+      "pairs": 12,
+      "ids": [
+        "2cc46f4aa4a6abe74ce5980a",
+        "967341f7ce0b478f2edc6be7",
+        "bf165f8fb2082c4209d13050",
+        "e2ec3ee343bd5e136005981b",
+        "787be42ef0b452feab4f4937",
+        "2d5ed09280c7a3a2c395bf7d",
+        "699e4c7c7b4d7da0d03dc53b",
+        "4fa4359952913541d21cb90d"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null,
+        null,
+        null,
+        false,
+        false,
+        false,
+        false
+      ],
+      "spans": 1
+    },
+    {
+      "query": "How is taxable income calculated under section 9 of the Income Tax Ordinance 2001?",
+      "pairs": 2,
+      "ids": [
+        "445eb912d38438b96a3b94ae",
+        "c6c06374c983e15f7b921bae"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        false
+      ],
+      "spans": 2
+    },
+    {
+      "query": "What salary income is chargeable to tax under the Income Tax Ordinance?",
+      "pairs": 12,
+      "ids": [
+        "475853dd7647b0584de7c54e",
+        "8970b5600fe5f99cf9440cc7",
+        "e652259f4624704dc9161f29",
+        "a502a378d6b36ed36192a410",
+        "f4ebaa3cfd98c7382f05f91a",
+        "3a816e7f4c4b2b75d9580625",
+        "68033eaf772ff92e7d4fde3a",
+        "93939e1874c02b09e986561f"
+      ],
+      "confidence": "medium",
+      "weak": [
+        false,
+        null,
+        null,
+        null,
+        false,
+        false,
+        false,
+        false
+      ],
+      "spans": 2
+    },
+    {
+      "query": "Who is required to furnish a return of income under section 114?",
+      "pairs": 12,
+      "ids": [
+        "7b9af8a6e062455c26cfcc50",
+        "6c00e461ba356e4f7c4db432",
+        "30a7b634c3a7490b6d4a4543",
+        "cb8850177de608940bb3ff7e",
+        "4c25aecad4dffcaa5fae796c",
+        "e92ac50375053c74b2489860",
+        "01fb89ece913dada93aae634",
+        "eea80141afddfefec66fc86b"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null,
+        null,
+        null,
+        false,
+        false,
+        false,
+        false
+      ],
+      "spans": 4
+    },
+    {
+      "query": "When is an individual treated as resident in Pakistan for income tax purposes?",
+      "pairs": 12,
+      "ids": [
+        "1b4490e8fb48ea194d91123a",
+        "851b3bd400f743da9c13c324",
+        "e41f288159ef73ae8764443e",
+        "9eba101720b362d91f281b7e",
+        "82a8aa0b4f994034f865c6f4",
+        "c542f843df01150dd9834302",
+        "640eb90c69eb99e0628dfc9a",
+        "b9baba089579c936a9c9af13"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null,
+        null,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "spans": 2
+    },
+    {
+      "query": "When must wages be paid under the Payment of Wages Act?",
+      "pairs": 12,
+      "ids": [
+        "e708cdceb2732c3039fed55b",
+        "ea3a80434092f302ccddd65c",
+        "fdfcc734762255ce330494a4",
+        "8b974959cfdfe6f27f04a773",
+        "21d770f7984379f0b99e0488",
+        "ec1ad4a689355f2ab52c541c",
+        "7d828047944b6844832d2c29",
+        "355e7904245f08d84cce0e58"
+      ],
+      "confidence": "medium",
+      "weak": [
+        false,
+        null,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "spans": 2
+    },
+    {
+      "query": "Can an employer pay wages below the minimum rate of wages?",
+      "pairs": 12,
+      "ids": [
+        "724f776c501a66df6d79cb28",
+        "f81220637fa39e69937ba05d",
+        "f31f59898790a47a74ccde34",
+        "0845731ec974b3cf286bac99",
+        "2c928451e2003050dd875d9e",
+        "1f31e8e8b532c1e481565dbc",
+        "ebb7682c3ba407cbddbe3cac",
+        "fcfe853b84b1c7be53c1a4b0"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null,
+        null,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "spans": 1
+    },
+    {
+      "query": "What does the Employment of Children Act say about prohibited child labour?",
+      "pairs": 12,
+      "ids": [
+        "cf24d0b4969a2f9b8fc56087",
+        "02bd12e8b5f3d779116bed9c",
+        "00418162cf4161f0e5a100a4",
+        "64dfa52e2f9b95d2a9d6b115",
+        "a95decb177d281f0d2e8d1da",
+        "2179b5a3d937c2cff71b9a60",
+        "5f231d3f0790a9f9850df880",
+        "309f11bcf604df891cd0ab44"
+      ],
+      "confidence": "medium",
+      "weak": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "spans": 1
+    },
+    {
+      "query": "How do I bake a chocolate cake?",
+      "pairs": 12,
+      "ids": [],
+      "confidence": "low",
+      "weak": [],
+      "control": true
+    },
+    {
+      "query": "What is tomorrow's weather forecast for Paris?",
+      "pairs": 12,
+      "ids": [],
+      "confidence": "low",
+      "weak": [],
+      "control": true
+    },
+    {
+      "query": "How do I sort a list of integers in Python?",
+      "pairs": 12,
+      "ids": [],
+      "confidence": "low",
+      "weak": [],
+      "control": true
+    },
+    {
+      "query": "What does Article 17 of the Constitution say about freedom of association?",
+      "pairs": 2,
+      "ids": [
+        "32bf9bfe938d0720e84550b8",
+        "44f3ac8d982bab43af0f4a90"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null
+      ],
+      "expected": [
+        "constitution",
+        "Article 17"
+      ],
+      "passed": true
+    },
+    {
+      "query": "What is coercion under the Contract Act?",
+      "pairs": 12,
+      "ids": [
+        "5e72a2df3be300cb4e6aaeb7",
+        "60011b13a1927ea747a12dbb",
+        "dca783afba4d67e9310e7edd",
+        "a383d2afd79e92a38969ef14",
+        "ad67fd5f3dc0c9d4ba2833c7",
+        "920f067cd8ddbca943d1547b",
+        "1589af0959db802b8a0785c2",
+        "798e2e1375a75e307a0b26e4"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "expected": [
+        "pakistan_contract",
+        "Section 15"
+      ],
+      "passed": true
+    },
+    {
+      "query": "What does the Pakistan Penal Code say about extortion under Section 383?",
+      "pairs": 1,
+      "ids": [
+        "eb317073cc5b87d29dd4fc63",
+        "1d5dd15c4fabe989af2f5beb"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null
+      ],
+      "expected": [
+        "pakistan_penal",
+        "Section 383"
+      ],
+      "passed": true
+    },
+    {
+      "query": "How does the Contract Act define undue influence?",
+      "pairs": 12,
+      "ids": [
+        "c27d577ebe714c81a769aa0c",
+        "8141ad97e90b7ebdbdae6205",
+        "51e3d1b0281425b5f15a400b",
+        "6747f84d74f50c496214a800",
+        "8cb92b4771ec65b458ca5748",
+        "95f90641e17da64190f0b1e5",
+        "a9a36862772cccd8738be945",
+        "5a6627b5b3cf29e3171e4f80"
+      ],
+      "confidence": "high",
+      "weak": [
+        false,
+        null,
+        null,
+        null,
+        false,
+        false,
+        false,
+        true
+      ],
+      "expected": [
+        "pakistan_contract",
+        "Section 16"
+      ],
+      "passed": true
+    },
+    {
+      "query": "Which lens should I buy for wildlife photography?",
+      "pairs": 12,
+      "ids": [],
+      "confidence": "low",
+      "weak": [],
+      "expected": [
+        null,
+        null
+      ],
+      "passed": true
+    },
+    {
+      "query": "How do I bake sourdough bread at home?",
+      "pairs": 12,
+      "ids": [],
+      "confidence": "low",
+      "weak": [],
+      "expected": [
+        null,
+        null
+      ],
+      "passed": true
+    },
+    {
+      "query": "What are the visa requirements for visiting Antarctica?",
+      "pairs": 12,
+      "ids": [],
+      "confidence": "low",
+      "weak": [],
+      "expected": [
+        null,
+        null
+      ],
+      "passed": true
+    },
+    {
+      "query": "How do I renew a fishing permit in Norway?",
+      "pairs": 12,
+      "ids": [],
+      "confidence": "low",
+      "weak": [],
+      "expected": [
+        null,
+        null
+      ],
+      "passed": true
+    }
+  ],
+  "base": {
+    "config": {
+      "top_k": 8,
+      "role": "public",
+      "firm_id": null,
+      "corpora": "public",
+      "expand": false,
+      "generation": false,
+      "public_chunks": 13044,
+      "retriever": "core/retriever.py",
+      "retriever_sha256": "b6a230639e5c3003a73d0885a78fdffc6eb587510f7199c513499e3e29bca255",
+      "evaluator_sha256": "4e8fb1103d7cb03f4e0a8de3df99a9db85cbc3da9ad1ba7544d0b9481982292a",
+      "index_sha256": {
+        "pakistan_law_public.faiss": "4569609540e46731e56299438a6e8ea769517b3da488d4b2f25dfe23b7822ef3",
+        "pakistan_law_public_bm25.pkl": "4f45083136ce94d189af1a835efa3364b5c05b1533cc84d5e54501e3dbbf95f3",
+        "pakistan_law_public_chunks.pkl": "46c16579c9811629ba5f38753b5e1f06dade68908385d2b28fcbb24d20b2aa74"
+      },
+      "python": "3.13.7",
+      "torch_threads": 2,
+      "device": "cpu",
+      "versions": {
+        "torch": "2.6.0",
+        "numpy": "2.3.5",
+        "faiss-cpu": "1.13.1",
+        "rank-bm25": "0.2.2",
+        "transformers": "4.57.6",
+        "sentence-transformers": "3.0.1"
+      },
+      "warmup_ms": 23534.393900015857,
+      "finished_utc": "2026-12-29T17:09:33.766414+00:00"
+    },
+    "pooled": {
+      "hybrid": {
+        "queries": 90,
+        "hits": 90,
+        "precision_at_k": 0.1625,
+        "recall_at_k": 1.0,
+        "hit_at_k": 1,
+        "hit_at_1": 0.8666666666666667,
+        "mrr_at_k": 0.9177777777777778,
+        "ndcg_at_k": 0.9372060099288876,
+        "retrieval_time_ms": 994.1108344446143,
+        "result_count": 6.533333333333333,
+        "low_confidence_count": 0.6333333333333333,
+        "generation_time_ms": null,
+        "answer_term_coverage": null,
+        "source_coverage": null,
+        "median_ms": 967.458200029796,
+        "p95_ms": 1727.5769999832846
+      },
+      "faiss": {
+        "queries": 90,
+        "hits": 72,
+        "precision_at_k": 0.1,
+        "recall_at_k": 0.7527777777777778,
+        "hit_at_k": 0.8,
+        "hit_at_1": 0.3333333333333333,
+        "mrr_at_k": 0.4759126984126984,
+        "ndcg_at_k": 0.5398175567759377,
+        "retrieval_time_ms": 77.81058000335987,
+        "result_count": 8,
+        "low_confidence_count": 0,
+        "generation_time_ms": null,
+        "answer_term_coverage": null,
+        "source_coverage": null,
+        "median_ms": 67.38849999965169,
+        "p95_ms": 177.2752000251785
+      },
+      "bm25": {
+        "queries": 90,
+        "hits": 63,
+        "precision_at_k": 0.09166666666666666,
+        "recall_at_k": 0.6583333333333333,
+        "hit_at_k": 0.7,
+        "hit_at_1": 0.4,
+        "mrr_at_k": 0.504484126984127,
+        "ndcg_at_k": 0.530497534656994,
+        "retrieval_time_ms": 201.66537555568436,
+        "result_count": 8,
+        "low_confidence_count": 0,
+        "generation_time_ms": null,
+        "answer_term_coverage": null,
+        "source_coverage": null,
+        "median_ms": 189.13879999308847,
+        "p95_ms": 321.37190003413707
+      }
+    },
+    "runs": [
+      {
+        "finished_utc": "2026-12-29T17:09:33.766414+00:00",
+        "warmup_ms": 23534.393900015857,
+        "timings_ms": {
+          "hybrid": [
+            911.082,
+            781.279,
+            975.967,
+            943.191,
+            873.621,
+            343.249,
+            989.028,
+            919.391,
+            947.654,
+            904.982,
+            349.78,
+            1032.733,
+            621.074,
+            570.319,
+            885.131,
+            1004.573,
+            403.831,
+            1052.975,
+            493.734,
+            929.611,
+            892.138,
+            808.506,
+            864.964,
+            346.712,
+            894.645,
+            949.75,
+            982.862,
+            965.727,
+            921.878,
+            988.882
+          ],
+          "faiss": [
+            53.507,
+            62.703,
+            60.843,
+            51.841,
+            66.047,
+            47.862,
+            48.115,
+            51.795,
+            48.608,
+            46.656,
+            66.722,
+            48.869,
+            46.956,
+            70.293,
+            50.559,
+            48.449,
+            65.006,
+            78.228,
+            74.162,
+            101.731,
+            50.673,
+            46.947,
+            59.103,
+            51.674,
+            49.856,
+            53.95,
+            71.863,
+            53.195,
+            59.66,
+            54.96
+          ],
+          "bm25": [
+            165.048,
+            154.465,
+            135.476,
+            116.099,
+            170.094,
+            188.728,
+            150.098,
+            142.469,
+            173.779,
+            142.49,
+            163.495,
+            208.134,
+            153.776,
+            163.163,
+            103.325,
+            135.312,
+            173.245,
+            157.231,
+            168.331,
+            186.177,
+            207.617,
+            133.35,
+            183.138,
+            191.718,
+            167.182,
+            156.394,
+            183.649,
+            180.173,
+            149.97,
+            195.6
+          ]
+        },
+        "summaries": {
+          "hybrid": {
+            "queries": 30,
+            "hits": 30,
+            "precision_at_k": 0.1625,
+            "recall_at_k": 1.0,
+            "hit_at_k": 1,
+            "hit_at_1": 0.8666666666666667,
+            "mrr_at_k": 0.9177777777777778,
+            "ndcg_at_k": 0.9372060099288876,
+            "retrieval_time_ms": 818.3089266647585,
+            "result_count": 6.533333333333333,
+            "low_confidence_count": 0.6333333333333333,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 908.0319499771576,
+            "p95_ms": 1032.7330000000075
+          },
+          "faiss": {
+            "queries": 30,
+            "hits": 24,
+            "precision_at_k": 0.1,
+            "recall_at_k": 0.7527777777777778,
+            "hit_at_k": 0.8,
+            "hit_at_1": 0.3333333333333333,
+            "mrr_at_k": 0.4759126984126984,
+            "ndcg_at_k": 0.5398175567759377,
+            "retrieval_time_ms": 58.02778666644978,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 53.35120001109317,
+            "p95_ms": 78.22769996710122
+          },
+          "bm25": {
+            "queries": 30,
+            "hits": 21,
+            "precision_at_k": 0.09166666666666666,
+            "recall_at_k": 0.6583333333333333,
+            "hit_at_k": 0.7,
+            "hit_at_1": 0.4,
+            "mrr_at_k": 0.504484126984127,
+            "ndcg_at_k": 0.530497534656994,
+            "retrieval_time_ms": 163.324210003096,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 164.271399989957,
+            "p95_ms": 207.6171000371687
+          }
+        },
+        "vs_step6": {
+          "lists": 90,
+          "changed": {},
+          "score_changes": {
+            "rerank_score": 0,
+            "relevance_score": 0,
+            "faiss_score": 0,
+            "bm25_score": 0
+          },
+          "max_abs_delta": {
+            "rerank_score": 0.0,
+            "relevance_score": 0.0,
+            "faiss_score": 0.0,
+            "bm25_score": 0.0
+          },
+          "controls_match": true
+        }
+      },
+      {
+        "finished_utc": "2026-12-29T17:10:36.798153+00:00",
+        "warmup_ms": 10751.916100038216,
+        "timings_ms": {
+          "hybrid": [
+            979.648,
+            981.409,
+            800.086,
+            855.122,
+            911.745,
+            346.0,
+            917.051,
+            841.636,
+            905.001,
+            1204.774,
+            284.876,
+            1030.034,
+            707.512,
+            1014.16,
+            1504.226,
+            1202.86,
+            427.721,
+            1685.419,
+            568.424,
+            1459.267,
+            1721.556,
+            1805.896,
+            1282.246,
+            437.082,
+            1212.105,
+            1399.711,
+            1399.804,
+            1442.778,
+            1278.381,
+            969.19
+          ],
+          "faiss": [
+            52.131,
+            54.531,
+            53.347,
+            85.771,
+            64.923,
+            58.477,
+            47.149,
+            54.653,
+            49.219,
+            58.766,
+            59.529,
+            64.463,
+            80.187,
+            68.952,
+            51.561,
+            50.666,
+            51.883,
+            230.271,
+            68.726,
+            140.828,
+            109.847,
+            105.281,
+            90.672,
+            69.757,
+            124.953,
+            92.841,
+            80.407,
+            87.347,
+            117.283,
+            50.181
+          ],
+          "bm25": [
+            155.796,
+            146.504,
+            158.295,
+            123.182,
+            147.501,
+            197.623,
+            177.271,
+            159.282,
+            156.091,
+            137.678,
+            156.073,
+            247.282,
+            263.752,
+            233.619,
+            354.228,
+            152.849,
+            194.469,
+            176.734,
+            183.032,
+            373.758,
+            375.548,
+            214.469,
+            274.042,
+            271.497,
+            265.741,
+            244.495,
+            270.17,
+            244.356,
+            264.681,
+            190.582
+          ]
+        },
+        "summaries": {
+          "hybrid": {
+            "queries": 30,
+            "hits": 30,
+            "precision_at_k": 0.1625,
+            "recall_at_k": 1.0,
+            "hit_at_k": 1,
+            "hit_at_1": 0.8666666666666667,
+            "mrr_at_k": 0.9177777777777778,
+            "ndcg_at_k": 0.9372060099288876,
+            "retrieval_time_ms": 1052.5239633318658,
+            "result_count": 6.533333333333333,
+            "low_confidence_count": 0.6333333333333333,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 997.784449980827,
+            "p95_ms": 1721.555600001011
+          },
+          "faiss": {
+            "queries": 30,
+            "hits": 24,
+            "precision_at_k": 0.1,
+            "recall_at_k": 0.7527777777777778,
+            "hit_at_k": 0.8,
+            "hit_at_1": 0.3333333333333333,
+            "mrr_at_k": 0.4759126984126984,
+            "ndcg_at_k": 0.5398175567759377,
+            "retrieval_time_ms": 79.15335334061335,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 66.82494998676702,
+            "p95_ms": 140.82810003310442
+          },
+          "bm25": {
+            "queries": 30,
+            "hits": 21,
+            "precision_at_k": 0.09166666666666666,
+            "recall_at_k": 0.6583333333333333,
+            "hit_at_k": 0.7,
+            "hit_at_1": 0.4,
+            "mrr_at_k": 0.504484126984127,
+            "ndcg_at_k": 0.530497534656994,
+            "retrieval_time_ms": 217.01998666200475,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 196.04590002563782,
+            "p95_ms": 373.7579999724403
+          }
+        },
+        "vs_step6": {
+          "lists": 90,
+          "changed": {},
+          "score_changes": {
+            "rerank_score": 0,
+            "relevance_score": 0,
+            "faiss_score": 0,
+            "bm25_score": 0
+          },
+          "max_abs_delta": {
+            "rerank_score": 0.0,
+            "relevance_score": 0.0,
+            "faiss_score": 0.0,
+            "bm25_score": 0.0
+          },
+          "controls_match": true
+        }
+      },
+      {
+        "finished_utc": "2026-12-29T17:11:42.828199+00:00",
+        "warmup_ms": 11393.742599990219,
+        "timings_ms": {
+          "hybrid": [
+            1895.981,
+            1174.013,
+            1087.973,
+            1160.022,
+            1222.302,
+            549.971,
+            1781.8,
+            1693.112,
+            1727.577,
+            1684.499,
+            436.866,
+            1742.585,
+            1061.009,
+            665.986,
+            1238.284,
+            1382.41,
+            479.916,
+            1271.05,
+            453.917,
+            1136.461,
+            1171.113,
+            1091.582,
+            931.43,
+            352.012,
+            951.925,
+            868.431,
+            1117.443,
+            1170.846,
+            976.339,
+            868.136
+          ],
+          "faiss": [
+            92.334,
+            120.466,
+            74.334,
+            113.063,
+            80.909,
+            178.198,
+            154.988,
+            178.498,
+            140.106,
+            199.934,
+            114.796,
+            177.275,
+            76.253,
+            81.203,
+            77.373,
+            81.16,
+            71.738,
+            81.173,
+            83.922,
+            78.778,
+            68.055,
+            71.697,
+            73.977,
+            47.928,
+            58.94,
+            68.505,
+            65.333,
+            55.634,
+            73.646,
+            47.304
+          ],
+          "bm25": [
+            306.639,
+            259.123,
+            191.955,
+            197.175,
+            206.45,
+            324.833,
+            310.466,
+            256.278,
+            307.69,
+            221.477,
+            205.112,
+            321.372,
+            215.968,
+            229.202,
+            180.745,
+            199.633,
+            236.345,
+            221.134,
+            214.179,
+            187.619,
+            262.412,
+            198.645,
+            198.136,
+            212.609,
+            177.66,
+            172.629,
+            202.33,
+            168.734,
+            163.458,
+            189.549
+          ]
+        },
+        "summaries": {
+          "hybrid": {
+            "queries": 30,
+            "hits": 30,
+            "precision_at_k": 0.1625,
+            "recall_at_k": 1.0,
+            "hit_at_k": 1,
+            "hit_at_1": 0.8666666666666667,
+            "mrr_at_k": 0.9177777777777778,
+            "ndcg_at_k": 0.9372060099288876,
+            "retrieval_time_ms": 1111.4996133372188,
+            "result_count": 6.533333333333333,
+            "low_confidence_count": 0.6333333333333333,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 1126.9516999891493,
+            "p95_ms": 1781.799599993974
+          },
+          "faiss": {
+            "queries": 30,
+            "hits": 24,
+            "precision_at_k": 0.1,
+            "recall_at_k": 0.7527777777777778,
+            "hit_at_k": 0.8,
+            "hit_at_1": 0.3333333333333333,
+            "mrr_at_k": 0.4759126984126984,
+            "ndcg_at_k": 0.5398175567759377,
+            "retrieval_time_ms": 96.25060000301649,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 79.84315001522191,
+            "p95_ms": 178.49799996474758
+          },
+          "bm25": {
+            "queries": 30,
+            "hits": 21,
+            "precision_at_k": 0.09166666666666666,
+            "recall_at_k": 0.6583333333333333,
+            "hit_at_k": 0.7,
+            "hit_at_1": 0.4,
+            "mrr_at_k": 0.504484126984127,
+            "ndcg_at_k": 0.530497534656994,
+            "retrieval_time_ms": 224.65193000195237,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 209.52994999242947,
+            "p95_ms": 321.37190003413707
+          }
+        },
+        "vs_step6": {
+          "lists": 90,
+          "changed": {},
+          "score_changes": {
+            "rerank_score": 0,
+            "relevance_score": 0,
+            "faiss_score": 0,
+            "bm25_score": 0
+          },
+          "max_abs_delta": {
+            "rerank_score": 0.0,
+            "relevance_score": 0.0,
+            "faiss_score": 0.0,
+            "bm25_score": 0.0
+          },
+          "controls_match": true
+        }
+      }
+    ],
+    "audit_changes": [],
+    "spans": 56,
+    "confidence": {
+      "high": 22,
+      "medium": 8
+    },
+    "extras": [
+      {
+        "query": "What does Article 17 of the Constitution say about freedom of association?",
+        "pairs": 2,
+        "ids": [
+          "32bf9bfe938d0720e84550b8",
+          "44f3ac8d982bab43af0f4a90"
+        ],
+        "confidence": "high",
+        "weak": [
+          false,
+          null
+        ],
+        "expected": [
+          "constitution",
+          "Article 17"
+        ],
+        "passed": true
+      },
+      {
+        "query": "What is coercion under the Contract Act?",
+        "pairs": 12,
+        "ids": [
+          "5e72a2df3be300cb4e6aaeb7",
+          "60011b13a1927ea747a12dbb",
+          "dca783afba4d67e9310e7edd",
+          "a383d2afd79e92a38969ef14",
+          "ad67fd5f3dc0c9d4ba2833c7",
+          "920f067cd8ddbca943d1547b",
+          "1589af0959db802b8a0785c2",
+          "798e2e1375a75e307a0b26e4"
+        ],
+        "confidence": "high",
+        "weak": [
+          false,
+          null,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "expected": [
+          "pakistan_contract",
+          "Section 15"
+        ],
+        "passed": true
+      },
+      {
+        "query": "What does the Pakistan Penal Code say about extortion under Section 383?",
+        "pairs": 1,
+        "ids": [
+          "eb317073cc5b87d29dd4fc63",
+          "1d5dd15c4fabe989af2f5beb"
+        ],
+        "confidence": "high",
+        "weak": [
+          false,
+          null
+        ],
+        "expected": [
+          "pakistan_penal",
+          "Section 383"
+        ],
+        "passed": true
+      },
+      {
+        "query": "How does the Contract Act define undue influence?",
+        "pairs": 12,
+        "ids": [
+          "c27d577ebe714c81a769aa0c",
+          "8141ad97e90b7ebdbdae6205",
+          "51e3d1b0281425b5f15a400b",
+          "6747f84d74f50c496214a800",
+          "8cb92b4771ec65b458ca5748",
+          "95f90641e17da64190f0b1e5",
+          "a9a36862772cccd8738be945",
+          "5a6627b5b3cf29e3171e4f80"
+        ],
+        "confidence": "high",
+        "weak": [
+          false,
+          null,
+          null,
+          null,
+          false,
+          false,
+          false,
+          true
+        ],
+        "expected": [
+          "pakistan_contract",
+          "Section 16"
+        ],
+        "passed": true
+      },
+      {
+        "query": "Which lens should I buy for wildlife photography?",
+        "pairs": 12,
+        "ids": [],
+        "confidence": "low",
+        "weak": [],
+        "expected": [
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "query": "How do I bake sourdough bread at home?",
+        "pairs": 12,
+        "ids": [],
+        "confidence": "low",
+        "weak": [],
+        "expected": [
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "query": "What are the visa requirements for visiting Antarctica?",
+        "pairs": 12,
+        "ids": [],
+        "confidence": "low",
+        "weak": [],
+        "expected": [
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "query": "How do I renew a fishing permit in Norway?",
+        "pairs": 12,
+        "ids": [],
+        "confidence": "low",
+        "weak": [],
+        "expected": [
+          null,
+          null
+        ],
+        "passed": true
+      }
+    ],
+    "profiles": {
+      "public": {
+        "scenario": "public",
+        "platform": "win32",
+        "python": "3.13.7",
+        "units": "MiB",
+        "samples": [
+          {
+            "stage": "python",
+            "rss": 17.39,
+            "peak": 17.39
+          },
+          {
+            "stage": "api-import",
+            "rss": 85.07,
+            "peak": 85.08
+          },
+          {
+            "stage": "startup",
+            "rss": 393.73,
+            "peak": 393.78,
+            "ms": 110431.25
+          },
+          {
+            "stage": "cold",
+            "rss": 577.65,
+            "peak": 588.73,
+            "ms": 2822.78
+          },
+          {
+            "stage": "warm-1",
+            "rss": 597.07,
+            "peak": 597.08,
+            "ms": 1021.31
+          },
+          {
+            "stage": "warm-2",
+            "rss": 596.9,
+            "peak": 598.94,
+            "ms": 868.57
+          },
+          {
+            "stage": "warm-3",
+            "rss": 599.57,
+            "peak": 601.79,
+            "ms": 1264.45
+          },
+          {
+            "stage": "warm-4",
+            "rss": 602.05,
+            "peak": 602.06,
+            "ms": 955.24
+          },
+          {
+            "stage": "warm-5",
+            "rss": 600.52,
+            "peak": 602.61,
+            "ms": 973.85
+          },
+          {
+            "stage": "warm-6",
+            "rss": 600.77,
+            "peak": 602.61,
+            "ms": 866.05
+          },
+          {
+            "stage": "warm-7",
+            "rss": 600.53,
+            "peak": 602.61,
+            "ms": 910.27
+          },
+          {
+            "stage": "warm-8",
+            "rss": 604.04,
+            "peak": 604.04,
+            "ms": 1016.57
+          },
+          {
+            "stage": "warm-9",
+            "rss": 602.53,
+            "peak": 605.61,
+            "ms": 880.07
+          },
+          {
+            "stage": "warm-10",
+            "rss": 602.22,
+            "peak": 605.61,
+            "ms": 894.42
+          },
+          {
+            "stage": "idle",
+            "rss": 602.22,
+            "peak": 605.61
+          },
+          {
+            "stage": "pair-0",
+            "rss": 655.74,
+            "peak": 655.74,
+            "ms": 1721.15,
+            "requests_ms": [
+              1658.91,
+              1719.18
+            ]
+          },
+          {
+            "stage": "pair-1",
+            "rss": 661.99,
+            "peak": 661.99,
+            "ms": 1803.04,
+            "requests_ms": [
+              1740.5,
+              1802.48
+            ]
+          },
+          {
+            "stage": "pair-2",
+            "rss": 650.42,
+            "peak": 663.3,
+            "ms": 1753.28,
+            "requests_ms": [
+              1682.11,
+              1752.72
+            ]
+          }
+        ]
+      },
+      "private": {
+        "scenario": "private",
+        "platform": "win32",
+        "python": "3.13.7",
+        "units": "MiB",
+        "samples": [
+          {
+            "stage": "python",
+            "rss": 17.29,
+            "peak": 17.29
+          },
+          {
+            "stage": "api-import",
+            "rss": 85.07,
+            "peak": 85.07
+          },
+          {
+            "stage": "startup",
+            "rss": 393.76,
+            "peak": 393.78,
+            "ms": 13418.59
+          },
+          {
+            "stage": "accounts",
+            "rss": 393.91,
+            "peak": 393.92
+          },
+          {
+            "stage": "ingest",
+            "rss": 599.02,
+            "peak": 637.75,
+            "ms": 4004.83,
+            "shared_model": false
+          },
+          {
+            "stage": "private-search",
+            "rss": 686.61,
+            "peak": 686.62
+          },
+          {
+            "stage": "replacement-1",
+            "rss": 688.36,
+            "peak": 688.46,
+            "ms": 301.38,
+            "chunks": 8
+          },
+          {
+            "stage": "replacement-2",
+            "rss": 688.86,
+            "peak": 688.86,
+            "ms": 466.8,
+            "chunks": 16
+          },
+          {
+            "stage": "replacement-3",
+            "rss": 689.02,
+            "peak": 689.16,
+            "ms": 396.4,
+            "chunks": 8
+          },
+          {
+            "stage": "replacement-4",
+            "rss": 690.73,
+            "peak": 690.78,
+            "ms": 780.01,
+            "chunks": 16
+          },
+          {
+            "stage": "replacement-5",
+            "rss": 691.12,
+            "peak": 691.22,
+            "ms": 538.95,
+            "chunks": 16
+          },
+          {
+            "stage": "combined",
+            "rss": 795.48,
+            "peak": 797.38
+          },
+          {
+            "stage": "final-idle",
+            "rss": 795.48,
+            "peak": 797.38
+          }
+        ]
+      },
+      "mixed": {
+        "scenario": "mixed",
+        "platform": "win32",
+        "python": "3.13.7",
+        "units": "MiB",
+        "samples": [
+          {
+            "stage": "python",
+            "rss": 17.43,
+            "peak": 17.43
+          },
+          {
+            "stage": "api-import",
+            "rss": 84.88,
+            "peak": 84.88
+          },
+          {
+            "stage": "startup",
+            "rss": 393.14,
+            "peak": 393.19,
+            "ms": 10690.45
+          },
+          {
+            "stage": "cold",
+            "rss": 639.71,
+            "peak": 639.71,
+            "ms": 1091.87
+          },
+          {
+            "stage": "warm-1",
+            "rss": 644.44,
+            "peak": 644.45,
+            "ms": 625.24
+          },
+          {
+            "stage": "warm-2",
+            "rss": 646.04,
+            "peak": 646.2,
+            "ms": 650.6
+          },
+          {
+            "stage": "warm-3",
+            "rss": 650.64,
+            "peak": 650.65,
+            "ms": 680.96
+          },
+          {
+            "stage": "warm-4",
+            "rss": 652.09,
+            "peak": 652.1,
+            "ms": 712.99
+          },
+          {
+            "stage": "warm-5",
+            "rss": 652.59,
+            "peak": 652.6,
+            "ms": 618.41
+          },
+          {
+            "stage": "warm-6",
+            "rss": 652.55,
+            "peak": 652.73,
+            "ms": 654.8
+          },
+          {
+            "stage": "warm-7",
+            "rss": 652.35,
+            "peak": 652.73,
+            "ms": 663.13
+          },
+          {
+            "stage": "warm-8",
+            "rss": 652.46,
+            "peak": 652.73,
+            "ms": 665.29
+          },
+          {
+            "stage": "warm-9",
+            "rss": 652.58,
+            "peak": 652.73,
+            "ms": 627.65
+          },
+          {
+            "stage": "warm-10",
+            "rss": 653.11,
+            "peak": 653.12,
+            "ms": 653.42
+          },
+          {
+            "stage": "idle",
+            "rss": 653.11,
+            "peak": 653.12
+          },
+          {
+            "stage": "accounts",
+            "rss": 653.19,
+            "peak": 653.2
+          },
+          {
+            "stage": "ingest",
+            "rss": 790.07,
+            "peak": 836.92,
+            "ms": 4187.82,
+            "shared_model": false
+          },
+          {
+            "stage": "private-search",
+            "rss": 803.77,
+            "peak": 836.92
+          },
+          {
+            "stage": "replacement-1",
+            "rss": 803.88,
+            "peak": 836.92,
+            "ms": 273.55,
+            "chunks": 8
+          },
+          {
+            "stage": "replacement-2",
+            "rss": 804.89,
+            "peak": 836.92,
+            "ms": 494.8,
+            "chunks": 16
+          },
+          {
+            "stage": "replacement-3",
+            "rss": 805.16,
+            "peak": 836.92,
+            "ms": 535.24,
+            "chunks": 8
+          },
+          {
+            "stage": "replacement-4",
+            "rss": 697.89,
+            "peak": 836.92,
+            "ms": 1140.61,
+            "chunks": 16
+          },
+          {
+            "stage": "replacement-5",
+            "rss": 700.75,
+            "peak": 836.92,
+            "ms": 1366.02,
+            "chunks": 16
+          },
+          {
+            "stage": "combined",
+            "rss": 713.14,
+            "peak": 836.92
+          },
+          {
+            "stage": "final-idle",
+            "rss": 713.14,
+            "peak": 836.92
+          }
+        ]
+      }
+    }
+  },
+  "final": {
+    "config": {
+      "top_k": 8,
+      "role": "public",
+      "firm_id": null,
+      "corpora": "public",
+      "expand": false,
+      "generation": false,
+      "public_chunks": 13044,
+      "retriever": "core/retriever.py",
+      "retriever_sha256": "4ba3eee4380b7fb698a8ba04f0079059078694fd65f9f3bde3c3c347f919c2d6",
+      "evaluator_sha256": "4e8fb1103d7cb03f4e0a8de3df99a9db85cbc3da9ad1ba7544d0b9481982292a",
+      "index_sha256": {
+        "pakistan_law_public.faiss": "4569609540e46731e56299438a6e8ea769517b3da488d4b2f25dfe23b7822ef3",
+        "pakistan_law_public_bm25.pkl": "4f45083136ce94d189af1a835efa3364b5c05b1533cc84d5e54501e3dbbf95f3",
+        "pakistan_law_public_chunks.pkl": "46c16579c9811629ba5f38753b5e1f06dade68908385d2b28fcbb24d20b2aa74"
+      },
+      "python": "3.13.7",
+      "torch_threads": 2,
+      "device": "cpu",
+      "versions": {
+        "torch": "2.6.0",
+        "numpy": "2.3.5",
+        "faiss-cpu": "1.13.1",
+        "rank-bm25": "0.2.2",
+        "transformers": "4.57.6",
+        "sentence-transformers": "3.0.1"
+      },
+      "warmup_ms": 15752.250400022604,
+      "finished_utc": "2026-12-29T17:28:33.268028+00:00"
+    },
+    "pooled": {
+      "hybrid": {
+        "queries": 90,
+        "hits": 90,
+        "precision_at_k": 0.1625,
+        "recall_at_k": 1.0,
+        "hit_at_k": 1,
+        "hit_at_1": 0.8666666666666667,
+        "mrr_at_k": 0.9177777777777778,
+        "ndcg_at_k": 0.9372060099288876,
+        "retrieval_time_ms": 811.1240833318637,
+        "result_count": 6.533333333333333,
+        "low_confidence_count": 0.6333333333333333,
+        "generation_time_ms": null,
+        "answer_term_coverage": null,
+        "source_coverage": null,
+        "median_ms": 845.4819999751635,
+        "p95_ms": 1430.4069000063464
+      },
+      "faiss": {
+        "queries": 90,
+        "hits": 72,
+        "precision_at_k": 0.1,
+        "recall_at_k": 0.7527777777777778,
+        "hit_at_k": 0.8,
+        "hit_at_1": 0.3333333333333333,
+        "mrr_at_k": 0.4759126984126984,
+        "ndcg_at_k": 0.5398175567759377,
+        "retrieval_time_ms": 83.47179999626759,
+        "result_count": 8,
+        "low_confidence_count": 0,
+        "generation_time_ms": null,
+        "answer_term_coverage": null,
+        "source_coverage": null,
+        "median_ms": 77.05074999830686,
+        "p95_ms": 127.56610003998503
+      },
+      "bm25": {
+        "queries": 90,
+        "hits": 63,
+        "precision_at_k": 0.09166666666666666,
+        "recall_at_k": 0.6583333333333333,
+        "hit_at_k": 0.7,
+        "hit_at_1": 0.4,
+        "mrr_at_k": 0.504484126984127,
+        "ndcg_at_k": 0.530497534656994,
+        "retrieval_time_ms": 6.83624555887137,
+        "result_count": 8,
+        "low_confidence_count": 0,
+        "generation_time_ms": null,
+        "answer_term_coverage": null,
+        "source_coverage": null,
+        "median_ms": 6.733599992003292,
+        "p95_ms": 10.244000004604459
+      }
+    },
+    "runs": [
+      {
+        "finished_utc": "2026-12-29T17:28:33.268028+00:00",
+        "warmup_ms": 15752.250400022604,
+        "timings_ms": {
+          "hybrid": [
+            840.923,
+            951.632,
+            1542.618,
+            1480.785,
+            1168.873,
+            223.72,
+            976.868,
+            980.986,
+            778.739,
+            1172.317,
+            149.584,
+            939.696,
+            713.948,
+            780.045,
+            1253.882,
+            1085.172,
+            263.047,
+            1045.816,
+            239.695,
+            765.171,
+            970.317,
+            778.453,
+            757.883,
+            170.194,
+            877.626,
+            1041.882,
+            1105.894,
+            1243.694,
+            1041.81,
+            730.9
+          ],
+          "faiss": [
+            85.472,
+            95.008,
+            127.566,
+            97.694,
+            105.102,
+            78.854,
+            93.984,
+            93.327,
+            80.19,
+            129.443,
+            85.083,
+            91.355,
+            221.312,
+            120.569,
+            90.047,
+            99.813,
+            94.527,
+            100.779,
+            75.818,
+            70.692,
+            80.601,
+            76.64,
+            80.573,
+            74.986,
+            73.013,
+            106.807,
+            106.69,
+            90.694,
+            108.61,
+            72.24
+          ],
+          "bm25": [
+            8.412,
+            5.736,
+            7.251,
+            6.263,
+            5.585,
+            7.663,
+            9.379,
+            8.709,
+            7.585,
+            5.162,
+            5.469,
+            5.625,
+            11.329,
+            7.025,
+            9.314,
+            8.788,
+            7.7,
+            6.794,
+            5.599,
+            6.641,
+            5.474,
+            6.866,
+            5.321,
+            11.805,
+            9.581,
+            9.141,
+            7.982,
+            7.174,
+            6.715,
+            6.492
+          ]
+        },
+        "summaries": {
+          "hybrid": {
+            "queries": 30,
+            "hits": 30,
+            "precision_at_k": 0.1625,
+            "recall_at_k": 1.0,
+            "hit_at_k": 1,
+            "hit_at_1": 0.8666666666666667,
+            "mrr_at_k": 0.9177777777777778,
+            "ndcg_at_k": 0.9372060099288876,
+            "retrieval_time_ms": 869.072439998854,
+            "result_count": 6.533333333333333,
+            "low_confidence_count": 0.6333333333333333,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 945.6639499985613,
+            "p95_ms": 1480.784900020808
+          },
+          "faiss": {
+            "queries": 30,
+            "hits": 24,
+            "precision_at_k": 0.1,
+            "recall_at_k": 0.7527777777777778,
+            "hit_at_k": 0.8,
+            "hit_at_1": 0.3333333333333333,
+            "mrr_at_k": 0.4759126984126984,
+            "ndcg_at_k": 0.5398175567759377,
+            "retrieval_time_ms": 96.91626332545032,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 92.3412500123959,
+            "p95_ms": 129.4427000102587
+          },
+          "bm25": {
+            "queries": 30,
+            "hits": 21,
+            "precision_at_k": 0.09166666666666666,
+            "recall_at_k": 0.6583333333333333,
+            "hit_at_k": 0.7,
+            "hit_at_1": 0.4,
+            "mrr_at_k": 0.504484126984127,
+            "ndcg_at_k": 0.530497534656994,
+            "retrieval_time_ms": 7.419373333686963,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 7.099649985320866,
+            "p95_ms": 11.328900000080466
+          }
+        },
+        "vs_step6": {
+          "lists": 90,
+          "changed": {},
+          "score_changes": {
+            "rerank_score": 28,
+            "relevance_score": 28,
+            "faiss_score": 0,
+            "bm25_score": 0
+          },
+          "max_abs_delta": {
+            "rerank_score": 2.6226043701171875e-06,
+            "relevance_score": 1.5323517044141255e-07,
+            "faiss_score": 0.0,
+            "bm25_score": 0.0
+          },
+          "controls_match": true
+        }
+      },
+      {
+        "finished_utc": "2026-12-29T17:29:16.860484+00:00",
+        "warmup_ms": 14440.486499981489,
+        "timings_ms": {
+          "hybrid": [
+            753.068,
+            1267.53,
+            913.877,
+            847.179,
+            863.974,
+            176.961,
+            863.106,
+            1126.315,
+            1126.811,
+            1011.422,
+            117.988,
+            913.188,
+            516.31,
+            416.779,
+            819.13,
+            1012.873,
+            216.201,
+            894.337,
+            211.314,
+            772.528,
+            894.521,
+            765.255,
+            780.419,
+            175.568,
+            843.785,
+            865.351,
+            754.504,
+            704.069,
+            1100.064,
+            903.05
+          ],
+          "faiss": [
+            82.129,
+            111.85,
+            64.48,
+            66.582,
+            60.324,
+            66.524,
+            84.185,
+            91.892,
+            82.449,
+            82.39,
+            62.713,
+            80.803,
+            77.461,
+            74.18,
+            67.727,
+            65.523,
+            75.833,
+            65.764,
+            68.528,
+            63.07,
+            63.886,
+            72.623,
+            58.122,
+            66.403,
+            62.337,
+            64.434,
+            67.636,
+            46.321,
+            83.905,
+            94.643
+          ],
+          "bm25": [
+            6.595,
+            5.307,
+            8.118,
+            3.445,
+            4.315,
+            6.787,
+            7.769,
+            7.703,
+            7.635,
+            5.503,
+            6.111,
+            4.243,
+            6.905,
+            5.501,
+            3.137,
+            7.614,
+            3.43,
+            4.417,
+            6.327,
+            6.272,
+            7.587,
+            8.023,
+            4.313,
+            10.553,
+            8.492,
+            5.874,
+            7.347,
+            3.339,
+            5.304,
+            7.316
+          ]
+        },
+        "summaries": {
+          "hybrid": {
+            "queries": 30,
+            "hits": 30,
+            "precision_at_k": 0.1625,
+            "recall_at_k": 1.0,
+            "hit_at_k": 1,
+            "hit_at_1": 0.8666666666666667,
+            "mrr_at_k": 0.9177777777777778,
+            "ndcg_at_k": 0.9372060099288876,
+            "retrieval_time_ms": 754.2491099991215,
+            "result_count": 6.533333333333333,
+            "low_confidence_count": 0.6333333333333333,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 845.4819999751635,
+            "p95_ms": 1126.810599991586
+          },
+          "faiss": {
+            "queries": 30,
+            "hits": 24,
+            "precision_at_k": 0.1,
+            "recall_at_k": 0.7527777777777778,
+            "hit_at_k": 0.8,
+            "hit_at_1": 0.3333333333333333,
+            "mrr_at_k": 0.4759126984126984,
+            "ndcg_at_k": 0.5398175567759377,
+            "retrieval_time_ms": 72.49057999773261,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 67.68139998894185,
+            "p95_ms": 94.6434999932535
+          },
+          "bm25": {
+            "queries": 30,
+            "hits": 21,
+            "precision_at_k": 0.09166666666666666,
+            "recall_at_k": 0.6583333333333333,
+            "hit_at_k": 0.7,
+            "hit_at_1": 0.4,
+            "mrr_at_k": 0.504484126984127,
+            "ndcg_at_k": 0.530497534656994,
+            "retrieval_time_ms": 6.175980008750533,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 6.299200002104044,
+            "p95_ms": 8.492199995089322
+          }
+        },
+        "vs_step6": {
+          "lists": 90,
+          "changed": {},
+          "score_changes": {
+            "rerank_score": 28,
+            "relevance_score": 28,
+            "faiss_score": 0,
+            "bm25_score": 0
+          },
+          "max_abs_delta": {
+            "rerank_score": 2.6226043701171875e-06,
+            "relevance_score": 1.5323517044141255e-07,
+            "faiss_score": 0.0,
+            "bm25_score": 0.0
+          },
+          "controls_match": true
+        }
+      },
+      {
+        "finished_utc": "2026-12-29T17:29:59.777625+00:00",
+        "warmup_ms": 12375.930299982429,
+        "timings_ms": {
+          "hybrid": [
+            1017.414,
+            1747.714,
+            1558.49,
+            1182.204,
+            1022.761,
+            200.922,
+            1430.407,
+            927.35,
+            1029.062,
+            1243.633,
+            159.755,
+            1318.692,
+            868.702,
+            487.346,
+            730.307,
+            994.517,
+            180.558,
+            704.355,
+            170.113,
+            651.189,
+            650.779,
+            596.176,
+            562.01,
+            116.561,
+            796.756,
+            674.697,
+            829.88,
+            811.979,
+            1027.931,
+            609.257
+          ],
+          "faiss": [
+            81.174,
+            147.68,
+            122.758,
+            93.204,
+            109.897,
+            88.377,
+            94.875,
+            106.275,
+            344.561,
+            86.549,
+            114.644,
+            65.466,
+            54.508,
+            63.599,
+            49.725,
+            52.49,
+            49.179,
+            57.156,
+            53.522,
+            59.348,
+            50.129,
+            52.266,
+            50.408,
+            52.195,
+            59.167,
+            56.3,
+            58.35,
+            49.766,
+            50.128,
+            56.56
+          ],
+          "bm25": [
+            6.348,
+            8.527,
+            7.536,
+            6.635,
+            7.632,
+            7.609,
+            6.819,
+            6.944,
+            6.353,
+            6.642,
+            8.035,
+            8.7,
+            8.028,
+            10.244,
+            4.273,
+            3.918,
+            5.68,
+            5.386,
+            4.961,
+            6.033,
+            6.175,
+            3.628,
+            6.398,
+            7.667,
+            6.753,
+            6.425,
+            8.195,
+            5.666,
+            2.976,
+            17.215
+          ]
+        },
+        "summaries": {
+          "hybrid": {
+            "queries": 30,
+            "hits": 30,
+            "precision_at_k": 0.1625,
+            "recall_at_k": 1.0,
+            "hit_at_k": 1,
+            "hit_at_1": 0.8666666666666667,
+            "mrr_at_k": 0.9177777777777778,
+            "ndcg_at_k": 0.9372060099288876,
+            "retrieval_time_ms": 810.0506999976157,
+            "result_count": 6.533333333333333,
+            "low_confidence_count": 0.6333333333333333,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 804.367650009226,
+            "p95_ms": 1558.489999966696
+          },
+          "faiss": {
+            "queries": 30,
+            "hits": 24,
+            "precision_at_k": 0.1,
+            "recall_at_k": 0.7527777777777778,
+            "hit_at_k": 0.8,
+            "hit_at_1": 0.3333333333333333,
+            "mrr_at_k": 0.4759126984126984,
+            "ndcg_at_k": 0.5398175567759377,
+            "retrieval_time_ms": 81.00855666561984,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 58.75845000264235,
+            "p95_ms": 147.67989999381825
+          },
+          "bm25": {
+            "queries": 30,
+            "hits": 21,
+            "precision_at_k": 0.09166666666666666,
+            "recall_at_k": 0.6583333333333333,
+            "hit_at_k": 0.7,
+            "hit_at_1": 0.4,
+            "mrr_at_k": 0.504484126984127,
+            "ndcg_at_k": 0.530497534656994,
+            "retrieval_time_ms": 6.913383334176615,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 6.63824999355711,
+            "p95_ms": 10.244000004604459
+          }
+        },
+        "vs_step6": {
+          "lists": 90,
+          "changed": {},
+          "score_changes": {
+            "rerank_score": 28,
+            "relevance_score": 28,
+            "faiss_score": 0,
+            "bm25_score": 0
+          },
+          "max_abs_delta": {
+            "rerank_score": 2.6226043701171875e-06,
+            "relevance_score": 1.5323517044141255e-07,
+            "faiss_score": 0.0,
+            "bm25_score": 0.0
+          },
+          "controls_match": true
+        }
+      }
+    ],
+    "audit_changes": [],
+    "spans": 56,
+    "confidence": {
+      "high": 22,
+      "medium": 8
+    },
+    "extras": [
+      {
+        "query": "What does Article 17 of the Constitution say about freedom of association?",
+        "pairs": 2,
+        "ids": [
+          "32bf9bfe938d0720e84550b8",
+          "44f3ac8d982bab43af0f4a90"
+        ],
+        "confidence": "high",
+        "weak": [
+          false,
+          null
+        ],
+        "expected": [
+          "constitution",
+          "Article 17"
+        ],
+        "passed": true
+      },
+      {
+        "query": "What is coercion under the Contract Act?",
+        "pairs": 12,
+        "ids": [
+          "5e72a2df3be300cb4e6aaeb7",
+          "60011b13a1927ea747a12dbb",
+          "dca783afba4d67e9310e7edd",
+          "a383d2afd79e92a38969ef14",
+          "ad67fd5f3dc0c9d4ba2833c7",
+          "920f067cd8ddbca943d1547b",
+          "1589af0959db802b8a0785c2",
+          "798e2e1375a75e307a0b26e4"
+        ],
+        "confidence": "high",
+        "weak": [
+          false,
+          null,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "expected": [
+          "pakistan_contract",
+          "Section 15"
+        ],
+        "passed": true
+      },
+      {
+        "query": "What does the Pakistan Penal Code say about extortion under Section 383?",
+        "pairs": 1,
+        "ids": [
+          "eb317073cc5b87d29dd4fc63",
+          "1d5dd15c4fabe989af2f5beb"
+        ],
+        "confidence": "high",
+        "weak": [
+          false,
+          null
+        ],
+        "expected": [
+          "pakistan_penal",
+          "Section 383"
+        ],
+        "passed": true
+      },
+      {
+        "query": "How does the Contract Act define undue influence?",
+        "pairs": 12,
+        "ids": [
+          "c27d577ebe714c81a769aa0c",
+          "8141ad97e90b7ebdbdae6205",
+          "51e3d1b0281425b5f15a400b",
+          "6747f84d74f50c496214a800",
+          "8cb92b4771ec65b458ca5748",
+          "95f90641e17da64190f0b1e5",
+          "a9a36862772cccd8738be945",
+          "5a6627b5b3cf29e3171e4f80"
+        ],
+        "confidence": "high",
+        "weak": [
+          false,
+          null,
+          null,
+          null,
+          false,
+          false,
+          false,
+          true
+        ],
+        "expected": [
+          "pakistan_contract",
+          "Section 16"
+        ],
+        "passed": true
+      },
+      {
+        "query": "Which lens should I buy for wildlife photography?",
+        "pairs": 12,
+        "ids": [],
+        "confidence": "low",
+        "weak": [],
+        "expected": [
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "query": "How do I bake sourdough bread at home?",
+        "pairs": 12,
+        "ids": [],
+        "confidence": "low",
+        "weak": [],
+        "expected": [
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "query": "What are the visa requirements for visiting Antarctica?",
+        "pairs": 12,
+        "ids": [],
+        "confidence": "low",
+        "weak": [],
+        "expected": [
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "query": "How do I renew a fishing permit in Norway?",
+        "pairs": 12,
+        "ids": [],
+        "confidence": "low",
+        "weak": [],
+        "expected": [
+          null,
+          null
+        ],
+        "passed": true
+      }
+    ],
+    "profiles": {
+      "public": {
+        "scenario": "public",
+        "runtime": "torch",
+        "platform": "win32",
+        "python": "3.13.7",
+        "units": "MiB",
+        "samples": [
+          {
+            "stage": "python",
+            "rss": 17.73,
+            "peak": 17.73
+          },
+          {
+            "stage": "api-import",
+            "rss": 84.82,
+            "peak": 84.82
+          },
+          {
+            "stage": "startup",
+            "rss": 392.0,
+            "peak": 392.05,
+            "ms": 16619.69
+          },
+          {
+            "stage": "cold",
+            "rss": 562.81,
+            "peak": 562.83,
+            "ms": 1217.91
+          },
+          {
+            "stage": "warm-1",
+            "rss": 569.95,
+            "peak": 570.06,
+            "ms": 650.08
+          },
+          {
+            "stage": "warm-2",
+            "rss": 571.61,
+            "peak": 572.1,
+            "ms": 623.01
+          },
+          {
+            "stage": "warm-3",
+            "rss": 575.2,
+            "peak": 575.2,
+            "ms": 837.37
+          },
+          {
+            "stage": "warm-4",
+            "rss": 566.38,
+            "peak": 576.22,
+            "ms": 1304.08
+          },
+          {
+            "stage": "warm-5",
+            "rss": 565.66,
+            "peak": 576.22,
+            "ms": 970.32
+          },
+          {
+            "stage": "warm-6",
+            "rss": 575.36,
+            "peak": 576.22,
+            "ms": 655.82
+          },
+          {
+            "stage": "warm-7",
+            "rss": 575.64,
+            "peak": 576.22,
+            "ms": 612.48
+          },
+          {
+            "stage": "warm-8",
+            "rss": 577.44,
+            "peak": 577.45,
+            "ms": 646.13
+          },
+          {
+            "stage": "warm-9",
+            "rss": 577.05,
+            "peak": 577.63,
+            "ms": 711.28
+          },
+          {
+            "stage": "warm-10",
+            "rss": 577.05,
+            "peak": 577.68,
+            "ms": 561.7
+          },
+          {
+            "stage": "idle",
+            "rss": 577.05,
+            "peak": 577.68
+          },
+          {
+            "stage": "pair-0",
+            "rss": 587.71,
+            "peak": 588.24,
+            "ms": 1415.28,
+            "requests_ms": [
+              1411.26,
+              850.19
+            ]
+          },
+          {
+            "stage": "pair-1",
+            "rss": 587.71,
+            "peak": 588.95,
+            "ms": 1237.5,
+            "requests_ms": [
+              1236.8,
+              727.36
+            ]
+          },
+          {
+            "stage": "pair-2",
+            "rss": 592.67,
+            "peak": 592.78,
+            "ms": 1203.41,
+            "requests_ms": [
+              611.4,
+              1203.04
+            ]
+          }
+        ]
+      },
+      "private": {
+        "scenario": "private",
+        "runtime": "torch",
+        "platform": "win32",
+        "python": "3.13.7",
+        "units": "MiB",
+        "samples": [
+          {
+            "stage": "python",
+            "rss": 17.49,
+            "peak": 17.49
+          },
+          {
+            "stage": "api-import",
+            "rss": 84.76,
+            "peak": 84.77
+          },
+          {
+            "stage": "startup",
+            "rss": 392.11,
+            "peak": 392.15,
+            "ms": 11539.43
+          },
+          {
+            "stage": "accounts",
+            "rss": 392.26,
+            "peak": 392.26
+          },
+          {
+            "stage": "ingest",
+            "rss": 475.26,
+            "peak": 475.4,
+            "ms": 3303.51,
+            "shared_model": true
+          },
+          {
+            "stage": "private-search",
+            "rss": 518.47,
+            "peak": 518.47
+          },
+          {
+            "stage": "replacement-1",
+            "rss": 518.75,
+            "peak": 518.83,
+            "ms": 298.42,
+            "chunks": 8
+          },
+          {
+            "stage": "replacement-2",
+            "rss": 518.89,
+            "peak": 518.89,
+            "ms": 361.58,
+            "chunks": 16
+          },
+          {
+            "stage": "replacement-3",
+            "rss": 518.24,
+            "peak": 519.1,
+            "ms": 353.51,
+            "chunks": 8
+          },
+          {
+            "stage": "replacement-4",
+            "rss": 499.89,
+            "peak": 519.31,
+            "ms": 610.78,
+            "chunks": 16
+          },
+          {
+            "stage": "replacement-5",
+            "rss": 497.82,
+            "peak": 519.31,
+            "ms": 640.63,
+            "chunks": 16
+          },
+          {
+            "stage": "combined",
+            "rss": 570.93,
+            "peak": 588.5
+          },
+          {
+            "stage": "final-idle",
+            "rss": 570.93,
+            "peak": 588.5
+          }
+        ]
+      },
+      "mixed": {
+        "scenario": "mixed",
+        "runtime": "torch",
+        "platform": "win32",
+        "python": "3.13.7",
+        "units": "MiB",
+        "samples": [
+          {
+            "stage": "python",
+            "rss": 17.56,
+            "peak": 17.57
+          },
+          {
+            "stage": "api-import",
+            "rss": 85.23,
+            "peak": 85.23
+          },
+          {
+            "stage": "startup",
+            "rss": 392.06,
+            "peak": 392.11,
+            "ms": 11655.53
+          },
+          {
+            "stage": "cold",
+            "rss": 562.9,
+            "peak": 562.91,
+            "ms": 1384.85
+          },
+          {
+            "stage": "warm-1",
+            "rss": 569.72,
+            "peak": 569.84,
+            "ms": 627.8
+          },
+          {
+            "stage": "warm-2",
+            "rss": 570.86,
+            "peak": 571.39,
+            "ms": 596.84
+          },
+          {
+            "stage": "warm-3",
+            "rss": 574.02,
+            "peak": 574.02,
+            "ms": 622.29
+          },
+          {
+            "stage": "warm-4",
+            "rss": 574.64,
+            "peak": 574.75,
+            "ms": 616.59
+          },
+          {
+            "stage": "warm-5",
+            "rss": 575.13,
+            "peak": 575.71,
+            "ms": 590.19
+          },
+          {
+            "stage": "warm-6",
+            "rss": 575.17,
+            "peak": 575.82,
+            "ms": 686.91
+          },
+          {
+            "stage": "warm-7",
+            "rss": 575.35,
+            "peak": 575.97,
+            "ms": 660.55
+          },
+          {
+            "stage": "warm-8",
+            "rss": 575.95,
+            "peak": 576.07,
+            "ms": 644.02
+          },
+          {
+            "stage": "warm-9",
+            "rss": 575.58,
+            "peak": 576.17,
+            "ms": 826.83
+          },
+          {
+            "stage": "warm-10",
+            "rss": 570.08,
+            "peak": 576.22,
+            "ms": 1189.79
+          },
+          {
+            "stage": "idle",
+            "rss": 570.08,
+            "peak": 576.22
+          },
+          {
+            "stage": "accounts",
+            "rss": 570.16,
+            "peak": 576.22
+          },
+          {
+            "stage": "ingest",
+            "rss": 574.69,
+            "peak": 580.02,
+            "ms": 3835.78,
+            "shared_model": true
+          },
+          {
+            "stage": "private-search",
+            "rss": 574.18,
+            "peak": 580.02
+          },
+          {
+            "stage": "replacement-1",
+            "rss": 577.87,
+            "peak": 580.02,
+            "ms": 314.63,
+            "chunks": 8
+          },
+          {
+            "stage": "replacement-2",
+            "rss": 579.12,
+            "peak": 580.02,
+            "ms": 323.9,
+            "chunks": 16
+          },
+          {
+            "stage": "replacement-3",
+            "rss": 578.57,
+            "peak": 580.02,
+            "ms": 311.65,
+            "chunks": 8
+          },
+          {
+            "stage": "replacement-4",
+            "rss": 564.35,
+            "peak": 580.02,
+            "ms": 390.69,
+            "chunks": 16
+          },
+          {
+            "stage": "replacement-5",
+            "rss": 562.12,
+            "peak": 580.02,
+            "ms": 401.84,
+            "chunks": 16
+          },
+          {
+            "stage": "combined",
+            "rss": 576.29,
+            "peak": 583.66
+          },
+          {
+            "stage": "final-idle",
+            "rss": 576.29,
+            "peak": 583.66
+          }
+        ]
+      }
+    }
+  },
+  "ort": {
+    "config": {
+      "top_k": 8,
+      "role": "public",
+      "firm_id": null,
+      "corpora": "public",
+      "expand": false,
+      "generation": false,
+      "public_chunks": 13044,
+      "retriever": "core/retriever.py",
+      "retriever_sha256": "4ba3eee4380b7fb698a8ba04f0079059078694fd65f9f3bde3c3c347f919c2d6",
+      "evaluator_sha256": "4e8fb1103d7cb03f4e0a8de3df99a9db85cbc3da9ad1ba7544d0b9481982292a",
+      "index_sha256": {
+        "pakistan_law_public.faiss": "4569609540e46731e56299438a6e8ea769517b3da488d4b2f25dfe23b7822ef3",
+        "pakistan_law_public_bm25.pkl": "4f45083136ce94d189af1a835efa3364b5c05b1533cc84d5e54501e3dbbf95f3",
+        "pakistan_law_public_chunks.pkl": "46c16579c9811629ba5f38753b5e1f06dade68908385d2b28fcbb24d20b2aa74"
+      },
+      "python": "3.13.7",
+      "torch_threads": 2,
+      "device": "cpu",
+      "versions": {
+        "torch": "2.6.0",
+        "numpy": "2.3.5",
+        "faiss-cpu": "1.13.1",
+        "rank-bm25": "0.2.2",
+        "transformers": "4.57.6",
+        "sentence-transformers": "3.0.1"
+      },
+      "warmup_ms": 3449.5178000070155,
+      "finished_utc": "2026-12-29T17:26:07.846726+00:00",
+      "runtime": "onnxruntime",
+      "precision": "FP32",
+      "intra_op_threads": 2,
+      "onnxruntime": "1.22.1"
+    },
+    "pooled": {
+      "hybrid": {
+        "queries": 90,
+        "hits": 90,
+        "precision_at_k": 0.1625,
+        "recall_at_k": 1.0,
+        "hit_at_k": 1,
+        "hit_at_1": 0.8666666666666667,
+        "mrr_at_k": 0.9177777777777778,
+        "ndcg_at_k": 0.9372060099288876,
+        "retrieval_time_ms": 651.9531877795494,
+        "result_count": 6.533333333333333,
+        "low_confidence_count": 0.6333333333333333,
+        "generation_time_ms": null,
+        "answer_term_coverage": null,
+        "source_coverage": null,
+        "median_ms": 750.1119500084314,
+        "p95_ms": 952.2125999792479
+      },
+      "faiss": {
+        "queries": 90,
+        "hits": 72,
+        "precision_at_k": 0.1,
+        "recall_at_k": 0.7527777777777778,
+        "hit_at_k": 0.8,
+        "hit_at_1": 0.3333333333333333,
+        "mrr_at_k": 0.4759126984126984,
+        "ndcg_at_k": 0.5398175567759377,
+        "retrieval_time_ms": 30.894208889609825,
+        "result_count": 8,
+        "low_confidence_count": 0,
+        "generation_time_ms": null,
+        "answer_term_coverage": null,
+        "source_coverage": null,
+        "median_ms": 29.51725001912564,
+        "p95_ms": 41.01799998898059
+      },
+      "bm25": {
+        "queries": 90,
+        "hits": 63,
+        "precision_at_k": 0.09166666666666666,
+        "recall_at_k": 0.6583333333333333,
+        "hit_at_k": 0.7,
+        "hit_at_1": 0.4,
+        "mrr_at_k": 0.504484126984127,
+        "ndcg_at_k": 0.530497534656994,
+        "retrieval_time_ms": 6.0935944467524275,
+        "result_count": 8,
+        "low_confidence_count": 0,
+        "generation_time_ms": null,
+        "answer_term_coverage": null,
+        "source_coverage": null,
+        "median_ms": 6.016500003170222,
+        "p95_ms": 8.410499955061823
+      }
+    },
+    "runs": [
+      {
+        "finished_utc": "2026-12-29T17:26:07.846726+00:00",
+        "warmup_ms": 3449.5178000070155,
+        "timings_ms": {
+          "hybrid": [
+            810.302,
+            885.71,
+            905.782,
+            792.175,
+            752.084,
+            77.543,
+            770.785,
+            786.562,
+            670.879,
+            793.62,
+            66.221,
+            1087.598,
+            488.855,
+            436.53,
+            895.362,
+            1004.269,
+            176.514,
+            835.646,
+            158.537,
+            696.145,
+            765.011,
+            705.053,
+            699.867,
+            119.36,
+            800.252,
+            816.128,
+            792.206,
+            859.096,
+            811.716,
+            649.276
+          ],
+          "faiss": [
+            31.015,
+            36.311,
+            28.251,
+            26.554,
+            29.361,
+            29.723,
+            29.052,
+            29.866,
+            30.551,
+            26.958,
+            29.252,
+            52.765,
+            41.659,
+            41.018,
+            32.724,
+            31.182,
+            28.542,
+            30.734,
+            30.453,
+            28.704,
+            28.559,
+            27.362,
+            29.0,
+            39.509,
+            29.222,
+            29.175,
+            31.702,
+            27.171,
+            30.58,
+            28.753
+          ],
+          "bm25": [
+            7.453,
+            5.565,
+            5.46,
+            4.061,
+            4.655,
+            6.278,
+            6.561,
+            4.876,
+            7.649,
+            4.686,
+            6.437,
+            5.105,
+            7.171,
+            7.185,
+            5.23,
+            6.971,
+            5.687,
+            4.321,
+            5.299,
+            6.059,
+            5.624,
+            5.38,
+            5.196,
+            8.474,
+            8.423,
+            5.472,
+            6.061,
+            5.332,
+            6.087,
+            5.078
+          ]
+        },
+        "summaries": {
+          "hybrid": {
+            "queries": 30,
+            "hits": 30,
+            "precision_at_k": 0.1625,
+            "recall_at_k": 1.0,
+            "hit_at_k": 1,
+            "hit_at_1": 0.8666666666666667,
+            "mrr_at_k": 0.9177777777777778,
+            "ndcg_at_k": 0.9372060099288876,
+            "retrieval_time_ms": 670.3028033332279,
+            "result_count": 6.533333333333333,
+            "low_confidence_count": 0.6333333333333333,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 778.6734999972396,
+            "p95_ms": 1004.2686000233516
+          },
+          "faiss": {
+            "queries": 30,
+            "hits": 24,
+            "precision_at_k": 0.1,
+            "recall_at_k": 0.7527777777777778,
+            "hit_at_k": 0.8,
+            "hit_at_1": 0.3333333333333333,
+            "mrr_at_k": 0.4759126984126984,
+            "ndcg_at_k": 0.5398175567759377,
+            "retrieval_time_ms": 31.523609997627016,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 29.541750001953915,
+            "p95_ms": 41.65870003635064
+          },
+          "bm25": {
+            "queries": 30,
+            "hits": 21,
+            "precision_at_k": 0.09166666666666666,
+            "recall_at_k": 0.6583333333333333,
+            "hit_at_k": 0.7,
+            "hit_at_1": 0.4,
+            "mrr_at_k": 0.504484126984127,
+            "ndcg_at_k": 0.530497534656994,
+            "retrieval_time_ms": 5.927896668436006,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 5.594799993559718,
+            "p95_ms": 8.422500046435744
+          }
+        },
+        "vs_step6": {
+          "lists": 90,
+          "changed": {},
+          "score_changes": {
+            "rerank_score": 131,
+            "relevance_score": 131,
+            "faiss_score": 285,
+            "bm25_score": 0
+          },
+          "max_abs_delta": {
+            "rerank_score": 5.7220458984375e-06,
+            "relevance_score": 2.942258216509508e-07,
+            "faiss_score": 4.172325134277344e-07,
+            "bm25_score": 0.0
+          },
+          "controls_match": true
+        }
+      },
+      {
+        "finished_utc": "2026-12-29T17:26:39.657222+00:00",
+        "warmup_ms": 3130.1695000147447,
+        "timings_ms": {
+          "hybrid": [
+            656.74,
+            750.191,
+            786.4,
+            842.164,
+            791.94,
+            81.65,
+            841.954,
+            786.713,
+            725.062,
+            786.849,
+            61.366,
+            832.768,
+            418.137,
+            352.226,
+            774.491,
+            952.213,
+            167.743,
+            866.558,
+            163.586,
+            690.619,
+            835.304,
+            744.757,
+            728.867,
+            101.017,
+            741.063,
+            788.975,
+            751.826,
+            787.146,
+            752.662,
+            577.09
+          ],
+          "faiss": [
+            28.038,
+            26.125,
+            31.157,
+            30.077,
+            27.371,
+            29.121,
+            28.795,
+            25.602,
+            31.679,
+            25.774,
+            28.883,
+            34.075,
+            30.138,
+            29.232,
+            26.979,
+            30.558,
+            32.685,
+            31.873,
+            28.391,
+            27.31,
+            31.585,
+            28.018,
+            27.962,
+            32.212,
+            29.1,
+            33.469,
+            32.16,
+            28.89,
+            28.706,
+            29.639
+          ],
+          "bm25": [
+            5.974,
+            3.597,
+            6.548,
+            4.016,
+            4.698,
+            8.17,
+            6.096,
+            6.175,
+            8.247,
+            5.266,
+            4.504,
+            5.719,
+            8.295,
+            7.379,
+            5.187,
+            8.4,
+            5.189,
+            6.991,
+            4.832,
+            4.675,
+            7.58,
+            5.196,
+            4.72,
+            8.941,
+            8.41,
+            6.255,
+            7.758,
+            4.731,
+            6.4,
+            7.199
+          ]
+        },
+        "summaries": {
+          "hybrid": {
+            "queries": 30,
+            "hits": 30,
+            "precision_at_k": 0.1625,
+            "recall_at_k": 1.0,
+            "hit_at_k": 1,
+            "hit_at_1": 0.8666666666666667,
+            "mrr_at_k": 0.9177777777777778,
+            "ndcg_at_k": 0.9372060099288876,
+            "retrieval_time_ms": 637.9359133386364,
+            "result_count": 6.533333333333333,
+            "low_confidence_count": 0.6333333333333333,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 751.0084499954246,
+            "p95_ms": 866.5580999804661
+          },
+          "faiss": {
+            "queries": 30,
+            "hits": 24,
+            "precision_at_k": 0.1,
+            "recall_at_k": 0.7527777777777778,
+            "hit_at_k": 0.8,
+            "hit_at_1": 0.3333333333333333,
+            "mrr_at_k": 0.4759126984126984,
+            "ndcg_at_k": 0.5398175567759377,
+            "retrieval_time_ms": 29.520176667332027,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 29.110650008078665,
+            "p95_ms": 33.46850001253188
+          },
+          "bm25": {
+            "queries": 30,
+            "hits": 21,
+            "precision_at_k": 0.09166666666666666,
+            "recall_at_k": 0.6583333333333333,
+            "hit_at_k": 0.7,
+            "hit_at_1": 0.4,
+            "mrr_at_k": 0.504484126984127,
+            "ndcg_at_k": 0.530497534656994,
+            "retrieval_time_ms": 6.238336663227528,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 6.135650008218363,
+            "p95_ms": 8.410499955061823
+          }
+        },
+        "vs_step6": {
+          "lists": 90,
+          "changed": {},
+          "score_changes": {
+            "rerank_score": 131,
+            "relevance_score": 131,
+            "faiss_score": 285,
+            "bm25_score": 0
+          },
+          "max_abs_delta": {
+            "rerank_score": 5.7220458984375e-06,
+            "relevance_score": 2.942258216509508e-07,
+            "faiss_score": 4.172325134277344e-07,
+            "bm25_score": 0.0
+          },
+          "controls_match": true
+        }
+      },
+      {
+        "finished_utc": "2026-12-29T17:27:10.272329+00:00",
+        "warmup_ms": 2739.168100000825,
+        "timings_ms": {
+          "hybrid": [
+            594.22,
+            660.69,
+            684.484,
+            924.284,
+            932.124,
+            81.016,
+            1258.308,
+            701.63,
+            648.196,
+            723.239,
+            57.698,
+            750.033,
+            383.377,
+            319.713,
+            716.978,
+            942.846,
+            172.254,
+            838.306,
+            160.849,
+            763.071,
+            1057.86,
+            865.82,
+            758.974,
+            99.692,
+            717.502,
+            748.968,
+            756.634,
+            782.27,
+            741.936,
+            585.653
+          ],
+          "faiss": [
+            29.395,
+            27.507,
+            27.345,
+            34.5,
+            46.38,
+            36.215,
+            36.042,
+            31.642,
+            31.698,
+            27.747,
+            29.946,
+            33.57,
+            29.74,
+            26.977,
+            25.633,
+            29.766,
+            33.328,
+            32.972,
+            30.163,
+            28.611,
+            53.345,
+            30.919,
+            32.387,
+            29.256,
+            32.297,
+            27.32,
+            28.033,
+            28.759,
+            28.336,
+            29.335
+          ],
+          "bm25": [
+            6.651,
+            4.516,
+            5.885,
+            5.683,
+            7.406,
+            7.516,
+            4.641,
+            5.104,
+            5.666,
+            4.319,
+            4.443,
+            7.266,
+            6.742,
+            4.655,
+            3.8,
+            7.451,
+            6.559,
+            5.287,
+            6.503,
+            7.815,
+            7.714,
+            5.698,
+            5.011,
+            6.873,
+            6.478,
+            6.223,
+            9.847,
+            6.483,
+            4.235,
+            6.965
+          ]
+        },
+        "summaries": {
+          "hybrid": {
+            "queries": 30,
+            "hits": 30,
+            "precision_at_k": 0.1625,
+            "recall_at_k": 1.0,
+            "hit_at_k": 1,
+            "hit_at_1": 0.8666666666666667,
+            "mrr_at_k": 0.9177777777777778,
+            "ndcg_at_k": 0.9372060099288876,
+            "retrieval_time_ms": 647.6208466667837,
+            "result_count": 6.533333333333333,
+            "low_confidence_count": 0.6333333333333333,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 720.3707499720622,
+            "p95_ms": 1057.8599000000395
+          },
+          "faiss": {
+            "queries": 30,
+            "hits": 24,
+            "precision_at_k": 0.1,
+            "recall_at_k": 0.7527777777777778,
+            "hit_at_k": 0.8,
+            "hit_at_1": 0.3333333333333333,
+            "mrr_at_k": 0.4759126984126984,
+            "ndcg_at_k": 0.5398175567759377,
+            "retrieval_time_ms": 31.638840003870428,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 29.85560000524856,
+            "p95_ms": 46.38000001432374
+          },
+          "bm25": {
+            "queries": 30,
+            "hits": 21,
+            "precision_at_k": 0.09166666666666666,
+            "recall_at_k": 0.6583333333333333,
+            "hit_at_k": 0.7,
+            "hit_at_1": 0.4,
+            "mrr_at_k": 0.504484126984127,
+            "ndcg_at_k": 0.530497534656994,
+            "retrieval_time_ms": 6.114550008593748,
+            "result_count": 8,
+            "low_confidence_count": 0,
+            "generation_time_ms": null,
+            "answer_term_coverage": null,
+            "source_coverage": null,
+            "median_ms": 6.3503499841317534,
+            "p95_ms": 7.815000019036233
+          }
+        },
+        "vs_step6": {
+          "lists": 90,
+          "changed": {},
+          "score_changes": {
+            "rerank_score": 131,
+            "relevance_score": 131,
+            "faiss_score": 285,
+            "bm25_score": 0
+          },
+          "max_abs_delta": {
+            "rerank_score": 5.7220458984375e-06,
+            "relevance_score": 2.942258216509508e-07,
+            "faiss_score": 4.172325134277344e-07,
+            "bm25_score": 0.0
+          },
+          "controls_match": true
+        }
+      }
+    ],
+    "audit_changes": [],
+    "spans": 56,
+    "confidence": {
+      "high": 22,
+      "medium": 8
+    },
+    "extras": [
+      {
+        "query": "What does Article 17 of the Constitution say about freedom of association?",
+        "pairs": 2,
+        "ids": [
+          "32bf9bfe938d0720e84550b8",
+          "44f3ac8d982bab43af0f4a90"
+        ],
+        "confidence": "high",
+        "weak": [
+          false,
+          null
+        ],
+        "expected": [
+          "constitution",
+          "Article 17"
+        ],
+        "passed": true
+      },
+      {
+        "query": "What is coercion under the Contract Act?",
+        "pairs": 12,
+        "ids": [
+          "5e72a2df3be300cb4e6aaeb7",
+          "60011b13a1927ea747a12dbb",
+          "dca783afba4d67e9310e7edd",
+          "a383d2afd79e92a38969ef14",
+          "ad67fd5f3dc0c9d4ba2833c7",
+          "920f067cd8ddbca943d1547b",
+          "1589af0959db802b8a0785c2",
+          "798e2e1375a75e307a0b26e4"
+        ],
+        "confidence": "high",
+        "weak": [
+          false,
+          null,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "expected": [
+          "pakistan_contract",
+          "Section 15"
+        ],
+        "passed": true
+      },
+      {
+        "query": "What does the Pakistan Penal Code say about extortion under Section 383?",
+        "pairs": 1,
+        "ids": [
+          "eb317073cc5b87d29dd4fc63",
+          "1d5dd15c4fabe989af2f5beb"
+        ],
+        "confidence": "high",
+        "weak": [
+          false,
+          null
+        ],
+        "expected": [
+          "pakistan_penal",
+          "Section 383"
+        ],
+        "passed": true
+      },
+      {
+        "query": "How does the Contract Act define undue influence?",
+        "pairs": 12,
+        "ids": [
+          "c27d577ebe714c81a769aa0c",
+          "8141ad97e90b7ebdbdae6205",
+          "51e3d1b0281425b5f15a400b",
+          "6747f84d74f50c496214a800",
+          "8cb92b4771ec65b458ca5748",
+          "95f90641e17da64190f0b1e5",
+          "a9a36862772cccd8738be945",
+          "5a6627b5b3cf29e3171e4f80"
+        ],
+        "confidence": "high",
+        "weak": [
+          false,
+          null,
+          null,
+          null,
+          false,
+          false,
+          false,
+          true
+        ],
+        "expected": [
+          "pakistan_contract",
+          "Section 16"
+        ],
+        "passed": true
+      },
+      {
+        "query": "Which lens should I buy for wildlife photography?",
+        "pairs": 12,
+        "ids": [],
+        "confidence": "low",
+        "weak": [],
+        "expected": [
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "query": "How do I bake sourdough bread at home?",
+        "pairs": 12,
+        "ids": [],
+        "confidence": "low",
+        "weak": [],
+        "expected": [
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "query": "What are the visa requirements for visiting Antarctica?",
+        "pairs": 12,
+        "ids": [],
+        "confidence": "low",
+        "weak": [],
+        "expected": [
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "query": "How do I renew a fishing permit in Norway?",
+        "pairs": 12,
+        "ids": [],
+        "confidence": "low",
+        "weak": [],
+        "expected": [
+          null,
+          null
+        ],
+        "passed": true
+      }
+    ],
+    "profiles": {
+      "public": {
+        "scenario": "public",
+        "runtime": "onnxruntime",
+        "platform": "win32",
+        "python": "3.13.7",
+        "units": "MiB",
+        "samples": [
+          {
+            "stage": "python",
+            "rss": 17.6,
+            "peak": 17.61
+          },
+          {
+            "stage": "api-import",
+            "rss": 85.33,
+            "peak": 85.33
+          },
+          {
+            "stage": "startup",
+            "rss": 388.68,
+            "peak": 388.69,
+            "ms": 2707.49
+          },
+          {
+            "stage": "cold",
+            "rss": 461.28,
+            "peak": 462.22,
+            "ms": 1080.09
+          },
+          {
+            "stage": "warm-1",
+            "rss": 462.4,
+            "peak": 462.4,
+            "ms": 552.82
+          },
+          {
+            "stage": "warm-2",
+            "rss": 462.71,
+            "peak": 462.72,
+            "ms": 515.29
+          },
+          {
+            "stage": "warm-3",
+            "rss": 468.59,
+            "peak": 468.59,
+            "ms": 602.6
+          },
+          {
+            "stage": "warm-4",
+            "rss": 468.68,
+            "peak": 468.69,
+            "ms": 559.74
+          },
+          {
+            "stage": "warm-5",
+            "rss": 468.91,
+            "peak": 468.91,
+            "ms": 478.09
+          },
+          {
+            "stage": "warm-6",
+            "rss": 468.98,
+            "peak": 468.98,
+            "ms": 680.75
+          },
+          {
+            "stage": "warm-7",
+            "rss": 468.98,
+            "peak": 468.98,
+            "ms": 658.64
+          },
+          {
+            "stage": "warm-8",
+            "rss": 471.8,
+            "peak": 471.8,
+            "ms": 716.77
+          },
+          {
+            "stage": "warm-9",
+            "rss": 471.95,
+            "peak": 471.96,
+            "ms": 703.35
+          },
+          {
+            "stage": "warm-10",
+            "rss": 471.96,
+            "peak": 471.96,
+            "ms": 587.19
+          },
+          {
+            "stage": "idle",
+            "rss": 471.96,
+            "peak": 471.96
+          },
+          {
+            "stage": "pair-0",
+            "rss": 472.2,
+            "peak": 472.2,
+            "ms": 1266.26,
+            "requests_ms": [
+              1264.14,
+              707.18
+            ]
+          },
+          {
+            "stage": "pair-1",
+            "rss": 472.2,
+            "peak": 472.21,
+            "ms": 1283.07,
+            "requests_ms": [
+              597.06,
+              1282.67
+            ]
+          },
+          {
+            "stage": "pair-2",
+            "rss": 472.43,
+            "peak": 472.43,
+            "ms": 1332.05,
+            "requests_ms": [
+              629.52,
+              1331.7
+            ]
+          }
+        ]
+      },
+      "private": {
+        "scenario": "private",
+        "runtime": "onnxruntime",
+        "platform": "win32",
+        "python": "3.13.7",
+        "units": "MiB",
+        "samples": [
+          {
+            "stage": "python",
+            "rss": 17.62,
+            "peak": 17.62
+          },
+          {
+            "stage": "api-import",
+            "rss": 85.14,
+            "peak": 85.14
+          },
+          {
+            "stage": "startup",
+            "rss": 388.24,
+            "peak": 388.27,
+            "ms": 3404.87
+          },
+          {
+            "stage": "accounts",
+            "rss": 388.44,
+            "peak": 388.45
+          },
+          {
+            "stage": "ingest",
+            "rss": 410.17,
+            "peak": 410.17,
+            "ms": 4255.36,
+            "shared_model": true
+          },
+          {
+            "stage": "private-search",
+            "rss": 421.02,
+            "peak": 421.02
+          },
+          {
+            "stage": "replacement-1",
+            "rss": 421.52,
+            "peak": 421.53,
+            "ms": 293.88,
+            "chunks": 8
+          },
+          {
+            "stage": "replacement-2",
+            "rss": 421.55,
+            "peak": 421.55,
+            "ms": 344.04,
+            "chunks": 16
+          },
+          {
+            "stage": "replacement-3",
+            "rss": 421.56,
+            "peak": 421.56,
+            "ms": 511.84,
+            "chunks": 8
+          },
+          {
+            "stage": "replacement-4",
+            "rss": 423.01,
+            "peak": 423.02,
+            "ms": 747.88,
+            "chunks": 16
+          },
+          {
+            "stage": "replacement-5",
+            "rss": 423.02,
+            "peak": 423.02,
+            "ms": 479.03,
+            "chunks": 16
+          },
+          {
+            "stage": "combined",
+            "rss": 484.59,
+            "peak": 497.11
+          },
+          {
+            "stage": "final-idle",
+            "rss": 484.59,
+            "peak": 497.11
+          }
+        ]
+      },
+      "mixed": {
+        "scenario": "mixed",
+        "runtime": "onnxruntime",
+        "platform": "win32",
+        "python": "3.13.7",
+        "units": "MiB",
+        "samples": [
+          {
+            "stage": "python",
+            "rss": 17.77,
+            "peak": 17.77
+          },
+          {
+            "stage": "api-import",
+            "rss": 85.18,
+            "peak": 85.18
+          },
+          {
+            "stage": "startup",
+            "rss": 388.59,
+            "peak": 388.6,
+            "ms": 2555.59
+          },
+          {
+            "stage": "cold",
+            "rss": 460.5,
+            "peak": 462.07,
+            "ms": 1697.94
+          },
+          {
+            "stage": "warm-1",
+            "rss": 461.42,
+            "peak": 462.07,
+            "ms": 905.25
+          },
+          {
+            "stage": "warm-2",
+            "rss": 461.6,
+            "peak": 462.07,
+            "ms": 715.21
+          },
+          {
+            "stage": "warm-3",
+            "rss": 467.27,
+            "peak": 467.28,
+            "ms": 677.59
+          },
+          {
+            "stage": "warm-4",
+            "rss": 467.69,
+            "peak": 467.7,
+            "ms": 642.49
+          },
+          {
+            "stage": "warm-5",
+            "rss": 467.7,
+            "peak": 467.7,
+            "ms": 463.45
+          },
+          {
+            "stage": "warm-6",
+            "rss": 467.73,
+            "peak": 467.73,
+            "ms": 539.13
+          },
+          {
+            "stage": "warm-7",
+            "rss": 467.95,
+            "peak": 467.95,
+            "ms": 550.69
+          },
+          {
+            "stage": "warm-8",
+            "rss": 470.92,
+            "peak": 470.93,
+            "ms": 568.62
+          },
+          {
+            "stage": "warm-9",
+            "rss": 471.02,
+            "peak": 471.03,
+            "ms": 585.26
+          },
+          {
+            "stage": "warm-10",
+            "rss": 471.04,
+            "peak": 471.04,
+            "ms": 472.67
+          },
+          {
+            "stage": "idle",
+            "rss": 471.04,
+            "peak": 471.04
+          },
+          {
+            "stage": "accounts",
+            "rss": 471.12,
+            "peak": 471.12
+          },
+          {
+            "stage": "ingest",
+            "rss": 493.75,
+            "peak": 493.75,
+            "ms": 3420.8,
+            "shared_model": true
+          },
+          {
+            "stage": "private-search",
+            "rss": 493.85,
+            "peak": 493.86
+          },
+          {
+            "stage": "replacement-1",
+            "rss": 493.93,
+            "peak": 493.93,
+            "ms": 314.49,
+            "chunks": 8
+          },
+          {
+            "stage": "replacement-2",
+            "rss": 493.95,
+            "peak": 493.96,
+            "ms": 324.59,
+            "chunks": 16
+          },
+          {
+            "stage": "replacement-3",
+            "rss": 493.95,
+            "peak": 493.96,
+            "ms": 276.04,
+            "chunks": 8
+          },
+          {
+            "stage": "replacement-4",
+            "rss": 495.34,
+            "peak": 495.35,
+            "ms": 333.01,
+            "chunks": 16
+          },
+          {
+            "stage": "replacement-5",
+            "rss": 495.36,
+            "peak": 495.37,
+            "ms": 319.06,
+            "chunks": 16
+          },
+          {
+            "stage": "combined",
+            "rss": 495.38,
+            "peak": 495.38
+          },
+          {
+            "stage": "final-idle",
+            "rss": 495.38,
+            "peak": 495.38
+          }
+        ]
+      }
+    }
+  }
+}

@@ -18,14 +18,18 @@ from datetime import datetime
 import streamlit as st
 from dotenv import load_dotenv
 
-from access_control import (
+load_dotenv(Path(__file__).resolve().parent / ".env")
+
+from core.firm_paths import firm_directory, pdf_name, VaultUnavailable
+from core.access_control import (
 	DEFAULT_DB_PATH,
 	UserRecord,
 	authenticate_user,
-	ensure_default_users,
+	start_session, session_user, end_session,
 )
-from generator import generate_answer, MIN_RETRIEVED_CHUNKS_FOR_CONFIDENT_ANSWER
-from retriever import retrieve_chunks
+from generator import generate_answer, passage_text, source_reference
+from core.languages import detect, message
+from retriever import confidence_for, retrieve_chunks
 
 
 APP_TITLE = "PakLaw AI"
@@ -117,10 +121,16 @@ def _login_user(username: str, password: str) -> bool:
 	if authenticated is None:
 		return False
 	st.session_state.user = authenticated
+	st.session_state.session_token = start_session(authenticated, 60, DEFAULT_DB_PATH)
 	return True
 
 
 def _logout_user() -> None:
+	token = st.session_state.pop("session_token", None)
+	if token:
+		end_session(token, DEFAULT_DB_PATH)
+	for key in ("firm_query", "combined_query", "firm_pdf_uploader", "pending_firm_query", "pending_combined_query"):
+		st.session_state.pop(key, None)
 	st.session_state.user = None
 	st.session_state.last_answer = ""
 	st.session_state.last_public_answer = ""
@@ -143,7 +153,7 @@ def _format_result_cards(results: list[dict], key_prefix: str) -> None:
 		bm25_score = result.get("bm25_score")
 
 		# Compact header with source and quick metadata
-		header = f"{index}. {result.get('source_doc', 'Unknown source')}"
+		header = f"[{index}] {source_reference(result)}"
 		subtitle = (
 			f"Corpus: {result.get('corpus', 'unknown')} | Access: {result.get('access_level', 'unknown')} | "
 			f"Domain: {result.get('law_domain', 'unknown')} | Section: {result.get('section_hint') or 'N/A'}"
@@ -157,7 +167,10 @@ def _format_result_cards(results: list[dict], key_prefix: str) -> None:
 			with right_col:
 				# Compute evidence strength for this source using computed relevance_score when available
 				score = float(result.get("relevance_score") or result.get("rerank_score") or result.get("combined_score") or 0.0)
-				if result.get("low_confidence"):
+				if result.get("retrieval_method") == "continuation":
+					badge_label = "Context"
+					badge_color = "#64748b"
+				elif result.get("low_confidence"):
 					badge_label = "Low confidence"
 					badge_color = "#c0392b"
 				elif score >= 0.75:
@@ -173,7 +186,7 @@ def _format_result_cards(results: list[dict], key_prefix: str) -> None:
 				st.markdown(badge_html, unsafe_allow_html=True)
 
 			# Show truncated chunk text, with optional full view
-			full_text = str(result.get("text", ""))
+			full_text = passage_text(result)
 			preview = full_text if len(full_text) <= 400 else full_text[:400].rstrip() + "..."
 			st.write(preview)
 			if len(full_text) > 400:
@@ -218,17 +231,14 @@ def _format_result_cards(results: list[dict], key_prefix: str) -> None:
 						pdf_path = None
 						if source_doc:
 							try:
-								source_name = _safe_pdf_name(str(source_doc))
+								source_name = pdf_name(str(source_doc))
 							except ValueError:
 								source_name = ""
 
 							if source_name:
-								public_path = Path("data") / "public" / source_name
-								if public_path.exists():
-									pdf_path = public_path
-								elif firm_id:
-									firm_path = Path("data") / "firms" / firm_id / source_name
-									if firm_path.exists():
+								if firm_id:
+									firm_path = firm_directory(os.getenv("PAKLAW_DATA_ROOT", "data"), firm_id) / source_name
+									if firm_path.is_file() and not firm_path.is_symlink():
 										pdf_path = firm_path
 
 						if pdf_path is not None and pdf_path.exists():
@@ -250,53 +260,11 @@ def _format_result_cards(results: list[dict], key_prefix: str) -> None:
 def _render_answer_block(answer: str, chunks: list[dict] | None = None) -> None:
 	st.markdown("### Answer")
 	if answer:
-		st.write(answer)
+		st.text(answer)
 
-		# Also show confidence beside the answer and warn if any returned chunk is low-confidence
-		chunks = chunks or []
+		if chunks and confidence_for(chunks) == "low":
+			st.warning("Weak retrieval evidence. Verify the sources before relying on this result.")
 
-		# Compute confidence similarly to retrieval summary
-		if chunks:
-			top_score = max((r.get("rerank_score") or r.get("combined_score") or 0.0) for r in chunks)
-			evidence_saturation = min(len(chunks) / max(MIN_RETRIEVED_CHUNKS_FOR_CONFIDENT_ANSWER, 1), 1.0)
-			raw_confidence = (0.7 * max(min(top_score, 1.0), 0.0)) + (0.3 * evidence_saturation)
-			confidence_pct = int(round(raw_confidence * 100))
-			# Show a colored badge next to the answer with confidence
-			if raw_confidence >= 0.75:
-				badge_color = "#2ecc71"  # green
-			elif raw_confidence >= 0.45:
-				badge_color = "#f39c12"  # orange
-			else:
-				badge_color = "#e74c3c"  # red
-
-			col_left, col_right = st.columns([6, 1])
-			with col_left:
-				st.write("")
-			with col_right:
-				badge_html = f"<div style='background:{badge_color};color:white;padding:6px;border-radius:6px;text-align:center;font-weight:bold'>{confidence_pct}%</div>"
-				st.markdown(badge_html, unsafe_allow_html=True)
-
-			# Visible warning if any chunk was flagged low-confidence
-			if any(c.get("low_confidence") for c in chunks):
-				st.warning("Some retrieved sources are low-confidence - verify citations before relying on this answer.")
-
-		# Show compact professional citations (top unique documents)
-		if chunks:
-			seen = set()
-			citations = []
-			for c in chunks:
-				src = c.get("source_doc")
-				if not src or src in seen:
-					continue
-				seen.add(src)
-				section = c.get("section_hint") or ""
-				firm = c.get("firm_id") or "public"
-				citations.append(f"{src} - {section} ({firm})" if section else f"{src} ({firm})")
-
-			if citations:
-				st.markdown("**Cited sources:**")
-				for cite in citations[:8]:
-					st.write(f"- {cite}")
 	else:
 		st.info("No answer was generated.")
 
@@ -307,33 +275,7 @@ def _render_retrieval_summary(results: list[dict]) -> None:
 		st.caption("No retrieved evidence.")
 		return
 
-	count = len(results)
-	# Determine top score using rerank_score when available
-	top_score = max((r.get("rerank_score") or r.get("combined_score") or 0.0) for r in results)
-
-	# Blend retrieval score and evidence count into a single confidence percentage.
-	# Weight: 70% retrieval top score, 30% evidence saturation (relative to ideal chunk count).
-	evidence_saturation = min(count / max(MIN_RETRIEVED_CHUNKS_FOR_CONFIDENT_ANSWER, 1), 1.0)
-	raw_confidence = (0.7 * max(min(top_score, 1.0), 0.0)) + (0.3 * evidence_saturation)
-	confidence_pct = int(round(raw_confidence * 100))
-
-	# Friendly label
-	if raw_confidence >= 0.75:
-		strength = "High evidence"
-		color = "green"
-	elif raw_confidence >= 0.45:
-		strength = "Moderate evidence"
-		color = "orange"
-	else:
-		strength = "Low evidence"
-		color = "red"
-
-	left, right = st.columns([3, 1])
-	with left:
-		st.markdown(f"**Retrieved:** {count} chunk(s) - **{strength}**")
-	with right:
-		st.metric("Confidence", f"{confidence_pct}%")
-		st.progress(confidence_pct)
+	st.markdown(f"**Retrieved:** {len(results)} passage(s) — **{confidence_for(results).title()} retrieval confidence**")
 
 
 def _generate_answer_safe(query: str, chunks: list[dict]) -> str:
@@ -350,16 +292,16 @@ def _generate_answer_safe(query: str, chunks: list[dict]) -> str:
 
 	try:
 		return generate_answer(query, chunks)
-	except RuntimeError as exc:
-		st.error(str(exc))
+	except RuntimeError:
+		st.error("Answer generation is unavailable. Review the retrieved sources.")
 		return ""
 
 
 def _safe_retrieve(retrieve_fn, query: str, empty_message: str, **kwargs) -> list[dict]:
 	try:
 		return retrieve_fn(query, **kwargs)
-	except FileNotFoundError as exc:
-		st.warning(f"{empty_message}: {exc}")
+	except (FileNotFoundError, VaultUnavailable):
+		st.warning(empty_message)
 		return []
 	except ValueError as exc:
 		st.warning(str(exc))
@@ -367,7 +309,7 @@ def _safe_retrieve(retrieve_fn, query: str, empty_message: str, **kwargs) -> lis
 
 
 def _list_firm_documents(firm_id: str, data_root: str = "data") -> list[dict]:
-	firms_dir = Path(data_root) / "firms" / firm_id
+	firms_dir = firm_directory(data_root, firm_id)
 	if not firms_dir.exists():
 		return []
 
@@ -384,28 +326,11 @@ def _list_firm_documents(firm_id: str, data_root: str = "data") -> list[dict]:
 	return documents
 
 
-def _safe_pdf_name(filename: str) -> str:
-	safe_name = Path(str(filename).replace("\\", "/")).name.strip()
-	if not safe_name or safe_name in {".", ".."} or not safe_name.lower().endswith(".pdf"):
-		raise ValueError("Invalid PDF filename.")
-	return safe_name
-
-
-def _save_uploaded_pdf(uploaded_file, firm_id: str) -> Path:
-	dest_dir = Path("data") / "firms" / firm_id
-	dest_dir.mkdir(parents=True, exist_ok=True)
-	safe_name = _safe_pdf_name(uploaded_file.name)
-	dest_path = dest_dir / safe_name
-	with open(dest_path, "wb") as handle:
-		handle.write(uploaded_file.getbuffer())
-	return dest_path
-
-
 def _handle_public_search(models_ready: bool) -> None:
 	st.subheader("Public Law Search")
 	# Initialize the text input from any pending template set by buttons
 	default_public = st.session_state.pop("pending_public_query", st.session_state.get("public_query", ""))
-	query = st.text_input("Search public law", key="public_query", value=default_public, placeholder="Ask about an article, section, or doctrine")
+	query = st.text_input("Search public law", key="public_query", value=default_public, placeholder="Ask in English, Urdu or Roman Urdu")
 	if st.button("Search Public", key="public_search_button", disabled=not models_ready):
 		if not query.strip():
 			st.warning("Enter a question to search the public corpus.")
@@ -474,30 +399,19 @@ def _handle_firm_uploads(user: dict) -> None:
             st.warning("Select at least one PDF before ingesting.")
             return
 
-        saved_paths = []
-        errors = []
-
-        # Save all files first
-        for uploaded_file in uploaded_files:
+        from core.ingest_private import store_uploads
+        with st.spinner("Indexing documents..."):
             try:
-                pdf_path = _save_uploaded_pdf(uploaded_file, firm_id)
-                saved_paths.append(str(pdf_path))
-            except ValueError as exc:
-                errors.append(f"{uploaded_file.name}: {exc}")
-
-        if errors:
-            for error in errors:
-                st.error(error)
-
-        if saved_paths:
-            with st.spinner(f"Ingesting {len(saved_paths)} document(s)..."):
-                from ingest_private import ingest_firm_pdfs_batch  # updated function
-                try:
-                    ingest_firm_pdfs_batch(saved_paths, firm_id=firm_id, access_level="firm")
-                    st.success(f"Ingested {len(saved_paths)} document(s) into firm index.")
-                    st.rerun()
-                except ValueError as exc:
-                    st.error(str(exc))
+                store_uploads([(f.name, f.getbuffer()) for f in uploaded_files], firm_id, "firm",
+                              os.getenv("PAKLAW_DATA_ROOT", "data"), os.getenv("PAKLAW_INDEX_ROOT", "indexes"))
+            except (ValueError, OSError, RuntimeError):
+                st.error("Upload failed. Check the PDF text, filename and storage availability.")
+                return
+            st.success("Documents indexed.")
+            st.session_state.last_firm_results = []
+            st.session_state.last_combined_results = []
+            st.session_state.last_firm_answer = ""
+            st.session_state.last_combined_answer = ""
 
 
 def _handle_firm_search(user: dict, models_ready: bool) -> None:
@@ -519,12 +433,19 @@ def _handle_firm_search(user: dict, models_ready: bool) -> None:
 				retrieve_chunks,
 				query,
 				"Firm indexes are missing for this firm. Ingest at least one PDF first",
+				index_root=os.getenv("PAKLAW_INDEX_ROOT", "indexes"),
 				firm_id=firm_id,
 				role=role,
 				corpora=["firm"],
 			)
 			st.session_state.last_firm_results = results
-			st.session_state.last_firm_answer = _generate_answer_safe(query, results)
+			st.session_state.last_firm_answer = (
+				"Private search returns local source passages only." if results
+				else "No relevant evidence found in the selected documents."
+			)
+			language = detect(query)
+			if language != "en":
+				st.session_state.last_firm_answer = message("local_only" if results else "no_evidence", language)
 			st.session_state.last_answer = st.session_state.last_firm_answer
 			st.session_state.last_active_corpus = FIRM_CORPUS_LABEL
 
@@ -532,8 +453,10 @@ def _handle_firm_search(user: dict, models_ready: bool) -> None:
 	st.markdown("### Retrieved Firm Sources")
 	_render_retrieval_summary(st.session_state.last_firm_results)
 	_format_result_cards(st.session_state.last_firm_results, "firm")
+	if role != "admin":
+		return
 	st.markdown("### Firm Library")
-	for document in _list_firm_documents(firm_id):
+	for document in _list_firm_documents(firm_id, os.getenv("PAKLAW_DATA_ROOT", "data")):
 		st.caption(f"{document['name']} | uploaded {document['uploaded']} | {document['size_kb']} KB")
 
 
@@ -561,10 +484,14 @@ def _handle_combined_search(user: dict, models_ready: bool) -> None:
 				query,
 				"Combined search could not load the required indexes",
 				role=role,
+				index_root=os.getenv("PAKLAW_INDEX_ROOT", "indexes"),
 				firm_id=firm_id,
 			)
 			st.session_state.last_combined_results = results
-			st.session_state.last_combined_answer = _generate_answer_safe(query, results)
+			st.session_state.last_combined_answer = "Combined search returns local source passages only."
+			language = detect(query)
+			if language != "en":
+				st.session_state.last_combined_answer = message("local_only" if results else "no_evidence", language)
 			st.session_state.last_answer = st.session_state.last_combined_answer
 			st.session_state.last_active_corpus = COMBINED_CORPUS_LABEL
 
@@ -613,11 +540,10 @@ def main() -> None:
 	"""
 
 	st.set_page_config(page_title=APP_TITLE, page_icon="⚖️", layout="wide")
-	load_dotenv()
 	_initialize_state()
 	models_ready = _render_retrieval_status()
-	if os.getenv("PAKLAW_SEED_DEMO_USERS", "false").lower() == "true":
-		ensure_default_users(DEFAULT_DB_PATH)
+	if st.session_state.user and session_user(st.session_state.get("session_token", ""), DEFAULT_DB_PATH) != st.session_state.user:
+		_logout_user()
 	_render_sidebar()
 
 	st.title(APP_TITLE)
