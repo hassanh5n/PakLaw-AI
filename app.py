@@ -26,6 +26,7 @@ from core.access_control import (
 	start_session, session_user, end_session,
 )
 from generator import generate_answer, passage_text, source_reference
+from core.languages import detect, message
 from retriever import confidence_for, retrieve_chunks
 
 
@@ -333,7 +334,7 @@ def _handle_public_search() -> None:
 	st.subheader("Public Law Search")
 	# Initialize the text input from any pending template set by buttons
 	default_public = st.session_state.pop("pending_public_query", st.session_state.get("public_query", ""))
-	query = st.text_input("Search public law", key="public_query", value=default_public, placeholder="Ask about an article, section, or doctrine")
+	query = st.text_input("Search public law", key="public_query", value=default_public, placeholder="Ask in English, Urdu or Roman Urdu")
 	search_disabled = not _RETRIEVAL_BACKEND_READY
 	if st.button("Search Public", key="public_search_button", disabled=search_disabled):
 		if not query.strip():
@@ -450,6 +451,9 @@ def _handle_firm_search(user: dict) -> None:
 				"Private search returns local source passages only." if results
 				else "No relevant evidence found in the selected documents."
 			)
+			language = detect(query)
+			if language != "en":
+				st.session_state.last_firm_answer = message("local_only" if results else "no_evidence", language)
 			st.session_state.last_answer = st.session_state.last_firm_answer
 			st.session_state.last_active_corpus = FIRM_CORPUS_LABEL
 
@@ -496,6 +500,9 @@ def _handle_combined_search(user: dict) -> None:
 			)
 			st.session_state.last_combined_results = results
 			st.session_state.last_combined_answer = "Combined search returns local source passages only."
+			language = detect(query)
+			if language != "en":
+				st.session_state.last_combined_answer = message("local_only" if results else "no_evidence", language)
 			st.session_state.last_answer = st.session_state.last_combined_answer
 			st.session_state.last_active_corpus = COMBINED_CORPUS_LABEL
 

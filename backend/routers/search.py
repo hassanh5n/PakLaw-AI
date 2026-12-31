@@ -23,6 +23,7 @@ async def _run_search(
     corpora: list[str],
 ) -> SearchResponse:
     from core.generator import generate_result
+    from core.languages import detect, message
     from core.retriever import confidence_for, retrieve_chunks
 
     retriever_call = partial(
@@ -36,6 +37,7 @@ async def _run_search(
         corpora=corpora,
     )
     chunks = await to_thread.run_sync(retriever_call)
+    language = detect(payload.query) if payload.answer_language == "auto" else payload.answer_language
 
     answer = None
     status = "disabled"
@@ -46,8 +48,10 @@ async def _run_search(
         status = "local_only"
         answer = ("Private search returns local source passages only." if chunks
                   else "No relevant evidence found in the selected documents.")
+        if language != "en":
+            answer = message("local_only" if chunks else "no_evidence", language)
     elif payload.include_answer:
-        result = await to_thread.run_sync(generate_result, payload.query, chunks)
+        result = await to_thread.run_sync(partial(generate_result, payload.query, chunks, language=language))
         answer, status, citations = result.answer, result.status, list(result.citations)
         qualifications = list(result.qualification_sources)
         scope_note = result.scope_note
@@ -55,6 +59,7 @@ async def _run_search(
     return SearchResponse(
         mode=mode,
         query=payload.query,
+        answer_language=language,
         answer=answer,
         answer_status=status,
         citations=citations,

@@ -1,0 +1,1400 @@
+{
+  "english": {
+    "identical_rankings": 90,
+    "comparisons": 90,
+    "same_controls": true,
+    "same_runtime_audit": true,
+    "same_indexes": true
+  },
+  "retrieval": {
+    "before": {
+      "ur": {
+        "hit1": 0,
+        "hit8": 0,
+        "spans": 0,
+        "controls": [
+          0,
+          0,
+          0
+        ],
+        "weak_or_empty": 30,
+        "cases": [
+          {
+            "id": "contract_valid_agreement_01",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "contract_competent_person_02",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "contract_restraint_marriage_03",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "constitution_life_liberty_04",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "constitution_arrest_detention_05",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "constitution_free_speech_06",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "constitution_equality_07",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "constitution_education_08",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "constitution_property_09",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "ppc_theft_definition_10",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "ppc_theft_punishment_11",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "ppc_qatl_amd_punishment_12",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "ppc_cheating_13",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "ppc_criminal_breach_trust_14",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "ppc_defamation_15",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "crpc_cognizable_offence_16",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "crpc_arrest_without_warrant_17",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "crpc_bailable_offence_18",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "crpc_bail_section_496_19",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "company_private_company_20",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "company_formation_21",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "company_director_duties_22",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "company_annual_general_meeting_23",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "income_tax_taxable_income_24",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "income_tax_salary_25",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "income_tax_return_26",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "income_tax_resident_individual_27",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "labour_payment_wages_28",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "labour_minimum_wage_29",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "labour_child_employment_30",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          }
+        ]
+      },
+      "ur-Latn": {
+        "hit1": 7,
+        "hit8": 8,
+        "spans": 17,
+        "controls": [
+          0,
+          0,
+          7
+        ],
+        "weak_or_empty": 29,
+        "cases": [
+          {
+            "id": "contract_valid_agreement_01",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "contract_competent_person_02",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "contract_restraint_marriage_03",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "constitution_life_liberty_04",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "constitution_arrest_detention_05",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "constitution_free_speech_06",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "constitution_equality_07",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "constitution_education_08",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "constitution_property_09",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "ppc_theft_definition_10",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "ppc_theft_punishment_11",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "low",
+            "count": 1
+          },
+          {
+            "id": "ppc_qatl_amd_punishment_12",
+            "rank": 3,
+            "spans": 2,
+            "confidence": "low",
+            "count": 8
+          },
+          {
+            "id": "ppc_cheating_13",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 1
+          },
+          {
+            "id": "ppc_criminal_breach_trust_14",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "low",
+            "count": 1
+          },
+          {
+            "id": "ppc_defamation_15",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "crpc_cognizable_offence_16",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "crpc_arrest_without_warrant_17",
+            "rank": 1,
+            "spans": 4,
+            "confidence": "low",
+            "count": 2
+          },
+          {
+            "id": "crpc_bailable_offence_18",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "crpc_bail_section_496_19",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "low",
+            "count": 2
+          },
+          {
+            "id": "company_private_company_20",
+            "rank": 1,
+            "spans": 3,
+            "confidence": "low",
+            "count": 5
+          },
+          {
+            "id": "company_formation_21",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "company_director_duties_22",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "company_annual_general_meeting_23",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "low",
+            "count": 6
+          },
+          {
+            "id": "income_tax_taxable_income_24",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "medium",
+            "count": 8
+          },
+          {
+            "id": "income_tax_salary_25",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "income_tax_return_26",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "income_tax_resident_individual_27",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "labour_payment_wages_28",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "labour_minimum_wage_29",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          },
+          {
+            "id": "labour_child_employment_30",
+            "rank": null,
+            "spans": 0,
+            "confidence": "low",
+            "count": 0
+          }
+        ]
+      }
+    },
+    "after": {
+      "ur": {
+        "hit1": 27,
+        "hit8": 30,
+        "spans": 56,
+        "controls": [
+          0,
+          0,
+          0
+        ],
+        "weak_or_empty": 0,
+        "cases": [
+          {
+            "id": "contract_valid_agreement_01",
+            "rank": 2,
+            "spans": 1,
+            "confidence": "medium",
+            "count": 8
+          },
+          {
+            "id": "contract_competent_person_02",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "medium",
+            "count": 3
+          },
+          {
+            "id": "contract_restraint_marriage_03",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "high",
+            "count": 3
+          },
+          {
+            "id": "constitution_life_liberty_04",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "medium",
+            "count": 2
+          },
+          {
+            "id": "constitution_arrest_detention_05",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "medium",
+            "count": 4
+          },
+          {
+            "id": "constitution_free_speech_06",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "high",
+            "count": 1
+          },
+          {
+            "id": "constitution_equality_07",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "high",
+            "count": 3
+          },
+          {
+            "id": "constitution_education_08",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "medium",
+            "count": 3
+          },
+          {
+            "id": "constitution_property_09",
+            "rank": 5,
+            "spans": 1,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "ppc_theft_definition_10",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "ppc_theft_punishment_11",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "high",
+            "count": 3
+          },
+          {
+            "id": "ppc_qatl_amd_punishment_12",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "medium",
+            "count": 8
+          },
+          {
+            "id": "ppc_cheating_13",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "high",
+            "count": 6
+          },
+          {
+            "id": "ppc_criminal_breach_trust_14",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "ppc_defamation_15",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "crpc_cognizable_offence_16",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "crpc_arrest_without_warrant_17",
+            "rank": 1,
+            "spans": 7,
+            "confidence": "high",
+            "count": 6
+          },
+          {
+            "id": "crpc_bailable_offence_18",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "medium",
+            "count": 8
+          },
+          {
+            "id": "crpc_bail_section_496_19",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "high",
+            "count": 2
+          },
+          {
+            "id": "company_private_company_20",
+            "rank": 1,
+            "spans": 3,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "company_formation_21",
+            "rank": 4,
+            "spans": 2,
+            "confidence": "medium",
+            "count": 8
+          },
+          {
+            "id": "company_director_duties_22",
+            "rank": 1,
+            "spans": 5,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "company_annual_general_meeting_23",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "income_tax_taxable_income_24",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "high",
+            "count": 2
+          },
+          {
+            "id": "income_tax_salary_25",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "income_tax_return_26",
+            "rank": 1,
+            "spans": 4,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "income_tax_resident_individual_27",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "labour_payment_wages_28",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "labour_minimum_wage_29",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "medium",
+            "count": 8
+          },
+          {
+            "id": "labour_child_employment_30",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "medium",
+            "count": 8
+          }
+        ],
+        "extra": [
+          {
+            "query": "نکاح کا اندراج کیسے ہوتا ہے؟",
+            "rank": 1,
+            "confidence": "high"
+          },
+          {
+            "query": "دوسری شادی کے لیے اجازت کب ضروری ہے؟",
+            "rank": 1,
+            "confidence": "medium"
+          },
+          {
+            "query": "حق مہر کب واجب الادا ہے؟",
+            "rank": 1,
+            "confidence": "high"
+          },
+          {
+            "query": "معاہدے کی خلاف ورزی کا معاوضہ کیا ہے؟",
+            "rank": 1,
+            "confidence": "medium"
+          },
+          {
+            "query": "آئین کا آرٹیکل ۱۴ بتائیں",
+            "rank": 1,
+            "confidence": "high"
+          },
+          {
+            "query": "تعزیرات پاکستان کی دفعہ ۴۲۰ میں دھوکا دہی کیا ہے؟",
+            "rank": 1,
+            "confidence": "high"
+          }
+        ]
+      },
+      "ur-Latn": {
+        "hit1": 27,
+        "hit8": 30,
+        "spans": 56,
+        "controls": [
+          0,
+          0,
+          0
+        ],
+        "weak_or_empty": 0,
+        "cases": [
+          {
+            "id": "contract_valid_agreement_01",
+            "rank": 2,
+            "spans": 1,
+            "confidence": "medium",
+            "count": 8
+          },
+          {
+            "id": "contract_competent_person_02",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "medium",
+            "count": 3
+          },
+          {
+            "id": "contract_restraint_marriage_03",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "high",
+            "count": 3
+          },
+          {
+            "id": "constitution_life_liberty_04",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "medium",
+            "count": 2
+          },
+          {
+            "id": "constitution_arrest_detention_05",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "medium",
+            "count": 4
+          },
+          {
+            "id": "constitution_free_speech_06",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "high",
+            "count": 1
+          },
+          {
+            "id": "constitution_equality_07",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "high",
+            "count": 3
+          },
+          {
+            "id": "constitution_education_08",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "medium",
+            "count": 3
+          },
+          {
+            "id": "constitution_property_09",
+            "rank": 5,
+            "spans": 1,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "ppc_theft_definition_10",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "ppc_theft_punishment_11",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "high",
+            "count": 1
+          },
+          {
+            "id": "ppc_qatl_amd_punishment_12",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "medium",
+            "count": 8
+          },
+          {
+            "id": "ppc_cheating_13",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "high",
+            "count": 6
+          },
+          {
+            "id": "ppc_criminal_breach_trust_14",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "high",
+            "count": 5
+          },
+          {
+            "id": "ppc_defamation_15",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "crpc_cognizable_offence_16",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "crpc_arrest_without_warrant_17",
+            "rank": 1,
+            "spans": 7,
+            "confidence": "high",
+            "count": 4
+          },
+          {
+            "id": "crpc_bailable_offence_18",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "medium",
+            "count": 8
+          },
+          {
+            "id": "crpc_bail_section_496_19",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "high",
+            "count": 2
+          },
+          {
+            "id": "company_private_company_20",
+            "rank": 1,
+            "spans": 3,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "company_formation_21",
+            "rank": 4,
+            "spans": 2,
+            "confidence": "medium",
+            "count": 8
+          },
+          {
+            "id": "company_director_duties_22",
+            "rank": 1,
+            "spans": 5,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "company_annual_general_meeting_23",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "income_tax_taxable_income_24",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "high",
+            "count": 2
+          },
+          {
+            "id": "income_tax_salary_25",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "income_tax_return_26",
+            "rank": 1,
+            "spans": 4,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "income_tax_resident_individual_27",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "labour_payment_wages_28",
+            "rank": 1,
+            "spans": 2,
+            "confidence": "high",
+            "count": 8
+          },
+          {
+            "id": "labour_minimum_wage_29",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "medium",
+            "count": 8
+          },
+          {
+            "id": "labour_child_employment_30",
+            "rank": 1,
+            "spans": 1,
+            "confidence": "medium",
+            "count": 8
+          }
+        ],
+        "extra": [
+          {
+            "query": "Nikah ka indraj kaise hota hai?",
+            "rank": 1,
+            "confidence": "high"
+          },
+          {
+            "query": "Dusri shadi ke liye ijazat kab zaroori hai?",
+            "rank": 1,
+            "confidence": "medium"
+          },
+          {
+            "query": "Haq meher kab wajib ul ada hai?",
+            "rank": 1,
+            "confidence": "high"
+          },
+          {
+            "query": "Muahide ki khilaf warzi ka muawza kya hai?",
+            "rank": 1,
+            "confidence": "medium"
+          },
+          {
+            "query": "Aain ka article 14 batao",
+            "rank": 1,
+            "confidence": "high"
+          },
+          {
+            "query": "PPC dafa 420 mein dhoka kya hai?",
+            "rank": 1,
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  },
+  "paraphrases": {
+    "first_run": {
+      "ur": [
+        {
+          "id": "contract_valid_agreement_01",
+          "query": "ایک معاہدہ کب قابل نفاذ سمجھا جاتا ہے؟",
+          "rank": null,
+          "confidence": "low"
+        },
+        {
+          "id": "constitution_arrest_detention_05",
+          "query": "پولیس مجھے گرفتار کرے تو میرے کیا بنیادی حقوق ہیں؟",
+          "rank": null,
+          "confidence": "low"
+        },
+        {
+          "id": "constitution_education_08",
+          "query": "کیا پاکستان میں مفت تعلیم ہر بچے کا حق ہے؟",
+          "rank": 1,
+          "confidence": "medium"
+        },
+        {
+          "id": "ppc_theft_definition_10",
+          "query": "کسی کی چیز چرانا کب چوری شمار ہوتا ہے؟",
+          "rank": null,
+          "confidence": "low"
+        },
+        {
+          "id": "ppc_theft_punishment_11",
+          "query": "چوری کرنے والے کو کتنی قید ہو سکتی ہے؟",
+          "rank": 1,
+          "confidence": "low"
+        },
+        {
+          "id": "ppc_defamation_15",
+          "query": "بدنامی سے متعلق دفعہ ۴۹۹ کیا کہتی ہے؟",
+          "rank": 1,
+          "confidence": "high"
+        },
+        {
+          "id": "crpc_arrest_without_warrant_17",
+          "query": "کیا پولیس وارنٹ کے بغیر کسی کو پکڑ سکتی ہے؟",
+          "rank": 1,
+          "confidence": "medium"
+        },
+        {
+          "id": "crpc_bail_section_496_19",
+          "query": "دفعہ ۴۹۶ میں رہا ہونے کا کیا طریقہ ہے؟",
+          "rank": 3,
+          "confidence": "low"
+        },
+        {
+          "id": "company_director_duties_22",
+          "query": "ڈائریکٹر کی کمپنی کے لیے ذمہ داری کیا ہے؟",
+          "rank": 1,
+          "confidence": "high"
+        },
+        {
+          "id": "labour_minimum_wage_29",
+          "query": "کیا کم سے کم تنخواہ سے بھی کم رقم دینا جائز ہے؟",
+          "rank": null,
+          "confidence": "low"
+        }
+      ],
+      "ur-Latn": [
+        {
+          "id": "contract_valid_agreement_01",
+          "query": "Contract kab legally binding hota hai?",
+          "rank": 1,
+          "confidence": "medium"
+        },
+        {
+          "id": "constitution_arrest_detention_05",
+          "query": "Agar police pakar le to mere basic rights kya honge?",
+          "rank": null,
+          "confidence": "low"
+        },
+        {
+          "id": "constitution_education_08",
+          "query": "Kya bachon ko muft education ka right hai?",
+          "rank": 1,
+          "confidence": "low"
+        },
+        {
+          "id": "ppc_theft_definition_10",
+          "query": "Kisi ka samaan churana kab theft kehlata hai?",
+          "rank": null,
+          "confidence": "low"
+        },
+        {
+          "id": "ppc_theft_punishment_11",
+          "query": "Chori krne pe kitni jail hoti hy?",
+          "rank": 1,
+          "confidence": "medium"
+        },
+        {
+          "id": "ppc_defamation_15",
+          "query": "PPC 499 mein badnami se kya murad hai?",
+          "rank": 1,
+          "confidence": "high"
+        },
+        {
+          "id": "crpc_arrest_without_warrant_17",
+          "query": "Kya police warrant ke baghair arrest kar sakti hai?",
+          "rank": 1,
+          "confidence": "high"
+        },
+        {
+          "id": "crpc_bail_section_496_19",
+          "query": "Dafa 496 ke andar bail kese milegi?",
+          "rank": 1,
+          "confidence": "medium"
+        },
+        {
+          "id": "company_director_duties_22",
+          "query": "Directors ko company ke liye kya karna chahiye?",
+          "rank": null,
+          "confidence": "low"
+        },
+        {
+          "id": "labour_minimum_wage_29",
+          "query": "Minimum wage se neeche payment krna legal hai kya?",
+          "rank": 4,
+          "confidence": "low"
+        }
+      ]
+    },
+    "after_vocabulary_changes": {
+      "ur": [
+        {
+          "id": "contract_valid_agreement_01",
+          "query": "ایک معاہدہ کب قابل نفاذ سمجھا جاتا ہے؟",
+          "rank": 5,
+          "confidence": "high"
+        },
+        {
+          "id": "constitution_arrest_detention_05",
+          "query": "پولیس مجھے گرفتار کرے تو میرے کیا بنیادی حقوق ہیں؟",
+          "rank": null,
+          "confidence": "medium"
+        },
+        {
+          "id": "constitution_education_08",
+          "query": "کیا پاکستان میں مفت تعلیم ہر بچے کا حق ہے؟",
+          "rank": 1,
+          "confidence": "high"
+        },
+        {
+          "id": "ppc_theft_definition_10",
+          "query": "کسی کی چیز چرانا کب چوری شمار ہوتا ہے؟",
+          "rank": null,
+          "confidence": "low"
+        },
+        {
+          "id": "ppc_theft_punishment_11",
+          "query": "چوری کرنے والے کو کتنی قید ہو سکتی ہے؟",
+          "rank": 1,
+          "confidence": "medium"
+        },
+        {
+          "id": "ppc_defamation_15",
+          "query": "بدنامی سے متعلق دفعہ ۴۹۹ کیا کہتی ہے؟",
+          "rank": 1,
+          "confidence": "high"
+        },
+        {
+          "id": "crpc_arrest_without_warrant_17",
+          "query": "کیا پولیس وارنٹ کے بغیر کسی کو پکڑ سکتی ہے؟",
+          "rank": 1,
+          "confidence": "high"
+        },
+        {
+          "id": "crpc_bail_section_496_19",
+          "query": "دفعہ ۴۹۶ میں رہا ہونے کا کیا طریقہ ہے؟",
+          "rank": 1,
+          "confidence": "high"
+        },
+        {
+          "id": "company_director_duties_22",
+          "query": "ڈائریکٹر کی کمپنی کے لیے ذمہ داری کیا ہے؟",
+          "rank": 1,
+          "confidence": "high"
+        },
+        {
+          "id": "labour_minimum_wage_29",
+          "query": "کیا کم سے کم تنخواہ سے بھی کم رقم دینا جائز ہے؟",
+          "rank": null,
+          "confidence": "low"
+        }
+      ],
+      "ur-Latn": [
+        {
+          "id": "contract_valid_agreement_01",
+          "query": "Contract kab legally binding hota hai?",
+          "rank": 1,
+          "confidence": "medium"
+        },
+        {
+          "id": "constitution_arrest_detention_05",
+          "query": "Agar police pakar le to mere basic rights kya honge?",
+          "rank": null,
+          "confidence": "medium"
+        },
+        {
+          "id": "constitution_education_08",
+          "query": "Kya bachon ko muft education ka right hai?",
+          "rank": 1,
+          "confidence": "high"
+        },
+        {
+          "id": "ppc_theft_definition_10",
+          "query": "Kisi ka samaan churana kab theft kehlata hai?",
+          "rank": null,
+          "confidence": "low"
+        },
+        {
+          "id": "ppc_theft_punishment_11",
+          "query": "Chori krne pe kitni jail hoti hy?",
+          "rank": 1,
+          "confidence": "medium"
+        },
+        {
+          "id": "ppc_defamation_15",
+          "query": "PPC 499 mein badnami se kya murad hai?",
+          "rank": 1,
+          "confidence": "high"
+        },
+        {
+          "id": "crpc_arrest_without_warrant_17",
+          "query": "Kya police warrant ke baghair arrest kar sakti hai?",
+          "rank": 1,
+          "confidence": "high"
+        },
+        {
+          "id": "crpc_bail_section_496_19",
+          "query": "Dafa 496 ke andar bail kese milegi?",
+          "rank": 1,
+          "confidence": "high"
+        },
+        {
+          "id": "company_director_duties_22",
+          "query": "Directors ko company ke liye kya karna chahiye?",
+          "rank": 1,
+          "confidence": "medium"
+        },
+        {
+          "id": "labour_minimum_wage_29",
+          "query": "Minimum wage se neeche payment krna legal hai kya?",
+          "rank": 2,
+          "confidence": "low"
+        }
+      ]
+    }
+  },
+  "generation": {
+    "baseline": {
+      "completed": 6,
+      "intended": 6,
+      "cases": {
+        "ur-11": {
+          "status": "supported",
+          "sources": [
+            1
+          ],
+          "matches_language": false
+        },
+        "ur-Latn-11": {
+          "status": "supported",
+          "sources": [
+            1
+          ],
+          "matches_language": false
+        },
+        "ur-3": {
+          "status": "unverified",
+          "sources": [],
+          "matches_language": false
+        },
+        "ur-Latn-3": {
+          "status": "supported",
+          "sources": [
+            1
+          ],
+          "matches_language": false
+        },
+        "ur-20": {
+          "status": "partial",
+          "sources": [
+            1
+          ],
+          "matches_language": false
+        },
+        "ur-Latn-20": {
+          "status": "partial",
+          "sources": [
+            1
+          ],
+          "matches_language": false
+        }
+      }
+    },
+    "paired_draft": {
+      "completed": 6,
+      "intended": 6,
+      "cases": {
+        "ur-11": {
+          "status": "supported",
+          "sources": [
+            1
+          ],
+          "matches_language": true
+        },
+        "ur-Latn-11": {
+          "status": "supported",
+          "sources": [
+            1
+          ],
+          "matches_language": true
+        },
+        "ur-3": {
+          "status": "unverified",
+          "sources": [],
+          "matches_language": false
+        },
+        "ur-Latn-3": {
+          "status": "unverified",
+          "sources": [],
+          "matches_language": false
+        },
+        "ur-20": {
+          "status": "unverified",
+          "sources": [],
+          "matches_language": false
+        },
+        "ur-Latn-20": {
+          "status": "unverified",
+          "sources": [],
+          "matches_language": false
+        }
+      }
+    },
+    "separate_translation_trial": {
+      "completed": 6,
+      "intended": 6,
+      "cases": {
+        "ur-3": {
+          "status": "supported",
+          "sources": [
+            1
+          ],
+          "matches_language": true
+        },
+        "ur-11": {
+          "status": "supported",
+          "sources": [
+            1
+          ],
+          "matches_language": true
+        },
+        "ur-Latn-11": {
+          "status": "unverified",
+          "sources": [],
+          "matches_language": false
+        },
+        "ur-Latn-3": {
+          "status": "supported",
+          "sources": [
+            1
+          ],
+          "matches_language": true
+        },
+        "ur-20": {
+          "status": "partial",
+          "sources": [
+            1
+          ],
+          "matches_language": true
+        },
+        "ur-Latn-20": {
+          "status": "partial",
+          "sources": [
+            1
+          ],
+          "matches_language": true
+        }
+      }
+    },
+    "final": {
+      "completed": 5,
+      "intended": 6,
+      "cases": {
+        "ur-3": {
+          "status": "supported",
+          "sources": [
+            1
+          ],
+          "matches_language": true
+        },
+        "ur-11": {
+          "status": "supported",
+          "sources": [
+            1
+          ],
+          "matches_language": true
+        },
+        "ur-20": {
+          "status": "partial",
+          "sources": [
+            1
+          ],
+          "matches_language": true
+        },
+        "ur-Latn-11": {
+          "status": "supported",
+          "sources": [
+            1
+          ],
+          "matches_language": true
+        },
+        "ur-Latn-3": {
+          "status": "supported",
+          "sources": [
+            1
+          ],
+          "matches_language": true
+        }
+      }
+    }
+  }
+}

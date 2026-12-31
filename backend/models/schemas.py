@@ -35,6 +35,7 @@ class LoginResponse(BaseModel):
 
 class SearchRequest(BaseModel):
     query: str = Field(min_length=2, max_length=1200)
+    answer_language: Literal["auto", "en", "ur", "ur-Latn"] = "auto"
     top_k: int = Field(default=8, ge=1, le=12)
     expand: bool = True
     include_answer: bool = True
@@ -71,12 +72,14 @@ class SourceChunk(BaseModel):
 class AnswerCitation(BaseModel):
     source: int = Field(ge=1, description="One-based position in the unmodified sources array")
     text: str
+    english_text: str | None = None
     quote: str
 
 
 class SearchResponse(BaseModel):
     mode: str
     query: str
+    answer_language: Literal["en", "ur", "ur-Latn"] = "en"
     answer: str | None = None
     answer_status: Literal["disabled", "local_only", "no_evidence", "weak_evidence",
                            "unsupported", "unverified", "unavailable", "partial", "supported"] = "disabled"

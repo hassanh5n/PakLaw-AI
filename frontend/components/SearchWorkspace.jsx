@@ -18,6 +18,7 @@ export default function SearchWorkspace({ user, intent = "public" }) {
     "What does Pakistani law say about a family settlement dispute?"
   );
   const [result, setResult] = useState(null);
+  const [answerLanguage, setAnswerLanguage] = useState("auto");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -40,6 +41,7 @@ export default function SearchWorkspace({ user, intent = "public" }) {
         top_k: 8,
         expand: activeMode === "public",
         include_answer: true,
+        answer_language: activeMode === "public" ? answerLanguage : "auto",
       });
       setResult(data);
     } catch (err) {
@@ -85,15 +87,30 @@ export default function SearchWorkspace({ user, intent = "public" }) {
         })}
       </div>
 
-      <small>{activeMode === "public"
-        ? "Public search can send your question to Groq. Keep confidential details out."
-        : "Private mode searches locally and shows source passages only."}</small>
+      <div className="search-options">
+        <small>{activeMode === "public"
+          ? "Public search can send your question to Groq. Keep confidential details out."
+          : "Private mode searches locally and shows source passages only."}</small>
+        {activeMode === "public" && (
+          <label>
+            Answer language
+            <select value={answerLanguage} disabled={busy}
+              onChange={(event) => { setAnswerLanguage(event.target.value); setResult(null); }}>
+              <option value="auto">Match question</option>
+              <option value="en">English</option>
+              <option value="ur" lang="ur">اردو</option>
+              <option value="ur-Latn">Roman Urdu</option>
+            </select>
+          </label>
+        )}
+      </div>
       <form className="composer" onSubmit={submit}>
         <textarea
           aria-label="Legal question"
+          dir="auto"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Type your legal question..."
+          placeholder="Ask in English, Urdu or Roman Urdu…"
         />
         <button
           className="send-button"

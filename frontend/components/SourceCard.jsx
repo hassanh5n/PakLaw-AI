@@ -72,7 +72,7 @@ export default function SourceCard({ source, index }) {
             )}
           </div>
           {source.note && <small>{source.note}</small>}
-          <p>{source.text}</p>
+          <p dir="auto">{source.text}</p>
         </div>
       )}
     </article>

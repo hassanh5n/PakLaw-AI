@@ -29,6 +29,7 @@ from core.inference import (
     get_reranker_backend, inference_lock,
 )
 from core.provisions import ProvisionLookup, body, citations
+from core.languages import detect, search_text
 
 os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
 os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
@@ -558,6 +559,16 @@ def _resolve_corpora(
     return resolved
 
 
+def _search_queries(query, corpora, expand):
+    if detect(query) == "en":
+        return query, _build_query_variants(query, expand=expand and "firm" not in corpora)
+    translated = search_text(query)
+    variants = _build_query_variants(translated, expand=False)
+    if "firm" in corpora and query not in variants:
+        variants.append(query)
+    return translated, variants
+
+
 def retrieve_chunks(
     query: str,
     role: str = "public",
@@ -588,7 +599,7 @@ def retrieve_chunks(
         return []
 
     accessible_corpora = _resolve_corpora(role, firm_id, corpora)
-    query_variants = _build_query_variants(cleaned_query, expand=expand and "firm" not in accessible_corpora)
+    ranking_query, query_variants = _search_queries(cleaned_query, accessible_corpora, expand)
     if not query_variants:
         query_variants = [cleaned_query]
 
@@ -603,7 +614,7 @@ def retrieve_chunks(
 
     allowed = _apply_access_filter(all_candidates, role, firm_id)
     shortlist = _dedupe_by_chunk_id(allowed)[:RERANK_BUDGET]
-    ranked = _rerank_candidates(cleaned_query, shortlist, top_k=len(shortlist))
+    ranked = _rerank_candidates(ranking_query, shortlist, top_k=len(shortlist))
     relevant = _filter_by_relevance(ranked)
     return _with_context(relevant, index_root, top_k)
 
@@ -638,7 +649,7 @@ def retrieve_bm25_only(
         return []
 
     accessible_corpora = _resolve_corpora(role, firm_id, corpora)
-    query_variants = _build_query_variants(cleaned_query, expand=expand and "firm" not in accessible_corpora)
+    _, query_variants = _search_queries(cleaned_query, accessible_corpora, expand)
     if not query_variants:
         query_variants = [cleaned_query]
 

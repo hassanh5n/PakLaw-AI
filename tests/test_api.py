@@ -160,3 +160,39 @@ class ApiTests(TestCase):
         self.assertIn("Section 3", result["scope_note"])
         self.assertEqual(result["citations"][0]["source"], 2)
         self.assertEqual(len(result["sources"]), 2)
+
+    def test_language_selection_preserves_source_and_original_question(self):
+        from tests.test_generation import draft, passage, response
+        with patch("core.retriever.retrieve_chunks", return_value=[passage(rerank_score=5)]), \
+             patch("core.generator.load_dotenv"), patch.dict(os.environ, GROQ_API_KEY="test"), \
+             patch("core.generator._client") as provider:
+            for query, preference, language, translation in [
+                ("نوٹس کب دینا ہے؟", "auto", "ur", "سات دن کے اندر تحریری نوٹس دینا ضروری ہے۔"),
+                ("Notice kab dena hai?", "auto", "ur-Latn", "7 din ke andar tehreeri notice dena zaroori hai."),
+                ("Which notice is required?", "ur", "ur", "سات دن کے اندر تحریری نوٹس دینا ضروری ہے۔"),
+            ]:
+                provider.return_value.chat.completions.create.side_effect = [
+                    response(draft()), response({"translations": [translation]}), response({"verdict": "supported"})]
+                result = self.client.post("/search/public", json={
+                    "query": query, "answer_language": preference, "expand": False}).json()
+                self.assertEqual(result["query"], query)
+                self.assertEqual(result["answer_language"], language)
+                citation = result["citations"][0]
+                self.assertEqual(citation["text"], translation)
+                self.assertEqual(citation["quote"], result["sources"][0]["text"])
+                self.assertEqual(citation["english_text"], draft()["claims"][0]["text"])
+            invalid = self.client.post("/search/public", json={"query": "Example", "answer_language": "bad"})
+            self.assertEqual(invalid.status_code, 422)
+
+    def test_private_language_requests_skip_expansion_and_generation(self):
+        from tests.test_generation import passage
+        with patch("core.retriever.retrieve_chunks", return_value=[passage(rerank_score=5)]) as retrieve, \
+             patch("core.generator.generate_result", side_effect=AssertionError("provider called")):
+            for mode in ("firm", "combined"):
+                result = self.client.post("/search/" + mode, headers=self.owner,
+                                          json={"query": "راز کی بات", "expand": True}).json()
+                self.assertEqual(result["answer_language"], "ur")
+                self.assertIn("نجی", result["answer"])
+                self.assertEqual(result["answer_status"], "local_only")
+                self.assertFalse(result["citations"])
+                self.assertFalse(retrieve.call_args.kwargs["expand"])

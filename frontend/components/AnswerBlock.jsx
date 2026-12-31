@@ -95,21 +95,32 @@ function formatInline(text) {
   });
 }
 
-function CitedAnswer({ result }) {
+const labels = {
+  en: ["Partial answer.", "Check who qualifies and which conditions apply in the source.",
+    "Based on the indexed texts. Check the full provision and any later amendments.", "Retrieved sources"],
+  ur: ["جزوی جواب۔", "اصل متن میں اہلیت اور شرائط دیکھیں۔",
+    "یہ جواب دستیاب متن پر مبنی ہے۔ پوری دفعہ اور بعد کی ترامیم دیکھیں۔", "متعلقہ ماخذ"],
+  "ur-Latn": ["Juzvi jawab.", "Asal matn mein ahliyat aur sharaait dekhein.",
+    "Jawab dastiyab matn par mabni hai. Poori dafa aur baad ki tarameem dekhein.", "Mutaliqa hawalay"],
+};
+
+function CitedAnswer({ result, lang }) {
+  const [partial, conditions, reminder] = labels[lang];
+  const direction = lang === "ur" ? "rtl" : "ltr";
   return (
     <>
       {result.answer_status === "partial" && (
-        <p>
-          <strong>Partial answer.</strong> {result.scope_note || "Other conditions may apply."}
+        <p lang={lang} dir={direction}>
+          <strong>{partial}</strong> {result.scope_note || "Other conditions may apply."}
           {!result.scope_note && !!result.qualification_sources?.length && (
             <> Check retrieved {result.qualification_sources.length === 1 ? "passage" : "passages"} {result.qualification_sources.join(", ")} for details.</>
           )}
         </p>
       )}
-      {result.citations.map(({ source, text, quote }, i) => {
+      {result.citations.map(({ source, text, quote, english_text }, i) => {
         const row = result.sources[source - 1];
         const showConditions = result.answer_status === "partial" &&
-          /\b(exempt\w*|except\w*|unless|provided that|does not apply|shall not apply)\b/i.test(text);
+          /\b(exempt\w*|except\w*|unless|provided that|does not apply|shall not apply|istisna|siwaye|bashart|ilawa)\b|استثنا|سوا|علاوہ|بشرط/i.test(text);
         const pages = row.page_start && (
           row.page_end && row.page_end !== row.page_start
             ? `PDF pp. ${row.page_start}–${row.page_end}`
@@ -117,18 +128,19 @@ function CitedAnswer({ result }) {
         );
         return (
           <div className="answer-claim" key={`${row.chunk_id}-${i}`}>
-            <p>{text}</p>
+            <p lang={lang} dir={direction}>{text}</p>
             <details open={showConditions}>
-              <summary>
+              <summary dir="ltr">
                 [{source}] {[row.law_title || row.source_doc, row.section_hint, pages].filter(Boolean).join(" · ")}
               </summary>
-              {showConditions && <small>Check who qualifies and which conditions apply in the source.</small>}
-              <blockquote>{quote}</blockquote>
+              {showConditions && <small lang={lang} dir={direction}>{conditions}</small>}
+              {english_text && <p lang="en" dir="ltr"><strong>English summary</strong> · {english_text}</p>}
+              <blockquote dir="auto">{quote}</blockquote>
             </details>
           </div>
         );
       })}
-      <small>Based on the indexed texts. Check the full provision and any later amendments.</small>
+      <small lang={lang} dir={direction}>{reminder}</small>
     </>
   );
 }
@@ -143,6 +155,7 @@ export default function AnswerBlock({ result }) {
     );
   }
 
+  const lang = result.answer_language || "en";
   const answerContent =
     result.answer ||
     (result.sources.length
@@ -156,11 +169,13 @@ export default function AnswerBlock({ result }) {
         <ConfidenceBadge value={result.confidence} />
       </div>
       <div className="answer-text">
-        {result.citations?.length ? <CitedAnswer result={result} /> : formatAnswer(answerContent)}
+        {result.citations?.length ? <CitedAnswer result={result} lang={lang} /> : (
+          <div lang={lang} dir="auto">{formatAnswer(answerContent)}</div>
+        )}
       </div>
 
       <div className="sources-list">
-        {result.sources.length > 0 && <div className="section-label">Retrieved sources</div>}
+        {result.sources.length > 0 && <div className="section-label" lang={lang} dir="auto">{labels[lang][3]}</div>}
         {result.sources.map((source, index) => (
           <SourceCard
             key={source.chunk_id || `${source.source_doc}-${index}`}
