@@ -14,8 +14,18 @@ A local merge preview found five conflicts. It used a temporary object directory
 
 The main branch also contains startup tests, an older model loader and ingestion changes that Git may combine automatically. They need compatibility checks. Accepting one side wholesale risks losing documentation, access controls or startup behavior.
 
-## Recommended workflow
+## Local integration
 
-Continue local work on `production` while deployment is postponed. The [GitHub pull request workflow](https://docs.github.com/en/pull-requests/get-started/pull-request-quickstart) compares a source branch with a chosen base. A prompt to compare branches does not itself require merging them. If production is the development base, future feature branches should start there and target it for review.
+The separate branch `integration/reconcile-main` combines local `production` at `fde98f7` with GitHub `main` at `76961af`. It includes the three local commits beyond GitHub `production`. Both histories are retained. The remote branches and original pull request are unchanged.
 
-If both histories should be consolidated, first use an isolated integration branch from the intended base. Resolve the five files individually, retain the existing histories and check the full test suites, retrieval reports, access isolation and frontend build before publishing. Confirm deployment triggers before updating a connected branch. Changing the default branch is a separate repository decision and will not reconcile the histories. The separate Hugging Face remote has no role in this comparison.
+The merge keeps the tracked application directories and private storage exclusions, adds local environment exclusions, and preserves the README metadata with updated setup instructions. Streamlit shares one warmup across sessions and supports explicit retry. It keeps the existing root configuration load, session validation, protected upload path and multilingual UI. Startup does not provision demo users. The compatibility modules use the shared retrieval and inference code and bounded index builder. Streamlit dependencies are pinned separately from FastAPI. The unused text splitter is omitted.
+
+### Local checks
+
+- Python 3.13 passed 91 tests in the Streamlit environment and all 12 API tests in a separate process with the backend dependencies. Loading the older API Starlette package in the Streamlit process failed at import. The [setup instructions](../README.md) keep them separate.
+- Python 3.11 passed 99 tests, including the API and concurrent model loading checks. Four Streamlit tests were skipped in this backend environment and passed on Python 3.13.
+- The frontend build and Streamlit environment dependency check passed.
+- Public index verification covered 13,044 passages. The offline evaluation matched all 90 pre-merge English records after removing elapsed retrieval time. Hybrid retrieval hit 30/30 at eight and 26/30 at one. All three unrelated controls stayed empty.
+- The offline language audit matched the saved Urdu and Roman Urdu results in full. Each had 30/30 at eight, 27/30 at one and 56/56 spans. See the [multilingual report](step9-verification.md) for the development set limitations. No live generation calls were needed.
+
+The [GitHub pull request workflow](https://docs.github.com/en/pull-requests/get-started/pull-request-quickstart) compares the selected source and base. A future review should use the resolved branch as its source after checking deployment triggers. The original branch comparison can still show conflicts until its refs change.
