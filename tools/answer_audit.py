@@ -124,10 +124,11 @@ def score(case, rows, entry):
     return metric
 
 
-def report(directory):
+def report(directory, *, include_baseline=True):
     summary = dict(model=g.DEFAULT_GROQ_MODEL, retrieval=str(FROZEN),
                    expected_spans=sum(len(case["evidence_spans"]) for case, _ in sample()))
-    for mode in ("baseline", "candidate"):
+    modes = ("baseline", "candidate") if include_baseline else ("candidate",)
+    for mode in modes:
         results = read(directory / (mode + ".json"))
         cases = {c["id"]: score(c, rows, results[c["id"]]) for c, rows in sample()}
         values = list(cases.values())

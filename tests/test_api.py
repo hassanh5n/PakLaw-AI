@@ -145,3 +145,18 @@ class ApiTests(TestCase):
             self.assertEqual(failure["sources"], disabled["sources"])
             self.assertNotIn("hidden detail", failure["answer"])
             self.assertEqual(failure["citations"], [])
+
+    def test_comparison_explains_the_missing_provision_and_preserves_ranks(self):
+        from tests.test_generation import draft, passage, response
+        rows = [passage(rerank_score=7, section_hint="Section 1"), passage(rerank_score=6)]
+        with patch("core.retriever.retrieve_chunks", return_value=rows), \
+             patch("core.generator.load_dotenv"), patch.dict(os.environ, GROQ_API_KEY="test"), \
+             patch("core.generator._client") as provider:
+            provider.return_value.chat.completions.create.side_effect = [
+                response(draft(2)), response({"verdict": "supported"})]
+            result = self.client.post("/search/public", json={
+                "query": "Compare Sections 2 and 3", "expand": False}).json()
+        self.assertEqual(result["answer_status"], "partial")
+        self.assertIn("Section 3", result["scope_note"])
+        self.assertEqual(result["citations"][0]["source"], 2)
+        self.assertEqual(len(result["sources"]), 2)

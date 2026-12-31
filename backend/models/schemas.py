@@ -82,6 +82,7 @@ class SearchResponse(BaseModel):
                            "unsupported", "unverified", "unavailable", "partial", "supported"] = "disabled"
     citations: list[AnswerCitation] = Field(default_factory=list)
     qualification_sources: list[int] = Field(default_factory=list)
+    scope_note: str | None = None
     confidence: str
     sources: list[SourceChunk]
 

@@ -91,7 +91,89 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual(self.run_answer(response(draft(11)), chunks=[passage()] * 12), g.UNVERIFIED)
         self.assertEqual(self.run_answer(response(draft(2)),
                                          chunks=[passage(), passage(low_confidence=True)]), g.UNVERIFIED)
-        self.assertEqual(self.run_answer(response(draft()), query="What does Section 3 require?"), g.UNVERIFIED)
+        self.assertEqual(self.run_answer(query="What does Section 3 require?"), g.UNSUPPORTED)
+        self.create.assert_not_called()
+
+    def test_named_act_filters_a_different_act_with_the_same_section(self):
+        rows = [passage(law_title="Agency Act", source_doc="agency.pdf"), passage()]
+        query = "Explain Section 2 of the Permit Act"
+        result = self.run_answer(response(draft(2)), response({"verdict": "supported"}),
+                                 chunks=rows, query=query)
+        self.assertEqual(result.status, "supported")
+        prompt = json.loads(self.create.call_args_list[0].kwargs["messages"][1]["content"])
+        self.assertEqual(len(prompt["passages"]), 1)
+        self.assertTrue(prompt["passages"][0].startswith("[2]"))
+        self.assertEqual(self.run_answer(response(draft(1)), chunks=rows, query=query), g.UNVERIFIED)
+
+    def test_missing_parts_of_a_comparison_are_named(self):
+        rows = [passage(), passage(section_hint="Section 3")]
+        result = self.run_answer(response(draft()), response({"verdict": "supported"}),
+                                 chunks=rows, query="Compare Sections 2 and 3")
+        self.assertEqual(result.status, "partial")
+        self.assertIn("does not cover Section 3", result.scope_note)
+        self.assertIn(result.scope_note, result.answer)
+        rows[1] = passage(law_title="Agency Act", source_doc="agency.pdf")
+        result = self.run_answer(response(draft()), response({"verdict": "supported"}),
+                                 chunks=rows, query="Compare the Permit Act and Agency Act")
+        self.assertIn("does not cover Agency Act", result.scope_note)
+
+    def test_rule_and_exception_keep_separate_numbered_support(self):
+        rows = [passage(), passage(text="Provided that trainees may give notice within fourteen days."),
+                passage(low_confidence=True)]
+        proposal = draft()
+        proposal["claims"].append({"source": 2, "text": "Trainees may give notice within fourteen days."})
+        result = self.run_answer(response(proposal), response({"verdict": "supported"}), chunks=rows)
+        self.assertEqual([c["source"] for c in result.citations], [1, 2])
+        self.assertIn("passage 2 for possible exceptions", result.scope_note)
+        prompt, review = [json.loads(c.kwargs["messages"][1]["content"]) for c in self.create.call_args_list]
+        self.assertEqual(prompt["scope"]["same_provision"], [[1, 2]])
+        self.assertEqual(prompt["scope"]["check_for_conditions_or_alternatives"], [2])
+        self.assertEqual(review["context_only"], [3])
+        proposal["claims"][1]["source"] = 1
+        self.assertEqual(self.run_answer(response(proposal), chunks=rows), g.UNVERIFIED)
+
+    def test_duration_must_match_its_unit_and_full_quantity(self):
+        rows = [passage(text="Apply within seven working days. Renew within twenty-three months.")]
+        for limit in ("seven days", "seven months", "three months", "twenty-three years"):
+            result = self.run_answer(response(draft(text=f"Apply within {limit}.")), chunks=rows)
+            self.assertEqual(result, g.UNVERIFIED)
+            self.assertEqual(self.create.call_count, 1)
+        result = self.run_answer(response(draft(text="Renew within twenty three months.")),
+                                 response({"verdict": "supported"}), chunks=rows)
+        self.assertEqual(result.status, "supported")
+
+    def test_answer_focus_reflects_the_question(self):
+        self.assertIn("definitions", g._focus("What is an independent reviewer?"))
+        self.assertIn("trigger", g._focus("How long is the review period?"))
+        self.assertIsNone(g._focus("What is the punishment for a violation?"))
+        self.assertEqual(g._requested("Articles 5, 6 and 7-A"), {
+            ("article", "5"), ("article", "6"), ("article", "7a")})
+
+    def test_repeated_duration_is_accepted_only_when_the_number_agrees(self):
+        self.assertEqual(list(g._durations("four (4) months")), list(g._durations("four months")))
+        self.assertNotEqual(list(g._durations("four (6) months")), list(g._durations("four months")))
+
+    def test_digit_conversion_is_limited_to_matching_durations(self):
+        rows = [passage(text="Renew within two hundred and 7[thirty-six] working days.")]
+        proposal = draft(text="Renew within 236 working days.")
+        result = self.run_answer(response(proposal), response({"verdict": "supported"}), chunks=rows)
+        self.assertEqual(result.status, "supported")
+        self.assertEqual(result.citations[0]["quote"], rows[0]["text"])
+        for value in ("236 days", "236 working hours", "36 working days", "236 rupees", "7 working days"):
+            self.assertEqual(self.run_answer(response(draft(text=f"Renew within {value}.")),
+                                             chunks=rows), g.UNVERIFIED)
+
+    def test_definition_punctuation_is_removed_only_for_a_term_in_the_cited_source(self):
+        rows = [passage(text='"Holder" means a person named on a permit.')]
+        proposal = draft(text='"Holder" means a person named on a permit.')
+        result = self.run_answer(response(proposal), response({"verdict": "supported"}), chunks=rows)
+        checked = result.citations[0]
+        self.assertEqual(checked["text"], "Holder means a person named on a permit.")
+        self.assertEqual(checked["quote"], rows[0]["text"])
+        review = json.loads(self.create.call_args.kwargs["messages"][1]["content"])
+        self.assertEqual(review["claims"][0]["text"], checked["text"])
+        for text in ('"Owner" means the holder.', 'Holder means "a named person".'):
+            self.assertEqual(self.run_answer(response(draft(text=text)), chunks=rows), g.UNVERIFIED)
 
     def test_reviewer_veto_or_bad_response_blocks_plausible_but_false_statement(self):
         for verdict in ({"verdict": "unsupported"}, {"verdict": True},

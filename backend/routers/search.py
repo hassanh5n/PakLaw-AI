@@ -41,6 +41,7 @@ async def _run_search(
     status = "disabled"
     citations = []
     qualifications = []
+    scope_note = None
     if payload.include_answer and mode != "public":
         status = "local_only"
         answer = ("Private search returns local source passages only." if chunks
@@ -49,6 +50,7 @@ async def _run_search(
         result = await to_thread.run_sync(generate_result, payload.query, chunks)
         answer, status, citations = result.answer, result.status, list(result.citations)
         qualifications = list(result.qualification_sources)
+        scope_note = result.scope_note
 
     return SearchResponse(
         mode=mode,
@@ -57,6 +59,7 @@ async def _run_search(
         answer_status=status,
         citations=citations,
         qualification_sources=qualifications,
+        scope_note=scope_note,
         confidence=confidence_for(chunks),
         sources=[SourceChunk.from_retrieved(chunk) for chunk in chunks],
     )

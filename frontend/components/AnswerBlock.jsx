@@ -100,14 +100,16 @@ function CitedAnswer({ result }) {
     <>
       {result.answer_status === "partial" && (
         <p>
-          <strong>Partial answer.</strong> Other conditions may apply.
-          {!!result.qualification_sources?.length && (
+          <strong>Partial answer.</strong> {result.scope_note || "Other conditions may apply."}
+          {!result.scope_note && !!result.qualification_sources?.length && (
             <> Check retrieved {result.qualification_sources.length === 1 ? "passage" : "passages"} {result.qualification_sources.join(", ")} for details.</>
           )}
         </p>
       )}
       {result.citations.map(({ source, text, quote }, i) => {
         const row = result.sources[source - 1];
+        const showConditions = result.answer_status === "partial" &&
+          /\b(exempt\w*|except\w*|unless|provided that|does not apply|shall not apply)\b/i.test(text);
         const pages = row.page_start && (
           row.page_end && row.page_end !== row.page_start
             ? `PDF pp. ${row.page_start}–${row.page_end}`
@@ -116,10 +118,11 @@ function CitedAnswer({ result }) {
         return (
           <div className="answer-claim" key={`${row.chunk_id}-${i}`}>
             <p>{text}</p>
-            <details>
+            <details open={showConditions}>
               <summary>
                 [{source}] {[row.law_title || row.source_doc, row.section_hint, pages].filter(Boolean).join(" · ")}
               </summary>
+              {showConditions && <small>Check who qualifies and which conditions apply in the source.</small>}
               <blockquote>{quote}</blockquote>
             </details>
           </div>
