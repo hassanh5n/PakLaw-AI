@@ -14,6 +14,7 @@ import fitz
 from core.build_bm25 import build_bm25_index
 from core.firm_paths import VaultUnavailable, firm_directory, locked_vault, pdf_name
 from core.ingestion.index_builder import build_faiss_index
+from core.ingestion.extractor import OCRError, extract_pages
 from core.ingestion.pipeline import document_chunks
 
 MAX_PDF_BYTES = 25 * 1024 * 1024
@@ -36,14 +37,17 @@ def _extract(path, firm_id, access):
         with _pdf_lock, fitz.open(path) as doc:
             if not doc.is_pdf or doc.needs_pass or not 1 <= len(doc) <= MAX_PAGES:
                 raise InvalidPDF("Provide an unencrypted PDF with 1 to 1,000 pages.")
-            pages = [(i, page.get_text()) for i, page in enumerate(doc, 1)]
+            ocr_pages = set()
+            pages = extract_pages(doc, ocr_pages)
+    except OCRError as exc:
+        raise InvalidPDF(str(exc)) from exc
     except InvalidPDF:
         raise
     except (RuntimeError, ValueError, fitz.FileDataError) as exc:
         raise InvalidPDF("Unable to read this PDF.") from exc
-    chunks = document_chunks(pages, path.name, firm_id, access)
+    chunks = document_chunks(pages, path.name, firm_id, access, ocr_pages=ocr_pages)
     if not chunks:
-        raise InvalidPDF("No usable text found. Scanned pages require OCR.")
+        raise InvalidPDF("No usable text found. Please provide a clearer scan or a searchable PDF.")
     return chunks
 
 

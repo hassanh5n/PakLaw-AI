@@ -47,6 +47,7 @@ class SourceChunk(BaseModel):
     law_title: str | None = None
     page_start: int | None = None
     page_end: int | None = None
+    ocr_pages: list[int] = Field(default_factory=list)
     section_hint: str | None = None
     law_domain: str | None = None
     access_level: str | None = None

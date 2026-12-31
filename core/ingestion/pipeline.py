@@ -49,17 +49,19 @@ def _statutes(pages, source):
         yield title, part
 
 
-def document_chunks(pages, source_doc, firm_id=None, access_level="public"):
+def document_chunks(pages, source_doc, firm_id=None, access_level="public", *, ocr_pages=()):
     chunks = []
     edition = source_doc.lower() if firm_id is None and access_level == "public" else ""
     for title, part in _statutes(pages, edition):
         if not any(c.isalpha() for _, text in part for c in text):
             continue
         passages = chunk_pages(part, constitution="constitution" in edition,
-                               numbered_only=edition in PUBLIC_TITLES)
+                               numbered_only=edition in PUBLIC_TITLES, ocr_pages=ocr_pages)
         chunks.extend(tag_chunks(passages, source_doc, firm_id, access_level, title))
     return chunks
 
 
 def pdf_chunks(pdf_path, firm_id=None, access_level="public"):
-    return document_chunks(extract_text_from_pdf(pdf_path), Path(pdf_path).name, firm_id, access_level)
+    ocr_pages = set()
+    pages = extract_text_from_pdf(pdf_path, ocr_pages=ocr_pages)
+    return document_chunks(pages, Path(pdf_path).name, firm_id, access_level, ocr_pages=ocr_pages)

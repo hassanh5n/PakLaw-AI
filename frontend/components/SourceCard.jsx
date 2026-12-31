@@ -45,7 +45,7 @@ export default function SourceCard({ source, index }) {
             [{index + 1}] {source.law_title || source.source_doc || "Unknown source"}
           </span>
           <span className="source-meta">
-            {[source.section_hint, pages, source.corpus || "public"].filter(Boolean).join(" · ")}
+            {[source.section_hint, pages, source.ocr_pages?.length ? "OCR" : null, source.corpus || "public"].filter(Boolean).join(" · ")}
           </span>
         </span>
         <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -72,6 +72,9 @@ export default function SourceCard({ source, index }) {
             )}
           </div>
           {source.note && <small>{source.note}</small>}
+          {source.ocr_pages?.length > 0 && (
+            <small>OCR on PDF page(s) {source.ocr_pages.join(", ")}. Verify wording and numbers against the scan.</small>
+          )}
           <p dir="auto">{source.text}</p>
         </div>
       )}

@@ -83,7 +83,7 @@ def _windows(text, start, stop):
             start = boundary + 1
 
 
-def chunk_pages(pages, constitution=False, numbered_only=False):
+def chunk_pages(pages, constitution=False, numbered_only=False, *, ocr_pages=()):
     offsets, numbers, lines = [], [], []
     offset = 0
     for page, text in pages:
@@ -98,11 +98,15 @@ def chunk_pages(pages, constitution=False, numbered_only=False):
             if not body or not any(c.isalnum() for c in body):
                 continue
             a = text.index(body, a, b)
+            first = bisect_right(offsets, a) - 1
+            last = bisect_right(offsets, a + len(body) - 1) - 1
+            scans = [n for n in numbers[first:last + 1] if n in ocr_pages]
             yield {
                 "text": body,
                 "section_hint": hint,
-                "page_start": numbers[bisect_right(offsets, a) - 1],
-                "page_end": numbers[bisect_right(offsets, a + len(body) - 1) - 1],
+                "page_start": numbers[first],
+                "page_end": numbers[last],
+                **({"ocr_pages": scans} if scans else {}),
             }
 
 

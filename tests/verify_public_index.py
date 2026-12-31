@@ -29,9 +29,10 @@ def verify(directory: Path):
 
     offset = 0
     for pdf in sorted(Path("data/public").glob("*.pdf")):
-        pages = extract_text_from_pdf(pdf)
+        ocr_pages = set()
+        pages = extract_text_from_pdf(pdf, ocr_pages=ocr_pages)
         cleaned = {n: clean_page(text, pdf.name) for n, text in pages}
-        fresh = document_chunks(pages, pdf.name)
+        fresh = document_chunks(pages, pdf.name, ocr_pages=ocr_pages)
         if not fresh or fresh != chunks[offset:offset + len(fresh)]:
             raise ValueError(f"{pdf.name} is missing, changed or out of order")
         for i, row in enumerate(fresh, offset):

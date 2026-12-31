@@ -14,7 +14,7 @@ PakLaw AI searches Pakistani legal PDFs in English, Urdu and Roman Urdu. Public 
 
 ## Architecture
 
-- **Ingestion** extracts PDF text with PyMuPDF, preserves page and section references, and builds FAISS and BM25 indexes. Scanned pages without a text layer need OCR before ingestion.
+- **Ingestion** extracts embedded PDF text with PyMuPDF, uses local OCR for image pages, preserves page and section references, and builds FAISS and BM25 indexes.
 - **Retrieval** combines local query expansion, multilingual term matching, dense and lexical search, and provision lookup. A cross-encoder reranks the shortlist. Weak or missing evidence can leave a question unanswered.
 - **Generation** checks public claims against source passages. Translated answers retain the original quotes and the English claim for comparison. Check the cited edition and any later amendments before relying on an answer.
 - **Access control** uses bcrypt, SQLite, verified firm membership and revocable sessions. Administrators can invite users and upload documents for their own firm. Admin-only documents are restricted to administrators of that firm.
@@ -78,6 +78,16 @@ The Python entry points load the repository's local `.env`. Set `GROQ_API_KEY` t
 Embedding and reranking models load from the local cache when available. The first run may download model weights.
 
 ## Data, accounts and ingestion
+
+### Local OCR
+
+After installing the Python requirements, run `python -m tools.setup_ocr` once from the repository root. This downloads and verifies pinned English and Urdu [Tesseract language data](https://github.com/tesseract-ocr/tessdata_fast/tree/88169441a5a6de8aa40939d709b3db1ab4270774) in the ignored `.tessdata/` directory. For an offline machine, copy the verified directory from a trusted installation. The OCR worker uses local grayscale pixels. Ingestion never downloads OCR models or sends pages to an OCR service.
+
+The reader uses OCR on pages with no alphabetic text after cleanup and image coverage of at least 60%. A document can contain native pages, blanks and scans. Existing searchable text takes priority. A page with a native heading over a scan, a small inset, a rotated scan or a noisy existing text layer may need manual preparation. Use clear upright scans and split large files at logical boundaries. The reader accepts up to 40 OCR pages per PDF with a 120-second OCR budget and a 20-second timeout per recognition process.
+
+The search UI labels OCR passages and lists the affected physical pages. Check names, dates, numbers, exceptions and wording in the original scan. When the answer context includes OCR, PakLaw AI returns the sources and withholds automatic generation. Missing models or rejected scans require correction before re-ingestion. Existing indexes stay as they were until you explicitly ingest a document again. See the [OCR checks and limitations](reports/step10-verification.md).
+
+### Storage and access
 
 Public PDFs live under `data/public/`. The three public artifacts in `indexes/public/` share the stem `pakistan_law_public` and have suffixes `.faiss`, `_chunks.pkl` and `_bm25.pkl`. Only load trusted index files. To rebuild these artifacts after changing the source PDFs, back up the existing indexes and run `python ingest_public.py` from the root with the Streamlit environment activated.
 

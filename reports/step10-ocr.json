@@ -1,0 +1,340 @@
+{
+  "baseline": "eea91313b5d79434d0d62f33ab8ea58650163f76",
+  "before": {
+    "scan_public": {
+      "rows": 0,
+      "pages": [],
+      "native": false,
+      "scan": false,
+      "urdu_words": [],
+      "ocr_pages": [],
+      "scope_ok": true
+    },
+    "scan_admin": {
+      "rows": 0,
+      "pages": [],
+      "native": false,
+      "scan": false,
+      "urdu_words": [],
+      "ocr_pages": [],
+      "scope_ok": true
+    },
+    "mixed_public": {
+      "rows": 1,
+      "pages": [
+        [
+          1,
+          1
+        ]
+      ],
+      "native": true,
+      "scan": false,
+      "urdu_words": [],
+      "ocr_pages": [],
+      "scope_ok": true
+    },
+    "mixed_admin": {
+      "rows": 1,
+      "pages": [
+        [
+          1,
+          1
+        ]
+      ],
+      "native": true,
+      "scan": false,
+      "urdu_words": [],
+      "ocr_pages": [],
+      "scope_ok": true
+    },
+    "footer_public": {
+      "rows": 0,
+      "pages": [],
+      "native": false,
+      "scan": false,
+      "urdu_words": [],
+      "ocr_pages": [],
+      "scope_ok": true
+    },
+    "footer_admin": {
+      "rows": 0,
+      "pages": [],
+      "native": false,
+      "scan": false,
+      "urdu_words": [],
+      "ocr_pages": [],
+      "scope_ok": true
+    },
+    "blank_public": {
+      "rows": 0,
+      "pages": [],
+      "native": false,
+      "scan": false,
+      "urdu_words": [],
+      "ocr_pages": [],
+      "scope_ok": true
+    },
+    "blank_admin": {
+      "rows": 0,
+      "pages": [],
+      "native": false,
+      "scan": false,
+      "urdu_words": [],
+      "ocr_pages": [],
+      "scope_ok": true
+    },
+    "urdu_public": {
+      "rows": 0,
+      "pages": [],
+      "native": false,
+      "scan": false,
+      "urdu_words": [],
+      "ocr_pages": [],
+      "scope_ok": true
+    },
+    "urdu_admin": {
+      "rows": 0,
+      "pages": [],
+      "native": false,
+      "scan": false,
+      "urdu_words": [],
+      "ocr_pages": [],
+      "scope_ok": true
+    },
+    "pakistan_contract_act_1872.pdf p.2": {
+      "unique_tokens": 144,
+      "recovered": 0
+    },
+    "pakistan_contract_act_1872.pdf p.33": {
+      "unique_tokens": 171,
+      "recovered": 0
+    },
+    "pakistan_penal_code.pdf p.1": {
+      "unique_tokens": 114,
+      "recovered": 0
+    },
+    "pakistan_penal_code.pdf p.83": {
+      "unique_tokens": 140,
+      "recovered": 0
+    },
+    "constitution_of_pakistan.pdf p.2": {
+      "unique_tokens": 94,
+      "recovered": 0
+    },
+    "constitution_of_pakistan.pdf p.112": {
+      "unique_tokens": 127,
+      "recovered": 0
+    }
+  },
+  "after": {
+    "scan_public": {
+      "rows": 1,
+      "pages": [
+        [
+          1,
+          1
+        ]
+      ],
+      "native": false,
+      "scan": true,
+      "urdu_words": [],
+      "ocr_pages": [
+        1
+      ],
+      "scope_ok": true
+    },
+    "scan_admin": {
+      "rows": 1,
+      "pages": [
+        [
+          1,
+          1
+        ]
+      ],
+      "native": false,
+      "scan": true,
+      "urdu_words": [],
+      "ocr_pages": [
+        1
+      ],
+      "scope_ok": true
+    },
+    "mixed_public": {
+      "rows": 2,
+      "pages": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "native": true,
+      "scan": true,
+      "urdu_words": [],
+      "ocr_pages": [
+        3
+      ],
+      "scope_ok": true
+    },
+    "mixed_admin": {
+      "rows": 2,
+      "pages": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "native": true,
+      "scan": true,
+      "urdu_words": [],
+      "ocr_pages": [
+        3
+      ],
+      "scope_ok": true
+    },
+    "footer_public": {
+      "rows": 1,
+      "pages": [
+        [
+          1,
+          1
+        ]
+      ],
+      "native": false,
+      "scan": true,
+      "urdu_words": [],
+      "ocr_pages": [
+        1
+      ],
+      "scope_ok": true
+    },
+    "footer_admin": {
+      "rows": 1,
+      "pages": [
+        [
+          1,
+          1
+        ]
+      ],
+      "native": false,
+      "scan": true,
+      "urdu_words": [],
+      "ocr_pages": [
+        1
+      ],
+      "scope_ok": true
+    },
+    "blank_public": {
+      "rows": 0,
+      "pages": [],
+      "native": false,
+      "scan": false,
+      "urdu_words": [],
+      "ocr_pages": [],
+      "scope_ok": true
+    },
+    "blank_admin": {
+      "rows": 0,
+      "pages": [],
+      "native": false,
+      "scan": false,
+      "urdu_words": [],
+      "ocr_pages": [],
+      "scope_ok": true
+    },
+    "urdu_public": {
+      "rows": 1,
+      "pages": [
+        [
+          1,
+          1
+        ]
+      ],
+      "native": false,
+      "scan": false,
+      "urdu_words": [
+        "جمع",
+        "درخواست",
+        "عدالت",
+        "میں",
+        "کرائیں"
+      ],
+      "ocr_pages": [
+        1
+      ],
+      "scope_ok": true
+    },
+    "urdu_admin": {
+      "rows": 1,
+      "pages": [
+        [
+          1,
+          1
+        ]
+      ],
+      "native": false,
+      "scan": false,
+      "urdu_words": [
+        "جمع",
+        "درخواست",
+        "عدالت",
+        "میں",
+        "کرائیں"
+      ],
+      "ocr_pages": [
+        1
+      ],
+      "scope_ok": true
+    },
+    "pakistan_contract_act_1872.pdf p.2": {
+      "unique_tokens": 144,
+      "recovered": 141
+    },
+    "pakistan_contract_act_1872.pdf p.33": {
+      "unique_tokens": 171,
+      "recovered": 168
+    },
+    "pakistan_penal_code.pdf p.1": {
+      "unique_tokens": 114,
+      "recovered": 114
+    },
+    "pakistan_penal_code.pdf p.83": {
+      "unique_tokens": 140,
+      "recovered": 140
+    },
+    "constitution_of_pakistan.pdf p.2": {
+      "unique_tokens": 94,
+      "recovered": 84
+    },
+    "constitution_of_pakistan.pdf p.112": {
+      "unique_tokens": 127,
+      "recovered": 127
+    }
+  },
+  "private_search": {
+    "top_page": 3,
+    "ocr_pages": [
+      3
+    ],
+    "contains_duration": true,
+    "member_hits": 0,
+    "other_firm_hits": 0
+  },
+  "unchanged_english_records": 90,
+  "unchanged_language_results": [
+    "ur",
+    "ur-Latn"
+  ],
+  "unchanged_index_sha256": {
+    "pakistan_law_public.faiss": "4569609540e46731e56299438a6e8ea769517b3da488d4b2f25dfe23b7822ef3",
+    "pakistan_law_public_bm25.pkl": "4f45083136ce94d189af1a835efa3364b5c05b1533cc84d5e54501e3dbbf95f3",
+    "pakistan_law_public_chunks.pkl": "46c16579c9811629ba5f38753b5e1f06dade68908385d2b28fcbb24d20b2aa74"
+  }
+}

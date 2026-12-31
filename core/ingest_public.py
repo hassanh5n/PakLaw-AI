@@ -39,11 +39,12 @@ def ingest_all_public_pdfs() -> None:
 
         tagged = pdf_chunks(pdf_path)
         if not tagged:
-            print(f"  [SKIP] {filename} has no usable text layer")
+            print(f"  [SKIP] {filename} has no usable text")
             continue
 
         all_chunks.extend(tagged)
-        print(f"  [OK]   {filename} → {len(tagged)} chunks")
+        scans = {n for row in tagged for n in row.get("ocr_pages", [])}
+        print(f"  [OK]   {filename} → {len(tagged)} chunks, {len(scans)} OCR pages")
 
     if not all_chunks:
         print("No chunks produced. Check your PDFs.")

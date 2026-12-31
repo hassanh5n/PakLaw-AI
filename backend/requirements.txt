@@ -5,6 +5,7 @@ python-dotenv
 anyio
 bcrypt
 PyMuPDF==1.27.2.3
+tesserocr==2.13.0
 sentence-transformers==3.0.1
 faiss-cpu==1.9.0
 numpy==1.26.4

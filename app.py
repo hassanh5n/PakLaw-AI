@@ -160,6 +160,9 @@ def _format_result_cards(results: list[dict], key_prefix: str) -> None:
 		)
 
 		with st.expander(header, expanded=(index == 1)):
+			if result.get("ocr_pages"):
+				pages = ", ".join(map(str, result["ocr_pages"]))
+				st.warning(f"OCR on PDF page(s) {pages}. Verify wording and numbers against the scan.")
 			# Header row: subtitle left, evidence badge right
 			left_col, right_col = st.columns([9, 1])
 			with left_col:
@@ -399,11 +402,14 @@ def _handle_firm_uploads(user: dict) -> None:
             st.warning("Select at least one PDF before ingesting.")
             return
 
-        from core.ingest_private import store_uploads
+        from core.ingest_private import InvalidPDF, store_uploads
         with st.spinner("Indexing documents..."):
             try:
                 store_uploads([(f.name, f.getbuffer()) for f in uploaded_files], firm_id, "firm",
                               os.getenv("PAKLAW_DATA_ROOT", "data"), os.getenv("PAKLAW_INDEX_ROOT", "indexes"))
+            except InvalidPDF as exc:
+                st.error(str(exc))
+                return
             except (ValueError, OSError, RuntimeError):
                 st.error("Upload failed. Check the PDF text, filename and storage availability.")
                 return

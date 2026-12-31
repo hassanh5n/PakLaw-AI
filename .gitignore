@@ -60,3 +60,4 @@ backend/indexes/
 *.db
 *.db-*
 .local-backups/
+.tessdata/

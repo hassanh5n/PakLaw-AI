@@ -472,6 +472,9 @@ def _generate(query, chunks, api_key, model, language):
         return AnswerResult("The closest matches are too weak to support an answer. Review the sources below.",
                             "weak_evidence")
     selected = chunks[:MAX_CONTEXT]
+    if any(chunk.get("ocr_pages") for chunk in selected):
+        return AnswerResult("These sources include OCR text. Check the original PDF before relying on it.",
+                            "unverified")
     lookup = search_text(query)
     if not query.strip() or not passage_text(selected[0]) or not _scope(lookup, selected):
         return UNSUPPORTED

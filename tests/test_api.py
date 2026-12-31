@@ -93,6 +93,41 @@ class ApiTests(TestCase):
         self.assertEqual(result.status_code, 422)
         self.assertNotIn("shortpw", result.text)
 
+    def test_scan_scope_and_failed_replacement(self):
+        from core.ingestion import extractor
+        from core.retriever import retrieve_bm25_only
+        from tools.ocr_audit import fixture
+
+        path = self.root / "scan.pdf"
+        fixture(path, "scan")
+
+        def upload():
+            return self.client.post("/ingest/firm", headers=self.owner, data={"access_level": "admin"},
+                                    files={"file": ("scan.pdf", path.read_bytes(), "application/pdf")})
+
+        with patch.object(extractor, "_recognize", return_value="Section 12. Preserve the register."), \
+             patch("core.ingestion.index_builder.get_embedding_backend") as model:
+            model.return_value.encode.side_effect = lambda xs, **kw: np.ones((len(xs), 4))
+            self.assertEqual(upload().status_code, 200)
+        storage = self.root / "storage"
+        revision = storage / "firms/north/.revision"
+        before = revision.read_bytes()
+        original = path.read_bytes()
+        fixture(path, "mixed")
+        with patch.object(extractor, "_recognize", side_effect=extractor.OCRError("OCR failed")):
+            self.assertEqual(upload().status_code, 422)
+        self.assertEqual(revision.read_bytes(), before)
+        self.assertEqual((self.root / "documents/firms/north/scan.pdf").read_bytes(), original)
+
+        def search(role, firm):
+            return retrieve_bm25_only("register", role, firm, str(storage), corpora=["firm"], expand=False)
+
+        self.assertEqual(search("user", "north"), [])
+        self.assertEqual(search("admin", "south"), [])
+        row, = search("admin", "north")
+        self.assertEqual(row["ocr_pages"], [1])
+        self.assertIn("Preserve the register", row["text"])
+
     def test_private_requests_stay_local_even_if_answers_requested(self):
         for mode in ("firm", "combined"):
             with patch("core.retriever.expand_query", side_effect=AssertionError("external expansion")), \
